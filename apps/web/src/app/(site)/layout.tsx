@@ -29,13 +29,13 @@ const DEFAULT_NAV_GROUPS: NavGroup[] = [
   {
     label: 'Catering & Events',
     links: [
-      { label: 'Catering Menu', href: '/#catering' },
-      { label: 'Event Inquiry', href: '/#catering' },
+      { label: 'Catering Menu', href: '/catering' },
+      { label: 'Event Inquiry', href: '/catering#plan-event' },
     ],
   },
   {
     label: 'Our Story',
-    links: [{ label: 'About Samudhra', href: '/#story' }],
+    links: [{ label: 'About Samudhra', href: '/about' }],
   },
   {
     label: 'Contact',
@@ -64,13 +64,13 @@ const DEFAULT_FOOTER_COLUMNS: FooterColumn[] = [
   {
     heading: 'Catering & Events',
     links: [
-      { label: 'Catering Menu', href: '/#catering' },
-      { label: 'Event Inquiry', href: '/#catering' },
+      { label: 'Catering Menu', href: '/catering' },
+      { label: 'Event Inquiry', href: '/catering#plan-event' },
     ],
   },
   {
     heading: 'Our Story',
-    links: [{ label: 'About Samudhra', href: '/#story' }],
+    links: [{ label: 'About Samudhra', href: '/about' }],
   },
   {
     heading: 'Contact',

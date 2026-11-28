@@ -37,8 +37,8 @@ const DEFAULT_NAV_LINKS: LocationGateNavLink[] = [
   { label: 'MENU', href: '/menu' },
   { label: 'DINING EXPERIENCE', href: '/dining' },
   { label: 'GALLERY', href: '/dining#gallery' },
-  { label: 'CATERING & EVENTS', href: '/#catering' },
-  { label: 'OUR STORY', href: '/#story' },
+  { label: 'CATERING & EVENTS', href: '/catering' },
+  { label: 'OUR STORY', href: '/about' },
   { label: 'LOCATION & HOURS', href: '/contact' },
 ];
 

@@ -1,0 +1,625 @@
+'use client';
+
+import { useRef, useState, type CSSProperties, type FormEvent } from 'react';
+import Link from 'next/link';
+import { ImageWithFallback } from '@/components/image-with-fallback';
+import { Reveal } from '@/components/scroll-reveal';
+import { HERO_GLINT_SIZE, HERO_GLINT_URL } from '@/lib/constants';
+
+interface CateringSlide {
+  title: string;
+  subtitle: string;
+  image: string;
+}
+
+const CATERING_SLIDES: CateringSlide[] = [
+  {
+    title: 'Signature Plates',
+    subtitle: 'Familiar flavours, refined for the table',
+    image: '/images/beetroot-dish.jpg',
+  },
+  {
+    title: 'Hyderabadi Biryani',
+    subtitle: 'Aged basmati, saffron and slow-cooked aromatics',
+    image: '/images/biryani-dish.jpg',
+  },
+  {
+    title: 'Weekend Thali',
+    subtitle: 'Many small bowls around one generous platter',
+    image: '/images/thali-plate.jpg',
+  },
+  {
+    title: 'Curries & Tandoor',
+    subtitle: 'Rich gravies and live-fire classics for every guest',
+    image: '/images/curry-bowl.webp',
+  },
+  {
+    title: 'Craft Cocktails',
+    subtitle: 'Spiced pours and zero-proof pairings from our bar',
+    image: '/images/cocktails-bar.jpg',
+  },
+];
+
+const MARQUEE_IMAGES = [
+  { src: '/images/cocktails-bar.jpg', alt: 'Signature cocktails for your event' },
+  { src: '/images/bartender-mixing.jpg', alt: 'Private bar service' },
+  { src: '/images/biryani-dish.jpg', alt: 'Catering biryani platter' },
+  { src: '/images/beetroot-dish.jpg', alt: 'Plated starter dish' },
+  { src: '/images/thali-plate.jpg', alt: 'Traditional thali feast' },
+  { src: '/images/curry-bowl.webp', alt: 'Slow-cooked Indian curry' },
+];
+
+const OCCASION_OPTIONS = [
+  'Catering at your venue',
+  'Private Dining Room',
+  'Wedding & Sangeet',
+  'Corporate Gathering',
+  'Family Celebration',
+];
+
+function getArcDiff(idx: number, activeIdx: number, total: number) {
+  let diff = (idx - activeIdx + total) % total;
+  if (diff > Math.floor(total / 2)) diff -= total;
+  return diff;
+}
+
+export function CateringPageClient() {
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [prevSlideIndex, setPrevSlideIndex] = useState(0);
+  const [tracking, setTracking] = useState(false);
+  const [heroTracking, setHeroTracking] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
+  const eventSectionRef = useRef<HTMLElement>(null);
+  const dragStartXRef = useRef<number | null>(null);
+
+  const [form, setForm] = useState({
+    location: 'New Jersey',
+    name: '',
+    email: '',
+    occasion: 'Catering at your venue',
+    guests: '',
+    date: '',
+    notes: '',
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const activeSlide = CATERING_SLIDES[slideIndex] ?? CATERING_SLIDES[0];
+
+  function goToSlide(nextIdx: number) {
+    const normalized = (nextIdx + CATERING_SLIDES.length) % CATERING_SLIDES.length;
+    setPrevSlideIndex(slideIndex);
+    setSlideIndex(normalized);
+  }
+
+  function goPrev() {
+    goToSlide(slideIndex - 1);
+  }
+
+  function goNext() {
+    goToSlide(slideIndex + 1);
+  }
+
+  function scrollToForm() {
+    window.dispatchEvent(
+      new CustomEvent('samudhra:scroll-to', { detail: { target: '#plan-event', offset: -60 } }),
+    );
+  }
+
+  function trackSpotlight(
+    el: HTMLElement | null,
+    e: React.MouseEvent<HTMLElement>,
+    isTracking: boolean,
+    setIsTracking: (v: boolean) => void,
+  ) {
+    const rect = el?.getBoundingClientRect();
+    if (!rect || !el) return;
+    el.style.setProperty('--mx', `${((e.clientX - rect.left) / rect.width) * 100}%`);
+    el.style.setProperty('--my', `${((e.clientY - rect.top) / rect.height) * 100}%`);
+    if (!isTracking) setIsTracking(true);
+  }
+
+  function onHeroMouseMove(e: React.MouseEvent<HTMLElement>) {
+    trackSpotlight(heroRef.current, e, heroTracking, setHeroTracking);
+  }
+
+  function onEventMouseMove(e: React.MouseEvent<HTMLElement>) {
+    trackSpotlight(eventSectionRef.current, e, tracking, setTracking);
+  }
+
+  function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    setSubmitted(true);
+  }
+
+  return (
+    <main id="top" className="overflow-x-hidden bg-serenade text-heath">
+      {/* ================= 01. TOP ARCH BANNER + CIRCLE ARC SLIDER (on Burgundy Base) ================= */}
+      <div className="bg-heath">
+        <section
+          ref={heroRef}
+          onMouseMove={onHeroMouseMove}
+          className="relative overflow-hidden rounded-b-[120px] bg-serenade pt-12 pb-20 sm:rounded-b-[220px] sm:pt-16 sm:pb-24 md:rounded-b-[320px] lg:rounded-b-[420px] xl:rounded-b-[480px]"
+        >
+          {/* Subtle Diamond Pattern Background */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-[0.18]"
+            style={{
+              backgroundImage: "url('/images/diamond-pattern.png')",
+              backgroundRepeat: 'repeat',
+              backgroundSize: '340px auto',
+            }}
+          />
+
+          {/* Home Page Banner Pattern: Sweep Reveal + Interactive Cursor Spotlight */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 mix-blend-multiply opacity-[0.28] animate-sweep motion-reduce:animate-none"
+            style={
+              {
+                backgroundImage: `url(${HERO_GLINT_URL})`,
+                backgroundSize: HERO_GLINT_SIZE,
+                backgroundPosition: '0 0',
+                backgroundRepeat: 'repeat',
+                WebkitMaskImage:
+                  'linear-gradient(105deg, transparent 40%, #000 50%, transparent 60%)',
+                maskImage: 'linear-gradient(105deg, transparent 40%, #000 50%, transparent 60%)',
+                WebkitMaskSize: '300% 100%',
+                maskSize: '300% 100%',
+                WebkitMaskRepeat: 'no-repeat',
+                maskRepeat: 'no-repeat',
+              } as CSSProperties
+            }
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 mix-blend-multiply opacity-[0.35]"
+            style={
+              {
+                backgroundImage: `url(${HERO_GLINT_URL})`,
+                backgroundSize: HERO_GLINT_SIZE,
+                backgroundPosition: '0 0',
+                backgroundRepeat: 'repeat',
+                WebkitMaskImage:
+                  'radial-gradient(circle 240px at var(--mx, 50%) var(--my, 45%), #000 0%, rgba(0,0,0,0.3) 50%, transparent 100%)',
+                maskImage:
+                  'radial-gradient(circle 240px at var(--mx, 50%) var(--my, 45%), #000 0%, rgba(0,0,0,0.3) 50%, transparent 100%)',
+                animation: heroTracking ? 'none' : 'wander 26s ease-in-out infinite alternate',
+              } as CSSProperties
+            }
+          />
+
+          <div className="relative z-10 mx-auto max-w-[1180px] px-6 text-center">
+            <p className="flex items-center justify-center gap-3 text-[clamp(11px,0.85vw,12px)] font-semibold tracking-[0.26em] text-korma uppercase">
+              <span className="h-px w-7 bg-zest" />
+              Samudhra · Catering &amp; Events
+              <span className="h-px w-7 bg-zest" />
+            </p>
+
+            <h1 className="mt-4 text-[clamp(38px,5.5vw,80px)] leading-[0.98] font-normal tracking-[-0.02em] text-heath">
+              Catering <span className="text-zest">&amp; Events</span>
+            </h1>
+
+            <p className="mt-3 text-[clamp(15px,1.55vw,22px)] font-normal text-heath/75">
+              Rooted in tradition. Served your way.
+            </p>
+
+            {/* Curved Arc Circle Slider */}
+            <div className="relative mx-auto mt-6 max-w-[1160px] pt-2">
+              {/* Subtle Dashed Curved Arc SVG */}
+              <svg
+                viewBox="0 0 1160 380"
+                fill="none"
+                aria-hidden="true"
+                className="pointer-events-none absolute top-4 left-1/2 hidden w-full -translate-x-1/2 sm:block"
+              >
+                <path
+                  d="M 10 370 Q 580 -100 1150 370"
+                  stroke="#9a5a0f"
+                  strokeOpacity="0.24"
+                  strokeWidth="1.2"
+                  strokeDasharray="4 6"
+                />
+              </svg>
+
+              <div
+                className="relative select-none"
+                onPointerDown={(e) => {
+                  dragStartXRef.current = e.clientX;
+                }}
+                onPointerUp={(e) => {
+                  if (dragStartXRef.current === null) return;
+                  const delta = e.clientX - dragStartXRef.current;
+                  dragStartXRef.current = null;
+                  if (delta > 40) goPrev();
+                  else if (delta < -40) goNext();
+                }}
+              >
+                {/* Left Arrow Button */}
+                <button
+                  type="button"
+                  onClick={goPrev}
+                  aria-label="Previous catering dish"
+                  className="absolute top-[90px] left-1 z-30 grid size-10 place-items-center rounded-full border border-heath/25 bg-serenade text-heath transition-colors hover:bg-heath hover:text-serenade sm:top-[135px] sm:left-4 cursor-pointer"
+                >
+                  ←
+                </button>
+
+                {/* 5-Slot Curved Arc Stage (zero clipping, active slide always centered) */}
+                <div className="relative mx-auto h-[215px] max-w-[1060px] sm:h-[265px]">
+                  {CATERING_SLIDES.map((slide, idx) => {
+                    const diff = getArcDiff(idx, slideIndex, CATERING_SLIDES.length);
+                    const prevDiff = getArcDiff(idx, prevSlideIndex, CATERING_SLIDES.length);
+                    const isWrapping = Math.abs(diff - prevDiff) > 2;
+
+                    const translateXPercent =
+                      diff === 0
+                        ? '0%'
+                        : diff === -1
+                          ? '-30%'
+                          : diff === 1
+                            ? '30%'
+                            : diff < -1
+                              ? '-46%'
+                              : '46%';
+
+                    const translateY =
+                      diff === 0 ? 0 : Math.abs(diff) === 1 ? 118 : 210;
+                    const scale =
+                      diff === 0 ? 1 : Math.abs(diff) === 1 ? 0.56 : 0.35;
+                    const duration = isWrapping ? '0ms' : '600ms';
+
+                    return (
+                      <div
+                        key={slide.title}
+                        style={{
+                          transform: `translate3d(${translateXPercent}, ${translateY}px, 0)`,
+                          zIndex: diff === 0 ? 20 : Math.abs(diff) === 1 ? 10 : 1,
+                          transitionDuration: duration,
+                        }}
+                        className={`pointer-events-none absolute inset-x-0 top-0 flex justify-center transition-[transform,opacity] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
+                          diff !== 0 ? 'max-sm:opacity-0' : 'max-sm:opacity-100'
+                        }`}
+                      >
+                        <div
+                          style={{
+                            transform: `scale(${scale})`,
+                            opacity: diff === 0 ? 1 : Math.abs(diff) === 1 ? 0.96 : 0,
+                            transitionDuration: duration,
+                          }}
+                          className="aspect-square size-[180px] overflow-hidden rounded-full shadow-[0_0_0_5px_#FFF8ED,0_0_0_7px_#4D0F10,0_18px_35px_-14px_rgba(77,15,16,0.28)] transition-[transform,opacity] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform sm:size-[205px] lg:size-[215px]"
+                        >
+                          <ImageWithFallback
+                            src={slide.image}
+                            alt={slide.title}
+                            className="size-full object-cover"
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Right Arrow Button */}
+                <button
+                  type="button"
+                  onClick={goNext}
+                  aria-label="Next catering dish"
+                  className="absolute top-[90px] right-1 z-30 grid size-10 place-items-center rounded-full border border-heath/25 bg-serenade text-heath transition-colors hover:bg-heath hover:text-serenade sm:top-[135px] sm:right-4 cursor-pointer"
+                >
+                  →
+                </button>
+              </div>
+
+              {/* Active Slide Label + Dots + CTAs centered directly below center circle */}
+              <div className="relative z-20 mt-4 flex flex-col items-center sm:-mt-6">
+                <h2 className="text-[clamp(22px,2.2vw,30px)] font-normal text-heath">
+                  {activeSlide.title}
+                </h2>
+                <p className="mt-1 text-[13px] text-heath/70">{activeSlide.subtitle}</p>
+
+                {/* Dots */}
+                <div className="mt-3.5 flex items-center gap-2">
+                  {CATERING_SLIDES.map((s, idx) => (
+                    <button
+                      key={s.title}
+                      type="button"
+                      onClick={() => goToSlide(idx)}
+                      aria-label={`Slide ${idx + 1}: ${s.title}`}
+                      className={`size-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                        idx === slideIndex
+                          ? 'bg-zest'
+                          : 'border border-heath/40 bg-transparent hover:border-heath'
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                {/* Buttons */}
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={scrollToForm}
+                    className="inline-flex min-h-[38px] items-center justify-center rounded-full bg-heath px-6 text-[10px] font-semibold tracking-[0.2em] text-serenade uppercase transition-colors hover:bg-zest hover:text-heath cursor-pointer"
+                  >
+                    Plan an Event
+                  </button>
+                  <Link
+                    href="/menu"
+                    className="inline-flex min-h-[38px] items-center justify-center rounded-full border border-heath/45 px-6 text-[10px] font-semibold tracking-[0.2em] text-heath uppercase transition-colors hover:bg-heath hover:text-serenade"
+                  >
+                    View Catering Menu
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ================= 02. BLANK BURGUNDY SECTION (Per User Request) ================= */}
+        <section
+          aria-hidden="true"
+          className="min-h-[320px] w-full bg-heath sm:min-h-[420px]"
+        />
+      </div>
+
+      {/* ================= 03. WE BRING THE TABLE TO YOU + MARQUEE SLIDER ================= */}
+      <section className="overflow-hidden bg-serenade py-[clamp(64px,7vw,105px)] text-center text-heath">
+        <div className="mx-auto max-w-[820px] px-6">
+          <Reveal>
+            <h2 className="text-[clamp(32px,3.4vw,48px)] leading-[1.08] font-normal tracking-[-0.015em] text-heath">
+              We bring <span className="text-zest italic">the table</span> to you.
+            </h2>
+            <p className="mx-auto mt-4 max-w-[540px] text-[clamp(14px,1.15vw,16px)] leading-[1.68] text-heath/75">
+              From an intimate dinner at home to a full celebration, Samudhra brings the
+              traditions, spices and regional flavours of Indian cooking to your occasion — at our
+              rooms or yours.
+            </p>
+          </Reveal>
+        </div>
+
+        {/* Continuous Horizontal Marquee Slider */}
+        <div className="mt-12 w-full overflow-hidden">
+          <div className="marquee-track flex w-max gap-5 pr-5">
+            {[...MARQUEE_IMAGES, ...MARQUEE_IMAGES].map((img, idx) => (
+              <div
+                key={`${img.src}-${idx}`}
+                className="aspect-[4/3] w-[260px] shrink-0 overflow-hidden rounded-[14px] bg-creole shadow-md sm:w-[320px] lg:w-[360px]"
+              >
+                <ImageWithFallback
+                  src={img.src}
+                  alt={img.alt}
+                  loading="lazy"
+                  className="size-full object-cover transition-transform duration-700 hover:scale-105"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================= 04. PLAN YOUR EVENT (With Hero Hover Glint Effect) ================= */}
+      <section
+        id="plan-event"
+        ref={eventSectionRef}
+        onMouseMove={onEventMouseMove}
+        className="relative scroll-mt-20 overflow-hidden bg-creole py-[clamp(72px,8vw,120px)] text-serenade"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: "url('/images/bartender-mixing.jpg')" }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{ backgroundColor: '#1404059E' }}
+        />
+
+        {/* Hero-style Cursor Hover Spotlight Glint */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 mix-blend-screen"
+          style={
+            {
+              backgroundImage: `url(${HERO_GLINT_URL})`,
+              backgroundSize: HERO_GLINT_SIZE,
+              backgroundPosition: '0 0',
+              backgroundRepeat: 'repeat',
+              WebkitMaskImage:
+                'radial-gradient(circle 260px at var(--mx, 35%) var(--my, 50%), #000 0%, rgba(0,0,0,0.3) 50%, transparent 100%)',
+              maskImage:
+                'radial-gradient(circle 260px at var(--mx, 35%) var(--my, 50%), #000 0%, rgba(0,0,0,0.3) 50%, transparent 100%)',
+              animation: tracking ? 'none' : 'wander 26s ease-in-out infinite alternate',
+            } as CSSProperties
+          }
+        />
+
+        <div className="relative z-10 mx-auto max-w-[1160px] px-6 sm:px-10">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+            {/* Left Column: Plan your event */}
+            <Reveal className="lg:col-span-5">
+              <div className="flex flex-col items-start">
+                <span className="flex items-center gap-3 text-[clamp(11px,0.85vw,12px)] font-semibold tracking-[0.24em] text-zest uppercase">
+                  <span className="h-px w-6 bg-zest" />
+                  Event Inquiry
+                </span>
+
+                <h2 className="mt-4 text-[clamp(32px,3.6vw,52px)] leading-[1.06] font-normal tracking-[-0.02em] text-serenade">
+                  Plan your
+                  <br />
+                  <span className="text-zest italic">event</span>
+                </h2>
+
+                <p className="mt-5 max-w-[360px] text-[clamp(14px,1.15vw,16px)] leading-[1.68] text-serenade/80">
+                  Whether it’s a quiet dinner for twelve or a gathering for many — share a few
+                  details and we’ll take care of the rest.
+                </p>
+              </div>
+            </Reveal>
+
+            {/* Right Column: Tell us about your occasion Card */}
+            <Reveal delay={120} className="lg:col-span-7">
+              <div className="rounded-[6px] border-t-[3px] border-zest bg-serenade p-7 text-heath shadow-2xl sm:p-10">
+                <span className="block text-[clamp(11px,0.85vw,12px)] font-semibold tracking-[0.22em] text-zest uppercase">
+                  Event Inquiry
+                </span>
+                <h3 className="mt-2 text-[clamp(15px,1.15vw,16px)] font-medium text-heath">
+                  Tell us about your occasion
+                </h3>
+
+                {submitted ? (
+                  <div className="mt-6 rounded-[8px] border border-zest/40 bg-zest/10 p-5">
+                    <p className="text-[14px] text-heath">
+                      Thank you{form.name ? `, ${form.name}` : ''}. We’ve noted your{' '}
+                      <strong>{form.occasion}</strong> inquiry for <strong>{form.location}</strong>.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setSubmitted(false)}
+                      className="mt-4 inline-flex min-h-[36px] items-center rounded-full bg-heath px-5 text-[10px] font-semibold tracking-[0.18em] text-serenade uppercase hover:bg-zest hover:text-heath cursor-pointer"
+                    >
+                      Send another inquiry
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+                    {/* Location Radio Pills */}
+                    <div>
+                      <span className="block text-[10px] font-medium tracking-[0.2em] text-heath/65 uppercase">
+                        Location
+                      </span>
+                      <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        {['New Jersey', 'New York'].map((loc) => {
+                          const active = form.location === loc;
+                          return (
+                            <button
+                              key={loc}
+                              type="button"
+                              onClick={() => setForm((p) => ({ ...p, location: loc }))}
+                              className={`flex items-center gap-2.5 rounded-[4px] border px-4 py-2.5 text-left text-[13px] transition-colors cursor-pointer ${
+                                active
+                                  ? 'border-heath bg-heath/5 text-heath font-medium'
+                                  : 'border-heath/20 text-heath/70 hover:border-heath/50'
+                              }`}
+                            >
+                              <span
+                                className={`size-3 rounded-full border ${
+                                  active ? 'border-zest bg-zest' : 'border-heath/35'
+                                }`}
+                              />
+                              <span>{loc}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Name & Email */}
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                      <label className="block">
+                        <span className="block text-[10px] font-medium tracking-[0.2em] text-heath/65 uppercase">
+                          Name
+                        </span>
+                        <input
+                          type="text"
+                          required
+                          value={form.name}
+                          onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
+                          className="mt-1.5 w-full border-b border-heath/25 bg-transparent pb-2 text-[clamp(15px,1.25vw,18px)] text-heath outline-none focus:border-zest"
+                        />
+                      </label>
+
+                      <label className="block">
+                        <span className="block text-[10px] font-medium tracking-[0.2em] text-heath/65 uppercase">
+                          Email
+                        </span>
+                        <input
+                          type="email"
+                          required
+                          value={form.email}
+                          onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
+                          className="mt-1.5 w-full border-b border-heath/25 bg-transparent pb-2 text-[clamp(15px,1.25vw,18px)] text-heath outline-none focus:border-zest"
+                        />
+                      </label>
+                    </div>
+
+                    {/* Occasion & Guests */}
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                      <label className="block">
+                        <span className="block text-[10px] font-medium tracking-[0.2em] text-heath/65 uppercase">
+                          Occasion
+                        </span>
+                        <select
+                          value={form.occasion}
+                          onChange={(e) => setForm((p) => ({ ...p, occasion: e.target.value }))}
+                          className="mt-1.5 w-full border-b border-heath/25 bg-serenade pb-2 text-[clamp(15px,1.25vw,18px)] text-heath outline-none focus:border-zest cursor-pointer"
+                        >
+                          {OCCASION_OPTIONS.map((opt) => (
+                            <option key={opt} value={opt}>
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+
+                      <label className="block">
+                        <span className="block text-[10px] font-medium tracking-[0.2em] text-heath/65 uppercase">
+                          Guests
+                        </span>
+                        <input
+                          type="text"
+                          value={form.guests}
+                          onChange={(e) => setForm((p) => ({ ...p, guests: e.target.value }))}
+                          className="mt-1.5 w-full border-b border-heath/25 bg-transparent pb-2 text-[clamp(15px,1.25vw,18px)] text-heath outline-none focus:border-zest"
+                        />
+                      </label>
+                    </div>
+
+                    {/* Preferred date */}
+                    <label className="block">
+                      <span className="block text-[10px] font-medium tracking-[0.2em] text-heath/65 uppercase">
+                        Preferred date
+                      </span>
+                      <input
+                        type="date"
+                        value={form.date}
+                        onChange={(e) => setForm((p) => ({ ...p, date: e.target.value }))}
+                        className="mt-1.5 w-full border-b border-heath/25 bg-transparent pb-2 text-[clamp(15px,1.25vw,18px)] text-heath outline-none focus:border-zest"
+                      />
+                    </label>
+
+                    {/* Tell us more */}
+                    <label className="block">
+                      <span className="block text-[10px] font-medium tracking-[0.2em] text-heath/65 uppercase">
+                        Tell us more
+                      </span>
+                      <textarea
+                        rows={2}
+                        value={form.notes}
+                        onChange={(e) => setForm((p) => ({ ...p, notes: e.target.value }))}
+                        className="mt-1.5 w-full resize-none border-b border-heath/25 bg-transparent pb-2 text-[clamp(15px,1.25vw,18px)] text-heath outline-none focus:border-zest"
+                      />
+                    </label>
+
+                    <div className="flex flex-wrap items-center gap-4 pt-2">
+                      <button
+                        type="submit"
+                        className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-heath px-7 text-[10px] font-semibold tracking-[0.2em] text-serenade uppercase transition-colors hover:bg-zest hover:text-heath cursor-pointer"
+                      >
+                        Send Inquiry
+                      </button>
+                      <span className="text-[11px] text-heath/50">
+                        Prototype form — not sent.
+                      </span>
+                    </div>
+                  </form>
+                )}
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

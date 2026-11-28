@@ -1,7 +1,11 @@
 'use client';
 
-import { useRef, useState, type CSSProperties, type FormEvent } from 'react';
+import { memo, useRef, useState, type CSSProperties, type FormEvent, type RefObject } from 'react';
 import Link from 'next/link';
+import type { Swiper as SwiperType } from 'swiper';
+import { A11y } from 'swiper/modules';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import 'swiper/css';
 import { ActionModal } from '@/components/action-modal';
 import { EventInquiryModal } from '@/components/event-inquiry-modal';
 import { ImageWithFallback } from '@/components/image-with-fallback';
@@ -69,15 +73,93 @@ const OPENING_HOURS = [
   { day: 'Sunday', hours: '12:00 PM – 10:30 PM' },
 ];
 
+const GALLERY_LOOP_IMAGES = [...GALLERY_IMAGES, ...GALLERY_IMAGES];
+const DINING_SWIPER_BREAKPOINTS = {
+  768: { slidesPerView: 1.55, spaceBetween: 48 },
+  1200: { slidesPerView: 1.72, spaceBetween: 72 },
+};
+
+const DiningGallerySwiper = memo(function DiningGallerySwiper({
+  swiperRef,
+}: {
+  swiperRef: RefObject<SwiperType | null>;
+}) {
+  const applyProgress = (swiper: SwiperType) => {
+    for (let i = 0; i < swiper.slides.length; i += 1) {
+      const slide = swiper.slides[i] as HTMLElement & { progress?: number };
+      const progress = slide.progress ?? 0;
+      const abs = Math.min(Math.abs(progress), 2);
+      const scale = Math.max(0.82, 1 - abs * 0.18);
+      const opacity = Math.max(0.85, 1 - abs * 0.1);
+      const card = slide.querySelector<HTMLElement>('.gallery-card');
+      if (card) {
+        card.style.transform = `scale(${scale})`;
+        card.style.opacity = String(opacity);
+      }
+    }
+  };
+
+  const syncProgress = (swiper: SwiperType) => {
+    swiper.updateSlidesProgress();
+    applyProgress(swiper);
+  };
+
+  const applyTransition = (swiper: SwiperType, duration: number) => {
+    for (let i = 0; i < swiper.slides.length; i += 1) {
+      const card = swiper.slides[i]?.querySelector<HTMLElement>('.gallery-card');
+      if (card) {
+        card.style.transitionDuration = `${duration}ms`;
+      }
+    }
+  };
+
+  return (
+    <Swiper
+      modules={[A11y]}
+      onSwiper={(swiper) => {
+        swiperRef.current = swiper;
+        syncProgress(swiper);
+      }}
+      onAfterInit={syncProgress}
+      onBreakpoint={syncProgress}
+      onResize={syncProgress}
+      onSetTranslate={applyProgress}
+      onProgress={applyProgress}
+      onSetTransition={applyTransition}
+      centeredSlides
+      loop
+      loopAdditionalSlides={2}
+      watchSlidesProgress
+      speed={550}
+      grabCursor
+      slidesPerView={1.2}
+      spaceBetween={20}
+      breakpoints={DINING_SWIPER_BREAKPOINTS}
+    >
+      {GALLERY_LOOP_IMAGES.map((img, idx) => (
+        <SwiperSlide key={`${img.src}-${idx}`}>
+          <div className="gallery-card aspect-[16/10] w-full overflow-hidden bg-creole shadow-xl transition-[transform,opacity] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform">
+            <ImageWithFallback
+              src={img.src}
+              alt={img.alt}
+              className="size-full object-cover"
+            />
+          </div>
+        </SwiperSlide>
+      ))}
+    </Swiper>
+  );
+});
+
 export function DiningPageClient() {
   const heroRef = useRef<HTMLElement>(null);
+  const gallerySwiperRef = useRef<SwiperType | null>(null);
   const [tracking, setTracking] = useState(false);
   const [reserveOpen, setReserveOpen] = useState(false);
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [signupOpen, setSignupOpen] = useState(false);
   const [signupEmail, setSignupEmail] = useState('');
   const [signupDone, setSignupDone] = useState(false);
-  const [galleryIndex, setGalleryIndex] = useState(0);
 
   function onHeroMouseMove(e: React.MouseEvent<HTMLElement>) {
     const rect = heroRef.current?.getBoundingClientRect();
@@ -98,9 +180,6 @@ export function DiningPageClient() {
     if (!signupEmail.trim()) return;
     setSignupDone(true);
   }
-
-  const prevIdx = (galleryIndex - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length;
-  const nextIdx = (galleryIndex + 1) % GALLERY_IMAGES.length;
 
   return (
     <main id="top" className="overflow-x-hidden bg-serenade text-heath">
@@ -288,7 +367,7 @@ export function DiningPageClient() {
               src={room.image}
               alt={room.title}
               loading="lazy"
-              className="size-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-105"
+              className="size-full object-cover"
             />
             {/* Inner inset border inside image */}
             <div
@@ -430,7 +509,7 @@ export function DiningPageClient() {
         </Reveal>
       </section>
 
-      {/* ================= 07. PHOTO GALLERY CAROUSEL ================= */}
+      {/* ================= 07. PHOTO GALLERY SWIPER CAROUSEL ================= */}
       <section
         id="gallery"
         aria-label="Photo Gallery"
@@ -438,7 +517,7 @@ export function DiningPageClient() {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-1/2 h-40 -translate-y-1/2 opacity-20"
+          className="pointer-events-none absolute inset-x-0 top-1/2 h-44 -translate-y-1/2 opacity-20"
           style={{
             backgroundImage: "url('/images/diamond-pattern.png')",
             backgroundRepeat: 'repeat-x',
@@ -446,50 +525,28 @@ export function DiningPageClient() {
           }}
         />
 
-        <div className="relative z-10 mx-auto flex max-w-[1320px] items-center justify-center gap-4 px-4 sm:gap-8">
-          {/* Prev Peek */}
-          <div className="hidden aspect-[16/10] w-[200px] shrink-0 overflow-hidden opacity-45 md:block lg:w-[260px]">
-            <ImageWithFallback
-              src={GALLERY_IMAGES[prevIdx].src}
-              alt={GALLERY_IMAGES[prevIdx].alt}
-              className="size-full object-cover"
-            />
-          </div>
+        <div className="relative z-10 w-full">
+          <DiningGallerySwiper swiperRef={gallerySwiperRef} />
 
-          <button
-            type="button"
-            onClick={() => setGalleryIndex(prevIdx)}
-            aria-label="Previous photo"
-            className="grid size-9 shrink-0 place-items-center rounded-full border border-heath/30 bg-serenade text-heath transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
-          >
-            ←
-          </button>
+          {/* Left / Right Arrows positioned below the bottom-left and bottom-right corners of center slide */}
+          <div className="mx-auto mt-4 flex w-[82%] items-center justify-between md:w-[63%] xl:w-[56%]">
+            <button
+              type="button"
+              onClick={() => gallerySwiperRef.current?.slidePrev()}
+              aria-label="Previous photo"
+              className="grid size-9 place-items-center rounded-full border border-heath/25 bg-serenade text-heath transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
+            >
+              ←
+            </button>
 
-          {/* Active Center Slide */}
-          <div className="aspect-[16/10] w-full max-w-[600px] overflow-hidden bg-creole shadow-xl">
-            <ImageWithFallback
-              src={GALLERY_IMAGES[galleryIndex].src}
-              alt={GALLERY_IMAGES[galleryIndex].alt}
-              className="size-full object-cover transition-all duration-500"
-            />
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setGalleryIndex(nextIdx)}
-            aria-label="Next photo"
-            className="grid size-9 shrink-0 place-items-center rounded-full border border-heath/30 bg-serenade text-heath transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
-          >
-            →
-          </button>
-
-          {/* Next Peek */}
-          <div className="hidden aspect-[16/10] w-[200px] shrink-0 overflow-hidden opacity-45 md:block lg:w-[260px]">
-            <ImageWithFallback
-              src={GALLERY_IMAGES[nextIdx].src}
-              alt={GALLERY_IMAGES[nextIdx].alt}
-              className="size-full object-cover"
-            />
+            <button
+              type="button"
+              onClick={() => gallerySwiperRef.current?.slideNext()}
+              aria-label="Next photo"
+              className="grid size-9 place-items-center rounded-full border border-heath/25 bg-serenade text-heath transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
+            >
+              →
+            </button>
           </div>
         </div>
       </section>
