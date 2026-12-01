@@ -1,5 +1,17 @@
 import type { Metadata } from 'next';
 import { DiningPageClient } from '@/components/dining-page-client';
+import {
+  ensurePageBySlug,
+  getPublicPageSections,
+  toDiningContactContent,
+  toDiningGalleryContent,
+  toDiningHeroContent,
+  toDiningIntroContent,
+  toDiningRegularsContent,
+  toDiningRoomsContent,
+} from '@/lib/pages';
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'Dining & Lounge — Samudhra',
@@ -7,6 +19,21 @@ export const metadata: Metadata = {
     'Explore The Dining Room, The Lounge, Private Dining, and our Photo Gallery at Samudhra.',
 };
 
-export default function DiningPage() {
-  return <DiningPageClient />;
+export default async function DiningPage() {
+  let sections = await getPublicPageSections('dining');
+  if (Object.keys(sections).length === 0) {
+    await ensurePageBySlug('dining');
+    sections = await getPublicPageSections('dining');
+  }
+
+  return (
+    <DiningPageClient
+      hero={toDiningHeroContent(sections['dining-hero'] ?? {})}
+      intro={toDiningIntroContent(sections['dining-intro'] ?? {})}
+      rooms={toDiningRoomsContent(sections['dining-rooms'] ?? {}).rooms}
+      regulars={toDiningRegularsContent(sections['dining-regulars'] ?? {})}
+      gallery={toDiningGalleryContent(sections['dining-gallery'] ?? {}).images}
+      contact={toDiningContactContent(sections['dining-contact'] ?? {})}
+    />
+  );
 }

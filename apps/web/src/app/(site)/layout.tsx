@@ -4,7 +4,7 @@ import { MagneticButtons, ScrollProgress } from '@/components/micro-interactions
 import { SiteFooter, type FooterColumn } from '@/components/site-footer';
 import { SiteHeader, type NavGroup } from '@/components/site-header';
 import { SmoothScroll } from '@/components/smooth-scroll';
-import { getPublicMenuById } from '@/lib/menus';
+import { getPublicMenusByIds } from '@/lib/menus';
 import { getPublicLayoutSettings, getPublicSiteSettings } from '@/lib/settings';
 
 // ISR: regenerate at most once every 60s per path, instead of hitting
@@ -81,36 +81,29 @@ const DEFAULT_FOOTER_COLUMNS: FooterColumn[] = [
   },
 ];
 
-async function getNavGroups(headerMenuId: string | null): Promise<NavGroup[]> {
-  if (!headerMenuId) return [];
-  const menu = await getPublicMenuById(headerMenuId);
-  if (!menu) return [];
+export default async function SiteLayout({ children }: { children: ReactNode }) {
+  const [site, layout] = await Promise.all([getPublicSiteSettings(), getPublicLayoutSettings()]);
+  const allMenuIds = [
+    ...(layout.headerMenuId ? [layout.headerMenuId] : []),
+    ...layout.footerMenuIds.filter((id): id is string => Boolean(id)),
+  ];
+  const menusById = await getPublicMenusByIds(allMenuIds);
 
-  return menu.items.map((item) => ({
-    label: item.label,
-    links: item.children.map((child) => ({ label: child.label, href: child.link })),
-  }));
-}
+  const headerMenu = layout.headerMenuId ? menusById.get(layout.headerMenuId) : undefined;
+  const dbNavGroups: NavGroup[] = headerMenu
+    ? headerMenu.items.map((item) => ({
+        label: item.label,
+        links: item.children.map((child) => ({ label: child.label, href: child.link })),
+      }))
+    : [];
 
-async function getFooterColumns(footerMenuIds: (string | null)[]): Promise<FooterColumn[]> {
-  const menus = await Promise.all(
-    footerMenuIds.map((id) => (id ? getPublicMenuById(id) : Promise.resolve(null))),
-  );
-
-  return menus
-    .filter((menu) => menu !== null)
+  const dbFooterColumns: FooterColumn[] = layout.footerMenuIds
+    .map((id) => (id ? menusById.get(id) : undefined))
+    .filter((menu): menu is NonNullable<typeof menu> => Boolean(menu))
     .map((menu) => ({
       heading: menu.name,
       links: menu.items.map((item) => ({ label: item.label, href: item.link })),
     }));
-}
-
-export default async function SiteLayout({ children }: { children: ReactNode }) {
-  const [site, layout] = await Promise.all([getPublicSiteSettings(), getPublicLayoutSettings()]);
-  const [dbNavGroups, dbFooterColumns] = await Promise.all([
-    getNavGroups(layout.headerMenuId),
-    getFooterColumns(layout.footerMenuIds),
-  ]);
 
   const navGroups = dbNavGroups.length > 0 ? dbNavGroups : DEFAULT_NAV_GROUPS;
   const footerColumns = dbFooterColumns.length > 0 ? dbFooterColumns : DEFAULT_FOOTER_COLUMNS;

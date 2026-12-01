@@ -1,9 +1,24 @@
 'use client';
 
 import { useRef, useState, type DragEvent } from 'react';
+import { useRouter } from 'next/navigation';
 import { DIAMOND_PATTERN_URL } from '@/lib/constants';
 import type { MediaItem } from '@/lib/media';
 import { uploadFileWithProgress } from '@/lib/upload-client';
+
+/** Client cache of newly uploaded items so sibling MediaPickers show them without a page reload. */
+let recentlyUploadedMedia: MediaItem[] = [];
+
+function mergeMediaLists(recent: MediaItem[], server: MediaItem[]): MediaItem[] {
+  const seen = new Set<string>();
+  const merged: MediaItem[] = [];
+  for (const item of [...recent, ...server]) {
+    if (seen.has(item.url)) continue;
+    seen.add(item.url);
+    merged.push(item);
+  }
+  return merged;
+}
 
 export function MediaPickerModal({
   media,
@@ -16,7 +31,10 @@ export function MediaPickerModal({
   onClose: () => void;
   onSet: (url: string) => void;
 }) {
-  const [items, setItems] = useState(media);
+  const router = useRouter();
+  const [items, setItems] = useState<MediaItem[]>(() =>
+    mergeMediaLists(recentlyUploadedMedia, media),
+  );
   const [selectedUrl, setSelectedUrl] = useState(currentUrl);
   const [dragging, setDragging] = useState(false);
   const [progress, setProgress] = useState<number | null>(null);
@@ -31,8 +49,10 @@ export function MediaPickerModal({
     setProgress(0);
     try {
       const item = await uploadFileWithProgress(file, setProgress);
-      setItems((prev) => [item, ...prev]);
+      recentlyUploadedMedia = mergeMediaLists([item], recentlyUploadedMedia);
+      setItems((prev) => mergeMediaLists([item], prev));
       setSelectedUrl(item.url);
+      router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Upload failed.');
     }

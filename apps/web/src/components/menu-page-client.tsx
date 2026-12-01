@@ -3,15 +3,13 @@
 import { useState, type FormEvent } from 'react';
 import { ImageWithFallback } from '@/components/image-with-fallback';
 import { Reveal } from '@/components/scroll-reveal';
-
-interface MenuDish {
-  name: string;
-  price: string;
-  ingredients: string;
-  story: string;
-  dietary: string;
-  isVeg: boolean;
-}
+import type {
+  MenuCategoryContent,
+  MenuHeroContent,
+  MenuIntroContent,
+  MenuReservationContent,
+} from '@/lib/pages';
+import { sanitizeImageUrl } from '@/lib/safe-url';
 
 function VegSymbol({ isVeg }: { isVeg: boolean }) {
   return (
@@ -29,227 +27,22 @@ function VegSymbol({ isVeg }: { isVeg: boolean }) {
   );
 }
 
-interface MenuCategory {
-  id: string;
-  title: string;
-  theme: 'serenade' | 'zest' | 'heath';
-  imageSide: 'left' | 'right';
-  image: string;
-  dishes: MenuDish[];
-}
-
-const MENU_CATEGORIES: MenuCategory[] = [
-  {
-    id: 'signature-plates',
-    title: 'Signature Plates',
-    theme: 'serenade',
-    imageSide: 'right',
-    image: '/images/beetroot-dish.jpg',
-    dishes: [
-      {
-        name: 'Beetroot Murgh Tikka',
-        price: '$24',
-        ingredients: 'Chicken tikka, roasted beetroot, watermelon radish',
-        story: 'Char-grilled free-range chicken marinated in spiced yogurt, served over roasted beetroot purée and crisp radish.',
-        dietary: 'Gluten-Free · 420 kcal',
-        isVeg: false,
-      },
-      {
-        name: 'Tandoori Broccoli',
-        price: '$16',
-        ingredients: 'Cheese & cashew marinade, chaat masala',
-        story: 'Tender florets glazed in aged cheddar, roasted cashew cream, and smoky tandoor char.',
-        dietary: 'Vegetarian · 310 kcal',
-        isVeg: true,
-      },
-      {
-        name: 'Lamb Seekh Kebab',
-        price: '$22',
-        ingredients: 'Minced lamb, mint chutney, pickled onion',
-        story: 'Hand-minced spiced lamb skewers roasted over live coals with bright garden mint.',
-        dietary: 'Gluten-Free · 480 kcal',
-        isVeg: false,
-      },
-      {
-        name: 'Paneer Tikka Shashlik',
-        price: '$18',
-        ingredients: 'Paneer, peppers, onion, ajwain',
-        story: 'House-pressed cottage cheese skewered with charred bell peppers and carom seed.',
-        dietary: 'Vegetarian · 390 kcal',
-        isVeg: true,
-      },
-    ],
-  },
-  {
-    id: 'curries',
-    title: 'Curries',
-    theme: 'serenade',
-    imageSide: 'left',
-    image: '/images/curry-bowl.webp',
-    dishes: [
-      {
-        name: 'Butter Chicken',
-        price: '$23',
-        ingredients: 'Tandoori chicken, tomato & butter makhani',
-        story: 'Slow-simmered vine tomatoes, cultured butter, and dried fenugreek leaves.',
-        dietary: 'Gluten-Free · 620 kcal',
-        isVeg: false,
-      },
-      {
-        name: 'Dal Makhani',
-        price: '$17',
-        ingredients: 'Black lentils, cooked overnight',
-        story: 'Whole urad lentils simmered for 18 hours over dying embers with ginger and cream.',
-        dietary: 'Vegetarian · Gluten-Free · 440 kcal',
-        isVeg: true,
-      },
-      {
-        name: 'Lamb Rogan Josh',
-        price: '$26',
-        ingredients: 'Kashmiri chilli, fennel, dry ginger',
-        story: 'Braised lamb shoulder in an aromatic Kashmiri gravy tinted with ratan jot.',
-        dietary: 'Gluten-Free · 590 kcal',
-        isVeg: false,
-      },
-      {
-        name: 'Palak Paneer',
-        price: '$19',
-        ingredients: 'Spinach, paneer, garlic tadka',
-        story: 'Velvety baby spinach tempered with toasted garlic, cumin, and soft paneer.',
-        dietary: 'Vegetarian · Gluten-Free · 410 kcal',
-        isVeg: true,
-      },
-      {
-        name: 'Goan Prawn Curry',
-        price: '$27',
-        ingredients: 'Coconut, kokum, tamarind',
-        story: 'Coastal tiger prawns simmered in fresh pressed coconut milk and tangy kokum.',
-        dietary: 'Gluten-Free · Dairy-Free · 460 kcal',
-        isVeg: false,
-      },
-    ],
-  },
-  {
-    id: 'biryani-rice',
-    title: 'Biryani & Rice',
-    theme: 'serenade',
-    imageSide: 'right',
-    image: '/images/biryani-dish.jpg',
-    dishes: [
-      {
-        name: 'Hyderabadi Chicken Dum Biryani',
-        price: '$25',
-        ingredients: 'Aged basmati, saffron, egg, raita',
-        story: 'Sealed in pastry and slow-steamed with caramelized onions, mint, and saffron milk.',
-        dietary: '680 kcal',
-        isVeg: false,
-      },
-      {
-        name: 'Subz Dum Biryani',
-        price: '$20',
-        ingredients: 'Seasonal vegetables, saffron, mint',
-        story: 'Layered market vegetables and fragrant basmati steamed with rose water and whole spices.',
-        dietary: 'Vegetarian · 520 kcal',
-        isVeg: true,
-      },
-      {
-        name: 'Gosht Biryani',
-        price: '$28',
-        ingredients: 'Lamb, whole spices, kewra',
-        story: 'Bone-in lamb braised until tender and steamed beneath long-grain basmati.',
-        dietary: '740 kcal',
-        isVeg: false,
-      },
-      {
-        name: 'Saffron Jeera Rice',
-        price: '$7',
-        ingredients: 'Basmati, cumin, ghee',
-        story: 'Fluffy aged basmati tempered with toasted cumin seeds and clarified butter.',
-        dietary: 'Vegetarian · Gluten-Free · 290 kcal',
-        isVeg: true,
-      },
-    ],
-  },
-  {
-    id: 'weekend-thali',
-    title: 'Weekend Thali',
-    theme: 'zest',
-    imageSide: 'left',
-    image: '/images/thali-plate.jpg',
-    dishes: [
-      {
-        name: 'Samudhra Vegetarian Thali',
-        price: '$32',
-        ingredients: 'Eight bowls, rice, bread & dessert',
-        story: 'A rotating weekend feast of seasonal curries, dal, raita, farsan, naan, rice, and mithai.',
-        dietary: 'Vegetarian · Sat & Sun',
-        isVeg: true,
-      },
-      {
-        name: 'Samudhra Non-Vegetarian Thali',
-        price: '$38',
-        ingredients: 'Chicken, lamb, dal, rice & dessert',
-        story: 'Our signature weekend platter pairing regional meat curries with classic accompaniments.',
-        dietary: 'Sat & Sun',
-        isVeg: false,
-      },
-      {
-        name: 'Little Thali',
-        price: '$18',
-        ingredients: 'A gentle thali for younger guests',
-        story: 'Mild butter curry, dal, warm naan, basmati rice, and mango sweet.',
-        dietary: 'Kids · Sat & Sun',
-        isVeg: true,
-      },
-    ],
-  },
-  {
-    id: 'bar-cocktails',
-    title: 'Bar & Cocktails',
-    theme: 'heath',
-    imageSide: 'right',
-    image: '/images/cocktails-bar.jpg',
-    dishes: [
-      {
-        name: 'Saffron Old Fashioned',
-        price: '$15',
-        ingredients: 'Bourbon, saffron honey, star anise',
-        story: 'Small-batch bourbon stirred with Kashmiri saffron honey and smoked star anise.',
-        dietary: 'Signature Cocktail',
-        isVeg: true,
-      },
-      {
-        name: 'Masala Chai Martini',
-        price: '$14',
-        ingredients: 'Vodka, chai reduction, cardamom',
-        story: 'Velvety espresso-style martini shaken with spiced Assam chai reduction.',
-        dietary: 'Signature Cocktail',
-        isVeg: true,
-      },
-      {
-        name: 'Rose & Cardamom Spritz',
-        price: '$13',
-        ingredients: 'Gin, rose, cardamom, soda',
-        story: 'Botanical gin lifted with Damascus rose water, crushed green cardamom, and crisp soda.',
-        dietary: 'Signature Cocktail',
-        isVeg: true,
-      },
-      {
-        name: 'Mango Lassi',
-        price: '$7',
-        ingredients: 'Alphonso mango, yoghurt — zero proof',
-        story: 'Chilled Ratnagiri Alphonso mango blended with house-cultured yogurt and cardamom.',
-        dietary: 'Zero Proof · Vegetarian',
-        isVeg: true,
-      },
-    ],
-  },
-];
-
 const GUEST_OPTIONS = ['1 guest', '2 guests', '3 guests', '4 guests', '5 guests', '6+ guests'];
 const TIME_OPTIONS = ['5:30 pm', '6:00 pm', '6:30 pm', '7:00 pm', '7:30 pm', '8:00 pm', '8:30 pm'];
 
-export function MenuPageClient() {
+export interface MenuPageClientProps {
+  hero?: MenuHeroContent;
+  intro?: MenuIntroContent;
+  categories?: MenuCategoryContent[];
+  reservationCopy?: MenuReservationContent;
+}
+
+export function MenuPageClient({
+  hero = { image: '' },
+  intro = { eyebrow: '', heading: '', description: '' },
+  categories = [],
+  reservationCopy = { heading: '', ctaLabel: '' },
+}: MenuPageClientProps) {
   const [activeDish, setActiveDish] = useState<string | null>(null);
   const [reservation, setReservation] = useState({
     guests: '2 guests',
@@ -257,6 +50,7 @@ export function MenuPageClient() {
     time: '7:00 pm',
   });
   const [booked, setBooked] = useState(false);
+  const heroImage = sanitizeImageUrl(hero.image);
 
   function scrollToCategory(id: string) {
     window.dispatchEvent(
@@ -272,35 +66,35 @@ export function MenuPageClient() {
   return (
     <main id="top" className="overflow-x-hidden bg-serenade text-heath">
       {/* ================= 01. TOP HERO BANNER IMAGE ================= */}
-      <section aria-label="The Menu showcase image" className="w-full overflow-hidden bg-creole">
-        <div className="h-[calc(100dvh-72px)] min-h-[480px] w-full sm:h-[calc(100dvh-92px)]">
-          <ImageWithFallback
-            src="/images/thali-plate.jpg"
-            alt="Samudhra traditional thali spread"
-            className="size-full object-cover"
-          />
-        </div>
-      </section>
+      {heroImage ? (
+        <section aria-label="The Menu showcase image" className="w-full overflow-hidden bg-creole">
+          <div className="h-[calc(100dvh-72px)] min-h-[480px] w-full sm:h-[calc(100dvh-92px)]">
+            <ImageWithFallback
+              src={heroImage}
+              alt={intro.heading || 'The Menu'}
+              className="size-full object-cover"
+            />
+          </div>
+        </section>
+      ) : null}
 
       {/* ================= 02. THE MENU INTRO & CATEGORY JUMP PILLS ================= */}
       <section className="border-b border-heath/12 bg-serenade pt-[clamp(56px,6vw,90px)] pb-[clamp(48px,5vw,76px)]">
         <div className="mx-auto max-w-[1120px] px-6 sm:px-10">
           <Reveal>
             <p className="text-[clamp(10px,0.8vw,11px)] font-semibold tracking-[0.26em] text-zest uppercase">
-              Samudhra · Contemporary Indian
+              {intro.eyebrow}
             </p>
             <h1 className="mt-3 text-[clamp(54px,11.8vw,170px)] leading-[0.94] font-normal tracking-[-0.025em] text-heath">
-              The Menu
+              {intro.heading}
             </h1>
             <p className="mt-5 max-w-[540px] text-[clamp(14px,1.15vw,16px)] leading-[1.68] text-heath/75">
-              Regional recipes, seasonal produce and a few family secrets — plated for today. Hover
-              over any dish, or tap it on your phone, to read the full story: ingredients, nutrition
-              and price.
+              {intro.description}
             </p>
 
             {/* Category Jump Buttons — Smooth Scroll to Sections Below */}
             <nav aria-label="Menu categories" className="mt-7 flex flex-wrap gap-2.5">
-              {MENU_CATEGORIES.map((cat) => (
+              {categories.map((cat) => (
                 <button
                   key={cat.id}
                   type="button"
@@ -316,7 +110,7 @@ export function MenuPageClient() {
       </section>
 
       {/* ================= 03–07. MENU CATEGORY SECTIONS ================= */}
-      {MENU_CATEGORIES.map((cat) => {
+      {categories.map((cat) => {
         const isHeath = cat.theme === 'heath';
         const isZest = cat.theme === 'zest';
         const bgClass = isHeath
@@ -386,18 +180,19 @@ export function MenuPageClient() {
           </Reveal>
         );
 
-        const photoBlock = (
+        const catImage = sanitizeImageUrl(cat.image);
+        const photoBlock = catImage ? (
           <Reveal variant="clip" delay={120} className="lg:col-span-6">
             <div className="group mx-auto aspect-[4/4.2] w-full max-w-[440px] overflow-hidden rounded-[18px] bg-creole/20 shadow-[0_24px_50px_-16px_rgba(29,5,6,0.4)]">
               <ImageWithFallback
-                src={cat.image}
+                src={catImage}
                 alt={cat.title}
                 loading="lazy"
                 className="size-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
               />
             </div>
           </Reveal>
-        );
+        ) : null;
 
         return (
           <section
@@ -436,7 +231,7 @@ export function MenuPageClient() {
               id="menu-reservation-title"
               className="text-center text-[clamp(28px,2.8vw,40px)] font-normal tracking-[-0.01em] text-serenade"
             >
-              Reservation
+              {reservationCopy.heading}
             </h2>
 
             {booked ? (
@@ -511,7 +306,7 @@ export function MenuPageClient() {
                   type="submit"
                   className="group inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-zest px-6 text-[11px] font-semibold tracking-[0.16em] text-heath uppercase transition-colors duration-300 hover:bg-serenade cursor-pointer"
                 >
-                  <span>Book a table</span>
+                  <span>{reservationCopy.ctaLabel || 'Book a table'}</span>
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"

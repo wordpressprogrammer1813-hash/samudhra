@@ -2,7 +2,7 @@ import { HeroSection } from '@/components/hero-section';
 import { HomeSectionsClient } from '@/components/home-sections-client';
 import { SignatureDishes } from '@/components/signature-dishes';
 import {
-  getPublicSectionContent,
+  getPublicPageSections,
   toCateringEventsContent,
   toContactContent,
   toDiningLoungeContent,
@@ -19,25 +19,18 @@ function str(value: string): string | undefined {
 }
 
 export default async function HomePage() {
-  const [heroRaw, menuRaw, thaliRaw, diningRaw, storyRaw, cateringRaw, contactRaw, locationGate, site] =
-    await Promise.all([
-      getPublicSectionContent('home', 'hero'),
-      getPublicSectionContent('home', 'menu-showcase'),
-      getPublicSectionContent('home', 'weekend-thali'),
-      getPublicSectionContent('home', 'dining-lounge'),
-      getPublicSectionContent('home', 'our-story'),
-      getPublicSectionContent('home', 'catering-events'),
-      getPublicSectionContent('home', 'contact'),
-      getPublicLocationGateSettings(),
-      getPublicSiteSettings(),
-    ]);
-  const hero = toHeroContent(heroRaw ?? {});
-  const menu = toMenuShowcaseContent(menuRaw ?? {});
-  const thali = toWeekendThaliContent(thaliRaw ?? {});
-  const dining = toDiningLoungeContent(diningRaw ?? {});
-  const story = toOurStoryContent(storyRaw ?? {});
-  const catering = toCateringEventsContent(cateringRaw ?? {});
-  const contact = toContactContent(contactRaw ?? {});
+  const [sections, locationGate, site] = await Promise.all([
+    getPublicPageSections('home'),
+    getPublicLocationGateSettings(),
+    getPublicSiteSettings(),
+  ]);
+  const hero = toHeroContent(sections['hero'] ?? {});
+  const menu = toMenuShowcaseContent(sections['menu-showcase'] ?? {});
+  const thali = toWeekendThaliContent(sections['weekend-thali'] ?? {});
+  const dining = toDiningLoungeContent(sections['dining-lounge'] ?? {});
+  const story = toOurStoryContent(sections['our-story'] ?? {});
+  const catering = toCateringEventsContent(sections['catering-events'] ?? {});
+  const contact = toContactContent(sections['contact'] ?? {});
 
   // Empty admin fields stay empty: each section hides what isn't filled in,
   // rather than falling back to hardcoded placeholder copy.

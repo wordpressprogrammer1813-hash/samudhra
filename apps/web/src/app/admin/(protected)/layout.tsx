@@ -1,6 +1,8 @@
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { AdminNav } from '@/components/admin-nav';
+import { isAdminAuthenticated } from '@/lib/admin-auth';
 import { getSiteSettings } from '@/lib/settings';
 import { logout } from '../login/actions';
 
@@ -12,6 +14,10 @@ const NAV_ITEMS = [
 ];
 
 export default async function AdminLayout({ children }: { children: ReactNode }) {
+  if (!(await isAdminAuthenticated())) {
+    redirect('/admin/login');
+  }
+
   const site = await getSiteSettings();
 
   return (

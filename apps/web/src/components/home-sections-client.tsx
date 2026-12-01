@@ -173,19 +173,19 @@ export function HomeSectionsClient({
         socialLinks={locationGate?.socialLinks}
       />
 
-      {/* Fixed location switcher — reopens the gate so guests can change city. */}
+      {/* Fixed location switcher — square icon button that expands on hover to show full label. */}
       {hasCards && !isGateOpen ? (
         <button
           type="button"
           onClick={handleReopenGate}
           aria-label="Change location"
-          className="group fixed right-5 bottom-5 z-40 inline-flex items-center gap-2 rounded-full border border-heath/15 bg-heath py-3 pr-4 pl-3.5 text-serenade shadow-[0_14px_34px_-12px_rgba(29,5,6,0.65)] transition-colors duration-300 hover:bg-zest hover:text-heath sm:right-7 sm:bottom-7"
+          className="group fixed right-5 bottom-5 z-40 inline-flex h-12 min-w-12 items-center justify-center rounded-[10px] border border-heath/15 bg-heath px-3.5 text-serenade shadow-[0_14px_34px_-12px_rgba(29,5,6,0.65)] transition-all duration-300 hover:gap-2.5 hover:bg-zest hover:px-4 hover:text-heath sm:right-7 sm:bottom-7"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-5 shrink-0">
             <path d="M12 21s7-5.686 7-11a7 7 0 1 0-14 0c0 5.314 7 11 7 11z" />
             <circle cx="12" cy="10" r="2.6" />
           </svg>
-          <span className="max-w-0 overflow-hidden whitespace-nowrap text-[11px] font-medium tracking-[0.18em] uppercase opacity-0 transition-all duration-300 group-hover:max-w-[160px] group-hover:opacity-100">
+          <span className="max-w-0 overflow-hidden whitespace-nowrap text-[11px] font-medium tracking-[0.18em] uppercase opacity-0 transition-all duration-300 group-hover:max-w-[180px] group-hover:opacity-100">
             {selectedLocation || 'Location'}
           </span>
         </button>

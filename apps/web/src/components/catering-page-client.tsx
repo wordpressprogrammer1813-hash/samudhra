@@ -5,57 +5,12 @@ import Link from 'next/link';
 import { ImageWithFallback } from '@/components/image-with-fallback';
 import { Reveal } from '@/components/scroll-reveal';
 import { HERO_GLINT_SIZE, HERO_GLINT_URL } from '@/lib/constants';
-
-interface CateringSlide {
-  title: string;
-  subtitle: string;
-  image: string;
-}
-
-const CATERING_SLIDES: CateringSlide[] = [
-  {
-    title: 'Signature Plates',
-    subtitle: 'Familiar flavours, refined for the table',
-    image: '/images/beetroot-dish.jpg',
-  },
-  {
-    title: 'Hyderabadi Biryani',
-    subtitle: 'Aged basmati, saffron and slow-cooked aromatics',
-    image: '/images/biryani-dish.jpg',
-  },
-  {
-    title: 'Weekend Thali',
-    subtitle: 'Many small bowls around one generous platter',
-    image: '/images/thali-plate.jpg',
-  },
-  {
-    title: 'Curries & Tandoor',
-    subtitle: 'Rich gravies and live-fire classics for every guest',
-    image: '/images/curry-bowl.webp',
-  },
-  {
-    title: 'Craft Cocktails',
-    subtitle: 'Spiced pours and zero-proof pairings from our bar',
-    image: '/images/cocktails-bar.jpg',
-  },
-];
-
-const MARQUEE_IMAGES = [
-  { src: '/images/cocktails-bar.jpg', alt: 'Signature cocktails for your event' },
-  { src: '/images/bartender-mixing.jpg', alt: 'Private bar service' },
-  { src: '/images/biryani-dish.jpg', alt: 'Catering biryani platter' },
-  { src: '/images/beetroot-dish.jpg', alt: 'Plated starter dish' },
-  { src: '/images/thali-plate.jpg', alt: 'Traditional thali feast' },
-  { src: '/images/curry-bowl.webp', alt: 'Slow-cooked Indian curry' },
-];
-
-const OCCASION_OPTIONS = [
-  'Catering at your venue',
-  'Private Dining Room',
-  'Wedding & Sangeet',
-  'Corporate Gathering',
-  'Family Celebration',
-];
+import type {
+  CateringHeroContent,
+  CateringInquiryContent,
+  CateringMarqueeContent,
+} from '@/lib/pages';
+import { sanitizeHref, sanitizeImageUrl } from '@/lib/safe-url';
 
 function getArcDiff(idx: number, activeIdx: number, total: number) {
   let diff = (idx - activeIdx + total) % total;
@@ -63,7 +18,47 @@ function getArcDiff(idx: number, activeIdx: number, total: number) {
   return diff;
 }
 
-export function CateringPageClient() {
+export interface CateringPageClientProps {
+  hero?: CateringHeroContent;
+  marquee?: CateringMarqueeContent;
+  inquiry?: CateringInquiryContent;
+}
+
+export function CateringPageClient({
+  hero = {
+    eyebrow: '',
+    titleNormal: '',
+    titleAccent: '',
+    subtitle: '',
+    primaryCtaLabel: '',
+    secondaryCtaLabel: '',
+    secondaryCtaHref: '/menu',
+    slides: [],
+  },
+  marquee = {
+    headingPrefix: '',
+    headingAccent: '',
+    headingSuffix: '',
+    description: '',
+    images: [],
+  },
+  inquiry = {
+    eyebrow: '',
+    headingLine1: '',
+    headingAccent: '',
+    description: '',
+    formEyebrow: '',
+    formHeading: '',
+    locations: [],
+    occasions: [],
+    submitLabel: '',
+  },
+}: CateringPageClientProps) {
+  const slides = hero.slides;
+  const marqueeImages = marquee.images;
+  const locationOptions = inquiry.locations;
+  const occasionOptions = inquiry.occasions;
+
   const [slideIndex, setSlideIndex] = useState(0);
   const [prevSlideIndex, setPrevSlideIndex] = useState(0);
   const [tracking, setTracking] = useState(false);
@@ -73,20 +68,21 @@ export function CateringPageClient() {
   const dragStartXRef = useRef<number | null>(null);
 
   const [form, setForm] = useState({
-    location: 'New Jersey',
+    location: locationOptions[0] ?? '',
     name: '',
     email: '',
-    occasion: 'Catering at your venue',
+    occasion: occasionOptions[0] ?? '',
     guests: '',
     date: '',
     notes: '',
   });
   const [submitted, setSubmitted] = useState(false);
 
-  const activeSlide = CATERING_SLIDES[slideIndex] ?? CATERING_SLIDES[0];
+  const activeSlide = slides[slideIndex] ?? slides[0];
 
   function goToSlide(nextIdx: number) {
-    const normalized = (nextIdx + CATERING_SLIDES.length) % CATERING_SLIDES.length;
+    if (slides.length === 0) return;
+    const normalized = (nextIdx + slides.length) % slides.length;
     setPrevSlideIndex(slideIndex);
     setSlideIndex(normalized);
   }
@@ -138,7 +134,7 @@ export function CateringPageClient() {
         <section
           ref={heroRef}
           onMouseMove={onHeroMouseMove}
-          className="relative overflow-hidden rounded-b-[120px] bg-serenade pt-12 pb-20 sm:rounded-b-[220px] sm:pt-16 sm:pb-24 md:rounded-b-[320px] lg:rounded-b-[420px] xl:rounded-b-[480px]"
+          className="relative flex min-h-[calc(100vh-72px)] min-h-[calc(100dvh-72px)] flex-col justify-center overflow-hidden rounded-b-[120px] bg-serenade pt-10 pb-16 sm:min-h-[calc(100vh-92px)] sm:min-h-[calc(100dvh-92px)] sm:rounded-b-[220px] sm:pt-12 sm:pb-20 md:rounded-b-[320px] lg:rounded-b-[420px] xl:rounded-b-[480px]"
         >
           {/* Subtle Diamond Pattern Background */}
           <div
@@ -189,19 +185,20 @@ export function CateringPageClient() {
             }
           />
 
-          <div className="relative z-10 mx-auto max-w-[1180px] px-6 text-center">
+          <div className="relative z-10 mx-auto w-full max-w-[1180px] px-6 text-center">
             <p className="flex items-center justify-center gap-3 text-[clamp(11px,0.85vw,12px)] font-semibold tracking-[0.26em] text-korma uppercase">
               <span className="h-px w-7 bg-zest" />
-              Samudhra · Catering &amp; Events
+              {hero.eyebrow}
               <span className="h-px w-7 bg-zest" />
             </p>
 
             <h1 className="mt-4 text-[clamp(38px,5.5vw,80px)] leading-[0.98] font-normal tracking-[-0.02em] text-heath">
-              Catering <span className="text-zest">&amp; Events</span>
+              {hero.titleNormal}{' '}
+              {hero.titleAccent ? <span className="text-zest">{hero.titleAccent}</span> : null}
             </h1>
 
             <p className="mt-3 text-[clamp(15px,1.55vw,22px)] font-normal text-heath/75">
-              Rooted in tradition. Served your way.
+              {hero.subtitle}
             </p>
 
             {/* Curved Arc Circle Slider */}
@@ -247,10 +244,11 @@ export function CateringPageClient() {
 
                 {/* 5-Slot Curved Arc Stage (zero clipping, active slide always centered) */}
                 <div className="relative mx-auto h-[215px] max-w-[1060px] sm:h-[265px]">
-                  {CATERING_SLIDES.map((slide, idx) => {
-                    const diff = getArcDiff(idx, slideIndex, CATERING_SLIDES.length);
-                    const prevDiff = getArcDiff(idx, prevSlideIndex, CATERING_SLIDES.length);
+                  {slides.map((slide, idx) => {
+                    const diff = getArcDiff(idx, slideIndex, slides.length);
+                    const prevDiff = getArcDiff(idx, prevSlideIndex, slides.length);
                     const isWrapping = Math.abs(diff - prevDiff) > 2;
+                    const slideImg = sanitizeImageUrl(slide.image);
 
                     const translateXPercent =
                       diff === 0
@@ -289,11 +287,13 @@ export function CateringPageClient() {
                           }}
                           className="aspect-square size-[180px] overflow-hidden rounded-full shadow-[0_0_0_5px_#FFF8ED,0_0_0_7px_#4D0F10,0_18px_35px_-14px_rgba(77,15,16,0.28)] transition-[transform,opacity] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform sm:size-[205px] lg:size-[215px]"
                         >
-                          <ImageWithFallback
-                            src={slide.image}
-                            alt={slide.title}
-                            className="size-full object-cover"
-                          />
+                          {slideImg ? (
+                            <ImageWithFallback
+                              src={slideImg}
+                              alt={slide.title}
+                              className="size-full object-cover"
+                            />
+                          ) : null}
                         </div>
                       </div>
                     );
@@ -313,16 +313,20 @@ export function CateringPageClient() {
 
               {/* Active Slide Label + Dots + CTAs centered directly below center circle */}
               <div className="relative z-20 mt-4 flex flex-col items-center sm:-mt-6">
-                <h2 className="text-[clamp(22px,2.2vw,30px)] font-normal text-heath">
-                  {activeSlide.title}
-                </h2>
-                <p className="mt-1 text-[13px] text-heath/70">{activeSlide.subtitle}</p>
+                {activeSlide ? (
+                  <>
+                    <h2 className="text-[clamp(22px,2.2vw,30px)] font-normal text-heath">
+                      {activeSlide.title}
+                    </h2>
+                    <p className="mt-1 text-[13px] text-heath/70">{activeSlide.subtitle}</p>
+                  </>
+                ) : null}
 
                 {/* Dots */}
                 <div className="mt-3.5 flex items-center gap-2">
-                  {CATERING_SLIDES.map((s, idx) => (
+                  {slides.map((s, idx) => (
                     <button
-                      key={s.title}
+                      key={`${s.title}-${idx}`}
                       type="button"
                       onClick={() => goToSlide(idx)}
                       aria-label={`Slide ${idx + 1}: ${s.title}`}
@@ -337,19 +341,23 @@ export function CateringPageClient() {
 
                 {/* Buttons */}
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                  <button
-                    type="button"
-                    onClick={scrollToForm}
-                    className="inline-flex min-h-[38px] items-center justify-center rounded-full bg-heath px-6 text-[10px] font-semibold tracking-[0.2em] text-serenade uppercase transition-colors hover:bg-zest hover:text-heath cursor-pointer"
-                  >
-                    Plan an Event
-                  </button>
-                  <Link
-                    href="/menu"
-                    className="inline-flex min-h-[38px] items-center justify-center rounded-full border border-heath/45 px-6 text-[10px] font-semibold tracking-[0.2em] text-heath uppercase transition-colors hover:bg-heath hover:text-serenade"
-                  >
-                    View Catering Menu
-                  </Link>
+                  {hero.primaryCtaLabel ? (
+                    <button
+                      type="button"
+                      onClick={scrollToForm}
+                      className="inline-flex min-h-[38px] items-center justify-center rounded-full bg-heath px-6 text-[10px] font-semibold tracking-[0.2em] text-serenade uppercase transition-colors hover:bg-zest hover:text-heath cursor-pointer"
+                    >
+                      {hero.primaryCtaLabel}
+                    </button>
+                  ) : null}
+                  {hero.secondaryCtaLabel ? (
+                    <Link
+                      href={sanitizeHref(hero.secondaryCtaHref, '/menu')}
+                      className="inline-flex min-h-[38px] items-center justify-center rounded-full border border-heath/45 px-6 text-[10px] font-semibold tracking-[0.2em] text-heath uppercase transition-colors hover:bg-heath hover:text-serenade"
+                    >
+                      {hero.secondaryCtaLabel}
+                    </Link>
+                  ) : null}
                 </div>
               </div>
             </div>
@@ -368,34 +376,42 @@ export function CateringPageClient() {
         <div className="mx-auto max-w-[820px] px-6">
           <Reveal>
             <h2 className="text-[clamp(32px,3.4vw,48px)] leading-[1.08] font-normal tracking-[-0.015em] text-heath">
-              We bring <span className="text-zest italic">the table</span> to you.
+              {marquee.headingPrefix}{' '}
+              {marquee.headingAccent ? (
+                <span className="text-zest italic">{marquee.headingAccent}</span>
+              ) : null}{' '}
+              {marquee.headingSuffix}
             </h2>
             <p className="mx-auto mt-4 max-w-[540px] text-[clamp(14px,1.15vw,16px)] leading-[1.68] text-heath/75">
-              From an intimate dinner at home to a full celebration, Samudhra brings the
-              traditions, spices and regional flavours of Indian cooking to your occasion — at our
-              rooms or yours.
+              {marquee.description}
             </p>
           </Reveal>
         </div>
 
         {/* Continuous Horizontal Marquee Slider */}
-        <div className="mt-12 w-full overflow-hidden">
-          <div className="marquee-track flex w-max gap-5 pr-5">
-            {[...MARQUEE_IMAGES, ...MARQUEE_IMAGES].map((img, idx) => (
-              <div
-                key={`${img.src}-${idx}`}
-                className="aspect-[4/3] w-[260px] shrink-0 overflow-hidden rounded-[14px] bg-creole shadow-md sm:w-[320px] lg:w-[360px]"
-              >
-                <ImageWithFallback
-                  src={img.src}
-                  alt={img.alt}
-                  loading="lazy"
-                  className="size-full object-cover transition-transform duration-700 hover:scale-105"
-                />
-              </div>
-            ))}
+        {marqueeImages.length > 0 ? (
+          <div className="mt-12 w-full overflow-hidden">
+            <div className="marquee-track flex w-max gap-5 pr-5">
+              {[...marqueeImages, ...marqueeImages].map((img, idx) => {
+                const imgUrl = sanitizeImageUrl(img.src);
+                if (!imgUrl) return null;
+                return (
+                  <div
+                    key={`${img.src}-${idx}`}
+                    className="aspect-[4/3] w-[260px] shrink-0 overflow-hidden rounded-[14px] bg-creole shadow-md sm:w-[320px] lg:w-[360px]"
+                  >
+                    <ImageWithFallback
+                      src={imgUrl}
+                      alt={img.alt}
+                      loading="lazy"
+                      className="size-full object-cover transition-transform duration-700 hover:scale-105"
+                    />
+                  </div>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        ) : null}
       </section>
 
       {/* ================= 04. PLAN YOUR EVENT (With Hero Hover Glint Effect) ================= */}
@@ -442,18 +458,17 @@ export function CateringPageClient() {
               <div className="flex flex-col items-start">
                 <span className="flex items-center gap-3 text-[clamp(11px,0.85vw,12px)] font-semibold tracking-[0.24em] text-zest uppercase">
                   <span className="h-px w-6 bg-zest" />
-                  Event Inquiry
+                  {inquiry.eyebrow}
                 </span>
 
                 <h2 className="mt-4 text-[clamp(32px,3.6vw,52px)] leading-[1.06] font-normal tracking-[-0.02em] text-serenade">
-                  Plan your
+                  {inquiry.headingLine1}
                   <br />
-                  <span className="text-zest italic">event</span>
+                  <span className="text-zest italic">{inquiry.headingAccent}</span>
                 </h2>
 
                 <p className="mt-5 max-w-[360px] text-[clamp(14px,1.15vw,16px)] leading-[1.68] text-serenade/80">
-                  Whether it’s a quiet dinner for twelve or a gathering for many — share a few
-                  details and we’ll take care of the rest.
+                  {inquiry.description}
                 </p>
               </div>
             </Reveal>
@@ -462,10 +477,10 @@ export function CateringPageClient() {
             <Reveal delay={120} className="lg:col-span-7">
               <div className="rounded-[6px] border-t-[3px] border-zest bg-serenade p-7 text-heath shadow-2xl sm:p-10">
                 <span className="block text-[clamp(11px,0.85vw,12px)] font-semibold tracking-[0.22em] text-zest uppercase">
-                  Event Inquiry
+                  {inquiry.formEyebrow}
                 </span>
                 <h3 className="mt-2 text-[clamp(15px,1.15vw,16px)] font-medium text-heath">
-                  Tell us about your occasion
+                  {inquiry.formHeading}
                 </h3>
 
                 {submitted ? (
@@ -490,7 +505,7 @@ export function CateringPageClient() {
                         Location
                       </span>
                       <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        {['New Jersey', 'New York'].map((loc) => {
+                        {locationOptions.map((loc) => {
                           const active = form.location === loc;
                           return (
                             <button
@@ -555,7 +570,7 @@ export function CateringPageClient() {
                           onChange={(e) => setForm((p) => ({ ...p, occasion: e.target.value }))}
                           className="mt-1.5 w-full border-b border-heath/25 bg-serenade pb-2 text-[clamp(15px,1.25vw,18px)] text-heath outline-none focus:border-zest cursor-pointer"
                         >
-                          {OCCASION_OPTIONS.map((opt) => (
+                          {occasionOptions.map((opt) => (
                             <option key={opt} value={opt}>
                               {opt}
                             </option>
@@ -607,7 +622,7 @@ export function CateringPageClient() {
                         type="submit"
                         className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-heath px-7 text-[10px] font-semibold tracking-[0.2em] text-serenade uppercase transition-colors hover:bg-zest hover:text-heath cursor-pointer"
                       >
-                        Send Inquiry
+                        {inquiry.submitLabel || 'Send Inquiry'}
                       </button>
                       <span className="text-[11px] text-heath/50">
                         Prototype form — not sent.

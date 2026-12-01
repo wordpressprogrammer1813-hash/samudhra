@@ -5,40 +5,38 @@ import Link from 'next/link';
 import { ActionModal } from '@/components/action-modal';
 import { ImageWithFallback } from '@/components/image-with-fallback';
 import { Reveal } from '@/components/scroll-reveal';
-
-interface MapLocation {
-  num: string;
-  name: string;
-  address: string;
-  phone: string;
-  transit: string;
-  directionsHref: string;
-}
-
-const CONTACT_LOCATIONS: MapLocation[] = [
-  {
-    num: '01',
-    name: 'New Jersey',
-    address: '379 Thornall Street, Edison, NJ 08837',
-    phone: '+1 (732) 548-1111',
-    transit: 'Complimentary valet & adjacent parking deck',
-    directionsHref: 'https://maps.google.com/?q=379+Thornall+Street+Edison+NJ+08837',
-  },
-  {
-    num: '02',
-    name: 'New York',
-    address: '120 Lexington Avenue, New York, NY 10016',
-    phone: '+1 (212) 686-2222',
-    transit: '28th St Subway (6 line) · 2 min walk',
-    directionsHref: 'https://maps.google.com/?q=120+Lexington+Avenue+New+York+NY+10016',
-  },
-];
+import type {
+  ContactDirectionsContent,
+  ContactHeroContent,
+  ContactTakeawayContent,
+} from '@/lib/pages';
+import { sanitizeHref, sanitizeImageUrl } from '@/lib/safe-url';
 
 const GUEST_OPTIONS = ['1 guest', '2 guests', '3 guests', '4 guests', '5 guests', '6 guests', '8+ guests'];
 const TIME_OPTIONS = ['5:30 pm', '6:00 pm', '6:30 pm', '7:00 pm', '7:30 pm', '8:00 pm', '8:30 pm', '9:00 pm'];
 
-export function ContactPageClient() {
-  const [activePin, setActivePin] = useState<'01' | '02'>('01');
+export interface ContactPageClientProps {
+  hero?: ContactHeroContent;
+  directions?: ContactDirectionsContent;
+  takeaway?: ContactTakeawayContent;
+}
+
+export function ContactPageClient({
+  hero = { headingLine1: '', headingLine2: '', description: '', submitLabel: '' },
+  directions = { heading: '', mapCaption: '', locations: [], hoursHeading: '', hoursLines: [] },
+  takeaway = {
+    headingLine1: '',
+    headingLine2: '',
+    description: '',
+    hoursNote: '',
+    primaryCtaLabel: '',
+    secondaryCtaLabel: '',
+    secondaryCtaHref: '/catering',
+    image: '',
+  },
+}: ContactPageClientProps) {
+  const locations = directions.locations;
+  const [activePin, setActivePin] = useState<string>(locations[0]?.num ?? '01');
   const [orderModalOpen, setOrderModalOpen] = useState(false);
 
   const [form, setForm] = useState({
@@ -48,10 +46,11 @@ export function ContactPageClient() {
     guests: '2 guests',
     date: '',
     time: '7:00 pm',
-    location: 'New Jersey',
+    location: locations[0]?.name ?? '',
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
+  const takeawayImg = sanitizeImageUrl(takeaway.image);
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -87,16 +86,19 @@ export function ContactPageClient() {
                   id="contact-hero-title"
                   className="text-[clamp(34px,3.6vw,52px)] leading-[1.06] font-normal tracking-[-0.02em] text-serenade"
                 >
-                  Contact us /
-                  <br />
-                  Make a reservation
+                  {hero.headingLine1}
+                  {hero.headingLine2 ? (
+                    <>
+                      <br />
+                      {hero.headingLine2}
+                    </>
+                  ) : null}
                 </h1>
 
                 <span className="my-5 block h-px w-8 bg-zest" aria-hidden="true" />
 
                 <p className="max-w-[400px] text-[clamp(14px,1.15vw,16px)] leading-[1.65] text-serenade/80">
-                  Planning a dinner, a celebration or just a question about the menu? Send us a note
-                  or request a table and we’ll get back to you within a day.
+                  {hero.description}
                 </p>
 
                 {submitted ? (
@@ -224,7 +226,7 @@ export function ContactPageClient() {
                           onChange={(e) => setForm({ ...form, location: e.target.value })}
                           className="mt-1.5 w-full border-b border-serenade/25 bg-heath pb-2 text-[clamp(14px,1.05vw,15px)] text-serenade outline-none transition-colors focus:border-zest cursor-pointer"
                         >
-                          {CONTACT_LOCATIONS.map((loc) => (
+                          {locations.map((loc) => (
                             <option key={loc.num} value={loc.name} className="bg-heath text-serenade">
                               {loc.name}
                             </option>
@@ -252,7 +254,7 @@ export function ContactPageClient() {
                         type="submit"
                         className="group inline-flex min-h-[42px] items-center gap-2.5 rounded-full border border-serenade/55 bg-transparent px-7 text-[11px] font-medium tracking-[0.12em] text-serenade transition-colors duration-300 hover:border-serenade hover:bg-serenade hover:text-heath cursor-pointer"
                       >
-                        <span>Reserve a table</span>
+                        <span>{hero.submitLabel || 'Reserve a table'}</span>
                         <svg
                           viewBox="0 0 24 24"
                           fill="none"
@@ -400,30 +402,32 @@ export function ContactPageClient() {
                 </button>
 
                 {/* Map Footer Caption */}
-                <p className="absolute inset-x-6 bottom-5 z-10 text-[10px] text-serenade/55">
-                  Illustrative map — live map once addresses are supplied
-                </p>
+                {directions.mapCaption ? (
+                  <p className="absolute inset-x-6 bottom-5 z-10 text-[10px] text-serenade/55">
+                    {directions.mapCaption}
+                  </p>
+                ) : null}
               </div>
             </Reveal>
 
-            {/* Right Column: Heading, Locations 01/02 & Opening Hours */}
+            {/* Right Column: Heading, Locations & Opening Hours */}
             <Reveal delay={120} className="lg:col-span-7">
               <div className="flex flex-col">
                 <h2
                   id="directions-title"
                   className="text-[clamp(34px,3.6vw,52px)] leading-[1.06] font-normal tracking-[-0.02em] text-heath"
                 >
-                  How to get here
+                  {directions.heading}
                 </h2>
 
                 {/* 2-Column Locations Grid */}
                 <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10">
-                  {CONTACT_LOCATIONS.map((loc) => {
+                  {locations.map((loc) => {
                     const isActive = activePin === loc.num;
                     return (
                       <div
                         key={loc.num}
-                        onMouseEnter={() => setActivePin(loc.num as '01' | '02')}
+                        onMouseEnter={() => setActivePin(loc.num)}
                         className={`flex flex-col items-start gap-2 rounded-[10px] transition-opacity duration-300 ${
                           isActive ? 'opacity-100' : 'opacity-85 hover:opacity-100'
                         }`}
@@ -447,23 +451,25 @@ export function ContactPageClient() {
                           {loc.transit}
                         </p>
 
-                        <a
-                          href={loc.directionsHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group mt-2 inline-flex items-center gap-2 border-b border-heath/35 pb-1.5 text-[11px] font-semibold tracking-[0.12em] text-heath transition-colors hover:border-heath"
-                        >
-                          <span>Get directions</span>
-                          <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.4"
-                            className="size-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                        {loc.directionsHref ? (
+                          <a
+                            href={sanitizeHref(loc.directionsHref)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group mt-2 inline-flex items-center gap-2 border-b border-heath/35 pb-1.5 text-[11px] font-semibold tracking-[0.12em] text-heath transition-colors hover:border-heath"
                           >
-                            <path d="M4 12h16M14 6l6 6-6 6" />
-                          </svg>
-                        </a>
+                            <span>Get directions</span>
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.4"
+                              className="size-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                            >
+                              <path d="M4 12h16M14 6l6 6-6 6" />
+                            </svg>
+                          </a>
+                        ) : null}
                       </div>
                     );
                   })}
@@ -475,11 +481,11 @@ export function ContactPageClient() {
                 {/* Opening Hours */}
                 <div className="flex flex-col gap-1.5 text-[clamp(13px,1vw,14px)] leading-[1.65] text-heath/85">
                   <p className="mb-1 text-[11px] font-semibold tracking-[0.12em] text-heath/75">
-                    Opening hours
+                    {directions.hoursHeading}
                   </p>
-                  <p>Lunch: Mon–Fri, 11:30 AM – 2:30 PM</p>
-                  <p>Dinner: Mon–Sun, 5:00 PM – 10:30 PM</p>
-                  <p>Weekend Thali — Sat &amp; Sun, 12:00 PM – 3:30 PM</p>
+                  {directions.hoursLines.map((line, idx) => (
+                    <p key={idx}>{line}</p>
+                  ))}
                 </div>
               </div>
             </Reveal>
@@ -514,69 +520,78 @@ export function ContactPageClient() {
                   id="takeaway-title"
                   className="text-[clamp(34px,3.6vw,52px)] leading-[1.06] font-normal tracking-[-0.02em] text-serenade"
                 >
-                  Takeaway &amp;
-                  <br />
-                  order online
+                  {takeaway.headingLine1}
+                  {takeaway.headingLine2 ? (
+                    <>
+                      <br />
+                      {takeaway.headingLine2}
+                    </>
+                  ) : null}
                 </h2>
 
                 <span className="my-5 block h-px w-8 bg-zest" aria-hidden="true" />
 
                 <p className="max-w-[380px] text-[clamp(14px,1.15vw,16px)] leading-[1.65] text-serenade/80">
-                  Biryani, curries and fresh bread from the tandoor — packed to travel and ready to
-                  collect from either location.
+                  {takeaway.description}
                 </p>
 
                 <p className="mt-3 text-[clamp(13px,1vw,14px)] text-serenade/60">
-                  Pickup &amp; local delivery daily during kitchen hours
+                  {takeaway.hoursNote}
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center gap-6">
-                  <button
-                    type="button"
-                    onClick={() => setOrderModalOpen(true)}
-                    className="group inline-flex min-h-[42px] items-center gap-2.5 rounded-full bg-zest px-6 text-[11px] font-semibold tracking-[0.1em] text-heath transition-colors duration-300 hover:bg-serenade cursor-pointer"
-                  >
-                    <span>Order online</span>
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      className="size-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                  {takeaway.primaryCtaLabel ? (
+                    <button
+                      type="button"
+                      onClick={() => setOrderModalOpen(true)}
+                      className="group inline-flex min-h-[42px] items-center gap-2.5 rounded-full bg-zest px-6 text-[11px] font-semibold tracking-[0.1em] text-heath transition-colors duration-300 hover:bg-serenade cursor-pointer"
                     >
-                      <path d="M4 12h16M14 6l6 6-6 6" />
-                    </svg>
-                  </button>
+                      <span>{takeaway.primaryCtaLabel}</span>
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        className="size-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                      >
+                        <path d="M4 12h16M14 6l6 6-6 6" />
+                      </svg>
+                    </button>
+                  ) : null}
 
-                  <Link
-                    href="/#catering"
-                    className="group inline-flex items-center gap-2 border-b border-serenade/35 pb-1 text-[11px] font-medium tracking-[0.08em] text-serenade/90 transition-colors hover:border-zest hover:text-zest"
-                  >
-                    <span>Catering &amp; events</span>
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.4"
-                      className="size-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                  {takeaway.secondaryCtaLabel ? (
+                    <Link
+                      href={sanitizeHref(takeaway.secondaryCtaHref, '/catering')}
+                      className="group inline-flex items-center gap-2 border-b border-serenade/35 pb-1 text-[11px] font-medium tracking-[0.08em] text-serenade/90 transition-colors hover:border-zest hover:text-zest"
                     >
-                      <path d="M4 12h16M14 6l6 6-6 6" />
-                    </svg>
-                  </Link>
+                      <span>{takeaway.secondaryCtaLabel}</span>
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.4"
+                        className="size-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                      >
+                        <path d="M4 12h16M14 6l6 6-6 6" />
+                      </svg>
+                    </Link>
+                  ) : null}
                 </div>
               </div>
             </Reveal>
 
             {/* Right Column: Rounded Biryani Photo */}
-            <Reveal variant="clip" delay={140} className="lg:col-span-7">
-              <div className="group mx-auto aspect-[4/3.6] w-full max-w-[490px] overflow-hidden rounded-[22px] bg-creole shadow-[0_28px_60px_-18px_rgba(0,0,0,0.65)]">
-                <ImageWithFallback
-                  src="/images/biryani-dish.jpg"
-                  alt="Samudhra signature biryani packed for takeaway"
-                  className="size-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-                />
-              </div>
-            </Reveal>
+            {takeawayImg ? (
+              <Reveal variant="clip" delay={140} className="lg:col-span-7">
+                <div className="group mx-auto aspect-[4/3.6] w-full max-w-[490px] overflow-hidden rounded-[22px] bg-creole shadow-[0_28px_60px_-18px_rgba(0,0,0,0.65)]">
+                  <ImageWithFallback
+                    src={takeawayImg}
+                    alt={takeaway.headingLine1 || 'Takeaway & order online'}
+                    className="size-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                  />
+                </div>
+              </Reveal>
+            ) : null}
           </div>
         </div>
       </section>

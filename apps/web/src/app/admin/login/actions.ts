@@ -2,6 +2,14 @@
 
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
+import {
+  bumpSessionVersion,
+  clearLoginFailures,
+  getClientIp,
+  getSessionVersion,
+  isLoginRateLimited,
+  recordLoginFailure,
+} from '@/lib/admin-auth';
 import { verifyAdminKey } from '@/lib/admin-key';
 import {
   ADMIN_SESSION_COOKIE,
@@ -20,6 +28,11 @@ export async function loginWithKey(_prev: LoginState, formData: FormData): Promi
 
   if (!key) {
     return { error: 'Enter the superadmin key.' };
+  }
+
+  const ip = await getClientIp();
+  if (isLoginRateLimited(ip)) {
+    return { error: 'Too many failed attempts. Please try again in 15 minutes.' };
   }
 
   const secret = process.env.SESSION_SECRET;
@@ -45,12 +58,16 @@ export async function loginWithKey(_prev: LoginState, formData: FormData): Promi
   }
 
   if (!verifyAdminKey(key, storedHash)) {
+    recordLoginFailure(ip);
     console.error('[admin login] key did not match stored hash');
     return { error: 'Incorrect key.' };
   }
 
+  clearLoginFailures(ip);
+  const version = await getSessionVersion();
+
   const cookieStore = await cookies();
-  cookieStore.set(ADMIN_SESSION_COOKIE, createSessionToken(secret), {
+  cookieStore.set(ADMIN_SESSION_COOKIE, createSessionToken(secret, version), {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
@@ -58,10 +75,13 @@ export async function loginWithKey(_prev: LoginState, formData: FormData): Promi
     maxAge: ADMIN_SESSION_TTL_SECONDS,
   });
 
-  redirect(next.startsWith('/admin') ? next : '/admin');
+  const safeNext =
+    !/[\\\r\n]/.test(next) && /^\/admin(\/|$|\?)/.test(next) ? next : '/admin';
+  redirect(safeNext);
 }
 
 export async function logout(): Promise<void> {
+  await bumpSessionVersion();
   const cookieStore = await cookies();
   cookieStore.delete(ADMIN_SESSION_COOKIE);
   redirect('/admin/login');

@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { requireAdminSession } from '@/lib/admin-auth';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import type {
   HeaderButton,
@@ -11,12 +12,19 @@ import type {
 
 async function patchSetting<T extends object>(key: string, patch: Partial<T>): Promise<void> {
   const db = supabaseAdmin();
-  const { data } = await db.from('settings').select('value').eq('key', key).maybeSingle();
+  const { data, error: readError } = await db
+    .from('settings')
+    .select('value')
+    .eq('key', key)
+    .maybeSingle();
+  if (readError) throw readError;
+
   const current = (data?.value as T) ?? {};
-  await db
+  const { error: writeError } = await db
     .from('settings')
     .update({ value: { ...current, ...patch } })
     .eq('key', key);
+  if (writeError) throw writeError;
 }
 
 export interface CustomizeDraft {
@@ -29,6 +37,8 @@ export interface CustomizeDraft {
 }
 
 export async function saveCustomize(draft: CustomizeDraft): Promise<void> {
+  await requireAdminSession();
+
   await Promise.all([
     patchSetting<SiteSettings>('site', { logoUrl: draft.logoUrl, tagline: draft.tagline }),
     patchSetting<LayoutSettings>('layout', {
@@ -44,5 +54,5 @@ export async function saveCustomize(draft: CustomizeDraft): Promise<void> {
   ]);
 
   revalidatePath('/admin/customize');
-  revalidatePath('/');
+  revalidatePath('/', 'layout');
 }

@@ -65,11 +65,13 @@ export async function uniqueHandle(name: string): Promise<string> {
   const base = slugify(name);
   const db = supabaseAdmin();
 
-  let handle = base;
+  const { data } = await db.from('menus').select('handle').like('handle', `${base}%`);
+  const taken = new Set((data ?? []).map((r) => r.handle));
+  if (!taken.has(base)) return base;
+
   for (let suffix = 2; ; suffix++) {
-    const { data } = await db.from('menus').select('id').eq('handle', handle).maybeSingle();
-    if (!data) return handle;
-    handle = `${base}-${suffix}`;
+    const candidate = `${base}-${suffix}`;
+    if (!taken.has(candidate)) return candidate;
   }
 }
 
@@ -158,6 +160,47 @@ export async function getPublicMenuByHandle(handle: string): Promise<MenuWithIte
 
 export async function getPublicMenuById(id: string): Promise<MenuWithItems | null> {
   return fetchPublicMenu('id', id);
+}
+
+/** Batch-loads multiple public menus in 2 queries instead of 2*N queries. */
+export async function getPublicMenusByIds(ids: string[]): Promise<Map<string, MenuWithItems>> {
+  const uniqueIds = Array.from(new Set(ids.filter(Boolean)));
+  const result = new Map<string, MenuWithItems>();
+  if (uniqueIds.length === 0) return result;
+
+  const db = supabasePublic();
+  const [{ data: menus, error: menusError }, { data: rows, error: itemsError }] =
+    await Promise.all([
+      db.from('menus').select('id, handle, name').in('id', uniqueIds),
+      db
+        .from('menu_items')
+        .select('id, menu_id, parent_id, label, link, position')
+        .in('menu_id', uniqueIds)
+        .order('position'),
+    ]);
+
+  if (menusError) {
+    console.error('[menus] failed to batch read menus:', menusError);
+    return result;
+  }
+  if (itemsError) {
+    console.error('[menus] failed to batch read menu items:', itemsError);
+  }
+
+  const rowsByMenu = new Map<string, MenuItemRow[]>();
+  for (const row of rows ?? []) {
+    const list = rowsByMenu.get(row.menu_id) ?? [];
+    list.push(row);
+    rowsByMenu.set(row.menu_id, list);
+  }
+
+  for (const menu of menus ?? []) {
+    result.set(menu.id, {
+      ...menu,
+      items: buildTree(rowsByMenu.get(menu.id) ?? []),
+    });
+  }
+  return result;
 }
 
 /** Flattens a menu tree into a single-level list of links (children replace their parent group). */

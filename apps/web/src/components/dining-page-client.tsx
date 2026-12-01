@@ -11,69 +11,16 @@ import { EventInquiryModal } from '@/components/event-inquiry-modal';
 import { ImageWithFallback } from '@/components/image-with-fallback';
 import { Reveal } from '@/components/scroll-reveal';
 import { HERO_GLINT_SIZE, HERO_GLINT_URL } from '@/lib/constants';
+import type {
+  DiningContactContent,
+  DiningGalleryImage,
+  DiningHeroContent,
+  DiningIntroContent,
+  DiningPageRoomRow,
+  DiningRegularsContent,
+} from '@/lib/pages';
+import { sanitizeHref, sanitizeImageUrl } from '@/lib/safe-url';
 
-interface RoomRow {
-  id: string;
-  title: string;
-  meta: string;
-  description: string;
-  ctaLabel: string;
-  image: string;
-  imageSide: 'left' | 'right';
-}
-
-const ROOMS: RoomRow[] = [
-  {
-    id: 'dining-room',
-    title: 'The Dining Room',
-    meta: 'MAIN ROOM · UP TO 60 GUESTS',
-    description:
-      'The main room, where the menu is served course by course and the evening unfolds at its own pace — familiar flavours in a refined setting.',
-    ctaLabel: 'Request Dining Room',
-    image: '/images/beetroot-dish.jpg',
-    imageSide: 'left',
-  },
-  {
-    id: 'the-lounge',
-    title: 'The Lounge',
-    meta: 'SEMI-PRIVATE · UP TO 30 GUESTS',
-    description:
-      'Cocktails and conversation, poured with the same care for spice and balance as the kitchen — an intimate room to linger before or after dinner.',
-    ctaLabel: 'Request The Lounge',
-    image: '/images/bartender-mixing.jpg',
-    imageSide: 'right',
-  },
-  {
-    id: 'private-dining',
-    title: 'Private Dining',
-    meta: 'PRIVATE · UP TO 40 GUESTS',
-    description:
-      'A room of your own for celebrations, family occasions and gatherings, with a menu shaped around your table and service paced to your evening.',
-    ctaLabel: 'Request Private Dining',
-    image: '/images/thali-plate.jpg',
-    imageSide: 'left',
-  },
-];
-
-const GALLERY_IMAGES = [
-  { src: '/images/beetroot-dish.jpg', alt: 'Signature plated dish at Samudhra' },
-  { src: '/images/cocktails-bar.jpg', alt: 'Craft cocktails at The Lounge' },
-  { src: '/images/biryani-dish.jpg', alt: 'Hyderabadi dum biryani' },
-  { src: '/images/bartender-mixing.jpg', alt: 'Bartender pouring signature cocktail' },
-  { src: '/images/thali-plate.jpg', alt: 'Samudhra Weekend Thali' },
-];
-
-const OPENING_HOURS = [
-  { day: 'Monday', hours: '11:30 AM – 10:30 PM' },
-  { day: 'Tuesday', hours: '11:30 AM – 10:30 PM' },
-  { day: 'Wednesday', hours: '11:30 AM – 10:30 PM' },
-  { day: 'Thursday', hours: '11:30 AM – 10:30 PM' },
-  { day: 'Friday', hours: '11:30 AM – 11:00 PM' },
-  { day: 'Saturday', hours: '12:00 PM – 11:00 PM' },
-  { day: 'Sunday', hours: '12:00 PM – 10:30 PM' },
-];
-
-const GALLERY_LOOP_IMAGES = [...GALLERY_IMAGES, ...GALLERY_IMAGES];
 const DINING_SWIPER_BREAKPOINTS = {
   768: { slidesPerView: 1.55, spaceBetween: 48 },
   1200: { slidesPerView: 1.72, spaceBetween: 72 },
@@ -81,8 +28,10 @@ const DINING_SWIPER_BREAKPOINTS = {
 
 const DiningGallerySwiper = memo(function DiningGallerySwiper({
   swiperRef,
+  images,
 }: {
   swiperRef: RefObject<SwiperType | null>;
+  images: DiningGalleryImage[];
 }) {
   const applyProgress = (swiper: SwiperType) => {
     for (let i = 0; i < swiper.slides.length; i += 1) {
@@ -113,6 +62,7 @@ const DiningGallerySwiper = memo(function DiningGallerySwiper({
     }
   };
 
+  const loopImages = images.length > 0 && images.length < 6 ? [...images, ...images] : images;
   return (
     <Swiper
       modules={[A11y]}
@@ -127,7 +77,7 @@ const DiningGallerySwiper = memo(function DiningGallerySwiper({
       onProgress={applyProgress}
       onSetTransition={applyTransition}
       centeredSlides
-      loop
+      loop={loopImages.length >= 3}
       loopAdditionalSlides={2}
       watchSlidesProgress
       speed={550}
@@ -136,7 +86,7 @@ const DiningGallerySwiper = memo(function DiningGallerySwiper({
       spaceBetween={20}
       breakpoints={DINING_SWIPER_BREAKPOINTS}
     >
-      {GALLERY_LOOP_IMAGES.map((img, idx) => (
+      {loopImages.map((img, idx) => (
         <SwiperSlide key={`${img.src}-${idx}`}>
           <div className="gallery-card aspect-[16/10] w-full overflow-hidden bg-creole shadow-xl transition-[transform,opacity] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform">
             <ImageWithFallback
@@ -151,22 +101,71 @@ const DiningGallerySwiper = memo(function DiningGallerySwiper({
   );
 });
 
-export function DiningPageClient() {
+export interface DiningPageClientProps {
+  hero?: DiningHeroContent;
+  intro?: DiningIntroContent;
+  rooms?: DiningPageRoomRow[];
+  regulars?: DiningRegularsContent;
+  gallery?: DiningGalleryImage[];
+  contact?: DiningContactContent;
+}
+
+export function DiningPageClient({
+  hero = { eyebrow: '', title: '', subtitle: '', backgroundImage: '', rooms: [] },
+  intro = { body: '', menuCtaLabel: '', menuCtaHref: '/menu', tourCtaLabel: '' },
+  rooms = [],
+  regulars = { eyebrow: '', headingNormal: '', headingAccent: '', description: '', ctaLabel: '' },
+  gallery = [],
+  contact = {
+    heading: '',
+    locationsLabel: '',
+    instagramUrl: '',
+    facebookUrl: '',
+    brandName: '',
+    address: '',
+    phone: '',
+    inquiriesLabel: '',
+    inquiriesHref: '/contact',
+    privateDiningLabel: '',
+    hoursHeading: '',
+    hours: [],
+    reserveCtaLabel: '',
+  },
+}: DiningPageClientProps) {
+  const heroBg = sanitizeImageUrl(hero.backgroundImage);
+  const heroTitleParts = hero.title.split(/\s+/);
+  const heroTitleFirst = heroTitleParts[0] ?? '';
+  const heroTitleRest = heroTitleParts.slice(1).join(' ');
   const heroRef = useRef<HTMLElement>(null);
+  const regularsRef = useRef<HTMLElement>(null);
   const gallerySwiperRef = useRef<SwiperType | null>(null);
   const [tracking, setTracking] = useState(false);
+  const [regularsTracking, setRegularsTracking] = useState(false);
   const [reserveOpen, setReserveOpen] = useState(false);
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [signupOpen, setSignupOpen] = useState(false);
   const [signupEmail, setSignupEmail] = useState('');
   const [signupDone, setSignupDone] = useState(false);
 
+  function trackSpotlight(
+    el: HTMLElement | null,
+    e: React.MouseEvent<HTMLElement>,
+    isTracking: boolean,
+    setIsTracking: (v: boolean) => void,
+  ) {
+    const rect = el?.getBoundingClientRect();
+    if (!rect || !el) return;
+    el.style.setProperty('--mx', `${((e.clientX - rect.left) / rect.width) * 100}%`);
+    el.style.setProperty('--my', `${((e.clientY - rect.top) / rect.height) * 100}%`);
+    if (!isTracking) setIsTracking(true);
+  }
+
   function onHeroMouseMove(e: React.MouseEvent<HTMLElement>) {
-    const rect = heroRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    heroRef.current!.style.setProperty('--mx', `${((e.clientX - rect.left) / rect.width) * 100}%`);
-    heroRef.current!.style.setProperty('--my', `${((e.clientY - rect.top) / rect.height) * 100}%`);
-    if (!tracking) setTracking(true);
+    trackSpotlight(heroRef.current, e, tracking, setTracking);
+  }
+
+  function onRegularsMouseMove(e: React.MouseEvent<HTMLElement>) {
+    trackSpotlight(regularsRef.current, e, regularsTracking, setRegularsTracking);
   }
 
   function scrollToId(id: string) {
@@ -189,11 +188,13 @@ export function DiningPageClient() {
         onMouseMove={onHeroMouseMove}
         className="relative flex h-[calc(100dvh-72px)] min-h-[480px] items-center justify-center overflow-hidden bg-creole text-center text-serenade sm:h-[calc(100dvh-92px)]"
       >
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/cocktails-bar.jpg')" }}
-        />
+        {heroBg ? (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url('${heroBg}')` }}
+          />
+        ) : null}
 
         {/* #1404059E Overlay */}
         <div
@@ -271,43 +272,34 @@ export function DiningPageClient() {
         <div className="relative z-10 mx-auto max-w-[1000px] px-6">
           <p className="flex items-center justify-center gap-3 text-[10px] font-semibold tracking-[0.28em] text-serenade/85 uppercase sm:text-[11px]">
             <span className="h-px w-6 bg-zest" />
-            Samudhra · Dining &amp; Lounge
+            {hero.eyebrow}
             <span className="h-px w-6 bg-zest" />
           </p>
 
           <h1 className="mt-5 text-[clamp(52px,9.4vw,136px)] leading-[0.92] font-normal tracking-[0.04em] uppercase">
-            Dining
-            <span className="mt-1 block text-[clamp(34px,6.4vw,92px)] leading-[0.98] font-light tracking-normal text-zest normal-case">
-              &amp; Lounge
-            </span>
+            {heroTitleFirst}
+            {heroTitleRest ? (
+              <span className="mt-1 block text-[clamp(34px,6.4vw,92px)] leading-[0.98] font-light tracking-normal text-zest normal-case">
+                {heroTitleRest}
+              </span>
+            ) : null}
           </h1>
 
           <p className="mt-5 text-[clamp(14px,1.25vw,18px)] tracking-[0.08em] text-serenade/85">
-            ✦ An evening meant to be lingered over ✦
+            {hero.subtitle}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => setReserveOpen(true)}
-              className="inline-flex min-h-[38px] items-center justify-center rounded-full border border-serenade/55 bg-creole/30 px-5 text-[10px] font-medium tracking-[0.2em] text-serenade uppercase transition-colors hover:border-serenade hover:bg-serenade hover:text-heath cursor-pointer"
-            >
-              Reserve a Table
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToId('private-dining')}
-              className="inline-flex min-h-[38px] items-center justify-center rounded-full border border-serenade/55 bg-creole/30 px-5 text-[10px] font-medium tracking-[0.2em] text-serenade uppercase transition-colors hover:border-serenade hover:bg-serenade hover:text-heath cursor-pointer"
-            >
-              Private Dining
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToId('gallery')}
-              className="inline-flex min-h-[38px] items-center justify-center rounded-full border border-serenade/55 bg-creole/30 px-5 text-[10px] font-medium tracking-[0.2em] text-serenade uppercase transition-colors hover:border-serenade hover:bg-serenade hover:text-heath cursor-pointer"
-            >
-              Gallery
-            </button>
+            {hero.rooms.map((r) => (
+              <button
+                key={r.id}
+                type="button"
+                onClick={() => scrollToId(r.id)}
+                className="inline-flex min-h-[38px] items-center justify-center rounded-full border border-serenade/55 bg-creole/30 px-5 text-[10px] font-medium tracking-[0.2em] text-serenade uppercase transition-colors hover:border-serenade hover:bg-serenade hover:text-heath cursor-pointer"
+              >
+                {r.label}
+              </button>
+            ))}
           </div>
         </div>
       </section>
@@ -317,54 +309,55 @@ export function DiningPageClient() {
         {/* Animated Left & Right Corner Mandalas */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/story-mandala.svg"
+          src="/images/about-mandala.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 -left-32 size-[320px] -translate-y-1/2 animate-[spin_55s_linear_infinite] opacity-22 select-none motion-reduce:animate-none sm:-left-24 sm:size-[360px]"
+          className="pointer-events-none absolute top-1/2 -left-[170px] size-[340px] -translate-y-1/2 animate-[spin_65s_linear_infinite] opacity-[0.28] select-none motion-reduce:animate-none sm:-left-[200px] sm:size-[400px] lg:-left-[220px] lg:size-[440px]"
         />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/story-mandala.svg"
+          src="/images/about-mandala.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 -right-32 size-[320px] -translate-y-1/2 animate-[spin_65s_linear_infinite_reverse] opacity-22 select-none motion-reduce:animate-none sm:-right-24 sm:size-[360px]"
+          className="pointer-events-none absolute top-1/2 -right-[170px] size-[340px] -translate-y-1/2 animate-[spin_65s_linear_infinite_reverse] opacity-[0.28] select-none motion-reduce:animate-none sm:-right-[200px] sm:size-[400px] lg:-right-[220px] lg:size-[440px]"
         />
 
         <div className="relative z-10 mx-auto max-w-[920px] px-6">
           <Reveal>
             <p className="text-[clamp(16px,1.6vw,23px)] leading-[1.65] text-heath/90">
-              Samudhra is a contemporary Indian restaurant where each dish begins with the
-              traditions, spices and regional flavours that shape Indian cooking, interpreted
-              through a modern dining experience. Across New Jersey &amp; New York, guests can take
-              a seat in the dining room, settle into the lounge, or gather privately — familiar
-              flavours brought into a refined setting, rooted in tradition and distinctly Samudhra.
+              {intro.body}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-              <Link
-                href="/menu"
-                className="inline-flex min-h-[38px] items-center justify-center rounded-full border border-heath/50 px-5 text-[10px] font-semibold tracking-[0.2em] text-heath uppercase transition-colors hover:bg-heath hover:text-serenade"
-              >
-                View Menus
-              </Link>
-              <button
-                type="button"
-                onClick={() => scrollToId('gallery')}
-                className="inline-flex min-h-[38px] items-center justify-center rounded-full border border-heath/50 px-5 text-[10px] font-semibold tracking-[0.2em] text-heath uppercase transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
-              >
-                Virtual Tour
-              </button>
+              {intro.menuCtaLabel ? (
+                <Link
+                  href={sanitizeHref(intro.menuCtaHref, '/menu')}
+                  className="inline-flex min-h-[38px] items-center justify-center rounded-full border border-heath/50 px-5 text-[10px] font-semibold tracking-[0.2em] text-heath uppercase transition-colors hover:bg-heath hover:text-serenade"
+                >
+                  {intro.menuCtaLabel}
+                </Link>
+              ) : null}
+              {intro.tourCtaLabel ? (
+                <button
+                  type="button"
+                  onClick={() => scrollToId('gallery')}
+                  className="inline-flex min-h-[38px] items-center justify-center rounded-full border border-heath/50 px-5 text-[10px] font-semibold tracking-[0.2em] text-heath uppercase transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
+                >
+                  {intro.tourCtaLabel}
+                </button>
+              ) : null}
             </div>
           </Reveal>
         </div>
       </section>
 
       {/* ================= 03–05. ALTERNATING ROOM SHOWCASE ROWS ================= */}
-      {ROOMS.map((room) => {
-        const photoEl = (
-          <div className="relative aspect-[4/3.6] w-full overflow-hidden bg-creole lg:h-full lg:min-h-[460px] lg:aspect-auto">
+      {rooms.map((room) => {
+        const roomImg = sanitizeImageUrl(room.image);
+        const photoEl = roomImg ? (
+          <div className="relative aspect-square w-full overflow-hidden bg-creole">
             <ImageWithFallback
-              src={room.image}
+              src={roomImg}
               alt={room.title}
               loading="lazy"
               className="size-full object-cover"
@@ -375,32 +368,21 @@ export function DiningPageClient() {
               className="pointer-events-none absolute inset-3 border border-serenade/30 sm:inset-4"
             />
           </div>
-        );
+        ) : null;
 
         const textEl = (
-          <div className="relative flex items-center justify-center overflow-hidden bg-serenade px-8 py-16 text-center sm:px-14 lg:px-16">
-            {/* Animated left & right side circle mandalas (tinted warm heath so visible on serenade) */}
+          <div className="relative flex w-full items-center justify-center overflow-hidden bg-serenade px-8 py-16 text-center sm:px-14 lg:px-16">
+            {/* Animated outer-edge mandala matching Figma (right edge when image is left, left edge when image is right) */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/story-mandala.svg"
+              src="/images/about-mandala-gold.svg"
               alt=""
               aria-hidden="true"
-              style={{
-                filter:
-                  'invert(13%) sepia(56%) saturate(2800%) hue-rotate(338deg) brightness(82%) contrast(102%)',
-              }}
-              className="pointer-events-none absolute top-1/2 -left-36 size-[320px] -translate-y-1/2 animate-[spin_55s_linear_infinite] opacity-[0.16] select-none motion-reduce:animate-none"
-            />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/story-mandala.svg"
-              alt=""
-              aria-hidden="true"
-              style={{
-                filter:
-                  'invert(13%) sepia(56%) saturate(2800%) hue-rotate(338deg) brightness(82%) contrast(102%)',
-              }}
-              className="pointer-events-none absolute top-1/2 -right-36 size-[320px] -translate-y-1/2 animate-[spin_65s_linear_infinite_reverse] opacity-[0.16] select-none motion-reduce:animate-none"
+              className={`pointer-events-none absolute top-1/2 size-[320px] -translate-y-1/2 opacity-[0.32] select-none motion-reduce:animate-none sm:size-[380px] lg:size-[420px] ${
+                room.imageSide === 'left'
+                  ? '-right-[160px] animate-[spin_65s_linear_infinite] sm:-right-[190px] lg:-right-[210px]'
+                  : '-left-[160px] animate-[spin_65s_linear_infinite_reverse] sm:-left-[190px] lg:-left-[210px]'
+              }`}
             />
             <Reveal className="relative z-10 flex max-w-[440px] flex-col items-center">
               <h2 className="text-[clamp(28px,3vw,42px)] font-normal tracking-[0.12em] text-heath uppercase">
@@ -441,7 +423,7 @@ export function DiningPageClient() {
               </>
             ) : (
               <>
-                <div className="order-2 lg:order-1">{textEl}</div>
+                <div className="order-2 flex lg:order-1">{textEl}</div>
                 <div className="order-1 border-b border-heath/15 lg:order-2 lg:border-b-0 lg:border-l">
                   {photoEl}
                 </div>
@@ -452,23 +434,49 @@ export function DiningPageClient() {
       })}
 
       {/* ================= 06. CALLING ALL SAMUDHRA REGULARS ================= */}
-      <section className="bg-heath py-[clamp(64px,7vw,96px)] px-6">
-        <Reveal>
-          <div className="mx-auto max-w-[540px] bg-serenade p-4 shadow-2xl">
+      <section
+        ref={regularsRef}
+        onMouseMove={onRegularsMouseMove}
+        className="relative overflow-hidden bg-heath py-[clamp(64px,7vw,96px)] px-6"
+      >
+        {/* Interactive Cursor Spotlight Background Pattern */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 mix-blend-screen select-none"
+          style={
+            {
+              backgroundImage: `url(${HERO_GLINT_URL})`,
+              backgroundSize: HERO_GLINT_SIZE,
+              backgroundPosition: '0 0',
+              backgroundRepeat: 'repeat',
+              opacity: 0.5,
+              WebkitMaskImage:
+                'radial-gradient(circle 280px at var(--mx, 30%) var(--my, 50%), #000 0%, rgba(0,0,0,0.3) 50%, transparent 100%)',
+              maskImage:
+                'radial-gradient(circle 280px at var(--mx, 30%) var(--my, 50%), #000 0%, rgba(0,0,0,0.3) 50%, transparent 100%)',
+              animation: regularsTracking ? 'none' : 'wander 24s ease-in-out infinite alternate',
+            } as CSSProperties
+          }
+        />
+
+        <Reveal className="relative z-10">
+          <div className="mx-auto max-w-[750px] bg-serenade p-4 shadow-2xl">
             <div className="flex flex-col items-center border border-heath/20 px-6 py-10 text-center sm:px-10">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/images/footer-mark.png" alt="" className="h-8 w-auto object-contain" />
               <p className="mt-4 flex items-center gap-3 text-[9.5px] font-semibold tracking-[0.26em] text-korma uppercase">
                 <span className="h-px w-6 bg-zest" />
-                Calling All
+                {regulars.eyebrow}
                 <span className="h-px w-6 bg-zest" />
               </p>
               <h2 className="mt-2 text-[clamp(28px,3.4vw,48px)] leading-[1.1] font-normal text-heath">
-                Samudhra <span className="text-zest">regulars</span>
+                {regulars.headingNormal}{' '}
+                {regulars.headingAccent ? (
+                  <span className="text-zest">{regulars.headingAccent}</span>
+                ) : null}
               </h2>
               <p className="mt-3 max-w-[420px] text-[clamp(14px,1.25vw,18px)] leading-[1.65] text-heath/75">
-                Step into a world of good food and good company — sign up for kitchen updates, new
-                menus, seasonal tables and events.
+                {regulars.description}
               </p>
 
               {signupDone ? (
@@ -501,7 +509,7 @@ export function DiningPageClient() {
                   onClick={() => setSignupOpen(true)}
                   className="mt-6 inline-flex min-h-[36px] items-center justify-center rounded-full border border-heath/40 px-6 text-[10px] font-semibold tracking-[0.2em] text-heath uppercase transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
                 >
-                  Sign Up
+                  {regulars.ctaLabel || 'Sign Up'}
                 </button>
               )}
             </div>
@@ -526,7 +534,7 @@ export function DiningPageClient() {
         />
 
         <div className="relative z-10 w-full">
-          <DiningGallerySwiper swiperRef={gallerySwiperRef} />
+          <DiningGallerySwiper swiperRef={gallerySwiperRef} images={gallery} />
 
           {/* Left / Right Arrows positioned below the bottom-left and bottom-right corners of center slide */}
           <div className="mx-auto mt-4 flex w-[82%] items-center justify-between md:w-[63%] xl:w-[56%]">
@@ -553,74 +561,102 @@ export function DiningPageClient() {
 
       {/* ================= 08. GET IN TOUCH & OPENING HOURS ================= */}
       <section className="relative overflow-hidden bg-serenade py-[clamp(64px,7vw,100px)] text-center text-heath">
+        {/* Top-left & Bottom-right corner mandalas matching Figma */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/about-mandala-gold.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-[160px] -left-[160px] size-[320px] animate-[spin_65s_linear_infinite] opacity-[0.32] select-none motion-reduce:animate-none sm:-top-[210px] sm:-left-[210px] sm:size-[420px]"
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/about-mandala-gold.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-[160px] -bottom-[160px] size-[320px] animate-[spin_65s_linear_infinite_reverse] opacity-[0.32] select-none motion-reduce:animate-none sm:-right-[210px] sm:-bottom-[210px] sm:size-[420px]"
+        />
+
         <div className="relative z-10 mx-auto max-w-[460px] px-6">
           <Reveal>
             <h2 className="text-[clamp(28px,3.1vw,44px)] font-normal tracking-[0.14em] uppercase">
-              Get in Touch
+              {contact.heading}
             </h2>
 
             <p className="mt-4 text-[clamp(20px,1.8vw,26px)] font-normal text-heath">
-              New Jersey &amp; New York
+              {contact.locationsLabel}
             </p>
 
             <div className="mt-3 flex items-center justify-center gap-4 text-[clamp(14px,1.25vw,18px)] font-medium text-korma underline underline-offset-4">
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-                Instagram
-              </a>
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
-                Facebook
-              </a>
+              {contact.instagramUrl ? (
+                <a href={sanitizeHref(contact.instagramUrl)} target="_blank" rel="noopener noreferrer">
+                  Instagram
+                </a>
+              ) : null}
+              {contact.facebookUrl ? (
+                <a href={sanitizeHref(contact.facebookUrl)} target="_blank" rel="noopener noreferrer">
+                  Facebook
+                </a>
+              ) : null}
             </div>
 
             <div className="mt-5 space-y-1 text-[clamp(14px,1.25vw,18px)] text-heath/80">
-              <p className="font-medium text-heath">Samudhra</p>
-              <p>379 Thornall Street, Edison, NJ 08837</p>
-              <p>+1 (732) 548-1111</p>
+              <p className="font-medium text-heath">{contact.brandName}</p>
+              <p>{contact.address}</p>
+              <p>{contact.phone}</p>
             </div>
 
-            <div className="mt-6">
-              <p className="text-[clamp(14px,1.25vw,18px)] text-heath/75">For all inquiries</p>
-              <Link
-                href="/contact"
-                className="mt-2 inline-flex min-h-[34px] items-center justify-center rounded-full border border-heath/35 px-6 text-[9.5px] font-semibold tracking-[0.18em] uppercase transition-colors hover:bg-heath hover:text-serenade"
-              >
-                Click Here
-              </Link>
-            </div>
+            {contact.inquiriesLabel ? (
+              <div className="mt-6">
+                <p className="text-[clamp(14px,1.25vw,18px)] text-heath/75">
+                  {contact.inquiriesLabel}
+                </p>
+                <Link
+                  href={sanitizeHref(contact.inquiriesHref, '/contact')}
+                  className="mt-2 inline-flex min-h-[34px] items-center justify-center rounded-full border border-heath/35 px-6 text-[9.5px] font-semibold tracking-[0.18em] uppercase transition-colors hover:bg-heath hover:text-serenade"
+                >
+                  Click Here
+                </Link>
+              </div>
+            ) : null}
 
-            <div className="mt-5">
-              <p className="text-[clamp(14px,1.25vw,18px)] text-heath/75">
-                For private &amp; group dining
-              </p>
-              <button
-                type="button"
-                onClick={() => setInquiryOpen(true)}
-                className="mt-2 inline-flex min-h-[34px] items-center justify-center rounded-full border border-heath/35 px-6 text-[9.5px] font-semibold tracking-[0.18em] uppercase transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
-              >
-                Click Here
-              </button>
-            </div>
+            {contact.privateDiningLabel ? (
+              <div className="mt-5">
+                <p className="text-[clamp(14px,1.25vw,18px)] text-heath/75">
+                  {contact.privateDiningLabel}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setInquiryOpen(true)}
+                  className="mt-2 inline-flex min-h-[34px] items-center justify-center rounded-full border border-heath/35 px-6 text-[9.5px] font-semibold tracking-[0.18em] uppercase transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
+                >
+                  Click Here
+                </button>
+              </div>
+            ) : null}
 
             {/* Opening Hours Table */}
             <div className="mt-10">
               <h3 className="text-[clamp(18px,1.5vw,22px)] font-normal text-heath">
-                Opening Hours
+                {contact.hoursHeading}
               </h3>
               <div className="mt-4 divide-y divide-heath/15 border-t border-b border-heath/15 text-[clamp(14px,1.25vw,18px)]">
-                {OPENING_HOURS.map((item) => (
-                  <div key={item.day} className="flex items-center justify-between py-2.5">
+                {contact.hours.map((item, idx) => (
+                  <div key={`${item.day}-${idx}`} className="flex items-center justify-between py-2.5">
                     <span className="text-heath/85">{item.day}</span>
                     <span className="text-korma">{item.hours}</span>
                   </div>
                 ))}
               </div>
-              <button
-                type="button"
-                onClick={() => setReserveOpen(true)}
-                className="mt-6 inline-flex min-h-[38px] items-center justify-center rounded-full border border-heath/45 px-7 text-[10px] font-semibold tracking-[0.2em] text-heath uppercase transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
-              >
-                Reservations
-              </button>
+              {contact.reserveCtaLabel ? (
+                <button
+                  type="button"
+                  onClick={() => setReserveOpen(true)}
+                  className="mt-6 inline-flex min-h-[38px] items-center justify-center rounded-full border border-heath/45 px-7 text-[10px] font-semibold tracking-[0.2em] text-heath uppercase transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
+                >
+                  {contact.reserveCtaLabel}
+                </button>
+              ) : null}
             </div>
           </Reveal>
         </div>

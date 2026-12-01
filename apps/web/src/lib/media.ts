@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import type { DetectedImageFormat } from '@/lib/image-magic';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 
 const BUCKET = 'media';
@@ -45,13 +46,19 @@ function safeFileName(name: string): string {
   return name.replace(/[^a-zA-Z0-9.\-_]/g, '_');
 }
 
-export async function createMediaFromUpload(file: File): Promise<MediaItem> {
+export async function createMediaFromUpload(
+  file: File,
+  verified?: DetectedImageFormat,
+): Promise<MediaItem> {
   const db = supabaseAdmin();
-  const path = `${randomUUID()}-${safeFileName(file.name)}`;
+  const baseName = safeFileName(file.name.replace(/\.[^.]+$/, ''));
+  const ext = verified?.ext ?? 'bin';
+  const contentType = verified?.mime ?? (file.type || undefined);
+  const path = `${randomUUID()}-${baseName}.${ext}`;
 
   const { error: uploadError } = await db.storage
     .from(BUCKET)
-    .upload(path, file, { contentType: file.type || undefined });
+    .upload(path, file, { contentType });
   if (uploadError) throw uploadError;
 
   const { data: publicUrlData } = db.storage.from(BUCKET).getPublicUrl(path);
@@ -62,7 +69,7 @@ export async function createMediaFromUpload(file: File): Promise<MediaItem> {
       title: file.name,
       url: publicUrlData.publicUrl,
       storage_path: path,
-      mime_type: file.type || null,
+      mime_type: contentType ?? null,
       size_bytes: file.size,
     })
     .select('id, title, alt, caption, url, storage_path, mime_type, size_bytes, created_at')
