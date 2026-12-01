@@ -73,6 +73,8 @@ function CardBackground({ image }: { image: string }) {
 
 export interface LocationGateProps {
   isOpen: boolean;
+  /** When true, a close happens with no exit transition (returning-visitor cookie). */
+  instant?: boolean;
   onSelectLocation: (location: string, index: number) => void;
   onNavigate: (href: string) => void;
   onOpenMenu: () => void;
@@ -87,6 +89,7 @@ export interface LocationGateProps {
 
 export function LocationGate({
   isOpen,
+  instant = false,
   onSelectLocation,
   onNavigate,
   onOpenMenu,
@@ -103,8 +106,8 @@ export function LocationGate({
   const safeInstagramUrl = sanitizeHref(socialLinks.instagramUrl, '');
   const safeTiktokUrl = sanitizeHref(socialLinks.tiktokUrl, '');
 
-  // Keep element in DOM while transition completes
-  if (!isOpen && !isRendered) {
+  // Instant dismiss (cookie) or finished transition → drop from the DOM.
+  if (!isOpen && (instant || !isRendered)) {
     return null;
   }
 
@@ -306,33 +309,35 @@ export function LocationGate({
       {/* ================= BOTTOM BAR ================= */}
       <footer className="relative z-10 w-full px-5 pt-6 pb-10 sm:px-8 sm:pt-8 sm:pb-14">
         <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-4">
-          {/* Social Icons on Left */}
+          {/* Social Icons on Left (only shown when a URL is configured) */}
           <div className="flex items-center gap-5 text-heath">
-            {/* Instagram */}
-            <a
-              href={safeInstagramUrl || '#'}
-              target={safeInstagramUrl ? '_blank' : undefined}
-              rel={safeInstagramUrl ? 'noopener noreferrer' : undefined}
-              aria-label="Instagram"
-              className="transition-colors hover:text-korma"
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" className="size-[18px]">
-                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-              </svg>
-            </a>
+            {safeInstagramUrl ? (
+              <a
+                href={safeInstagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="transition-colors hover:text-korma"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" className="size-[18px]">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                </svg>
+              </a>
+            ) : null}
 
-            {/* TikTok */}
-            <a
-              href={safeTiktokUrl || '#'}
-              target={safeTiktokUrl ? '_blank' : undefined}
-              rel={safeTiktokUrl ? 'noopener noreferrer' : undefined}
-              aria-label="TikTok"
-              className="transition-colors hover:text-korma"
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" className="size-[17px]">
-                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.97v7.92c-.01 2.37-1.02 4.67-2.77 6.27-1.74 1.6-4.14 2.37-6.51 2.12-2.36-.25-4.54-1.57-5.89-3.53-1.35-1.97-1.72-4.52-1-6.83.72-2.31 2.5-4.15 4.77-4.94 1.42-.49 2.96-.54 4.45-.16v4.18c-.87-.31-1.84-.33-2.71-.05-.88.28-1.61.94-2 1.79-.39.85-.39 1.85-.01 2.7.38.85 1.1 1.51 1.98 1.8 1.07.35 2.27.23 3.25-.32.97-.55 1.59-1.58 1.62-2.71V.02z" />
-              </svg>
-            </a>
+            {safeTiktokUrl ? (
+              <a
+                href={safeTiktokUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok"
+                className="transition-colors hover:text-korma"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" className="size-[17px]">
+                  <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.97v7.92c-.01 2.37-1.02 4.67-2.77 6.27-1.74 1.6-4.14 2.37-6.51 2.12-2.36-.25-4.54-1.57-5.89-3.53-1.35-1.97-1.72-4.52-1-6.83.72-2.31 2.5-4.15 4.77-4.94 1.42-.49 2.96-.54 4.45-.16v4.18c-.87-.31-1.84-.33-2.71-.05-.88.28-1.61.94-2 1.79-.39.85-.39 1.85-.01 2.7.38.85 1.1 1.51 1.98 1.8 1.07.35 2.27.23 3.25-.32.97-.55 1.59-1.58 1.62-2.71V.02z" />
+                </svg>
+              </a>
+            ) : null}
           </div>
 
           {/* Navigation Links on Right */}

@@ -10,7 +10,6 @@ import {
   toMenuShowcaseContent,
   toOurStoryContent,
   toWeekendThaliContent,
-  type DishCard,
 } from '@/lib/pages';
 import { flattenMenuLinks, getPublicMenuById } from '@/lib/menus';
 import { getPublicLocationGateSettings, getPublicSiteSettings } from '@/lib/settings';
@@ -18,33 +17,6 @@ import { getPublicLocationGateSettings, getPublicSiteSettings } from '@/lib/sett
 function str(value: string): string | undefined {
   return value || undefined;
 }
-
-const DEFAULT_DISH_CARDS: DishCard[] = [
-  {
-    numeral: 'i.',
-    title: 'Curries',
-    description: 'Rooted in tradition, rich with spice.',
-    image: '/images/curry-bowl.webp',
-    href: '#menu',
-    linkLabel: 'View menu',
-  },
-  {
-    numeral: 'ii.',
-    title: 'Signature Plates',
-    description: 'Familiar flavours, refined for the table.',
-    image: '/images/beetroot-dish.jpg',
-    href: '#menu',
-    linkLabel: 'View menu',
-  },
-  {
-    numeral: 'iii.',
-    title: 'Biryani',
-    description: 'Fresh, vibrant and distinctly Samudhra.',
-    image: '/images/biryani-dish.jpg',
-    href: '#menu',
-    linkLabel: 'View menu',
-  },
-];
 
 export default async function HomePage() {
   const [heroRaw, menuRaw, thaliRaw, diningRaw, storyRaw, cateringRaw, contactRaw, locationGate, site] =
@@ -67,30 +39,8 @@ export default async function HomePage() {
   const catering = toCateringEventsContent(cateringRaw ?? {});
   const contact = toContactContent(contactRaw ?? {});
 
-  // Fallbacks from design specification if database has empty fields
-  const heroEyebrow = hero.eyebrow || 'Contemporary Indian Dining';
-  const heroTitleLine1 = hero.titleLine1 || 'Traditional';
-  const heroTitleLine2 = hero.titleLine2 || 'Reinterpreted';
-  const heroSubtitle = hero.subtitle || 'A contemporary expression of Indian warmth';
-  const heroBg = hero.backgroundImage || '/images/beetroot-dish.jpg';
-  const heroActions = hero.actions.some((a) => a.label)
-    ? hero.actions
-    : [
-        { label: 'Reserve a Table', href: '#contact' },
-        { label: 'Order Online', href: '#contact' },
-        { label: 'Private Events', href: '#catering' },
-      ];
-
-  const menuCards = menu.cards.length > 0 ? menu.cards : DEFAULT_DISH_CARDS;
-  const menuEyebrow = menu.eyebrow || 'Our Menu';
-  const menuHeading = menu.heading || 'From the Samudhra kitchen';
-  const menuBody =
-    menu.body ||
-    'Each dish begins with the traditions, spices and regional flavours that shape Indian cooking — interpreted through a modern dining experience.';
-  const menuStarImage = menu.starImage || '/images/star-shape.png';
-  const menuCtaLabel = menu.ctaLabel || 'Order Online';
-  const menuCtaHref = menu.ctaHref || '#contact';
-
+  // Empty admin fields stay empty: each section hides what isn't filled in,
+  // rather than falling back to hardcoded placeholder copy.
   const thaliFigures = Object.values(thali.figureImages).some(Boolean) ? thali.figureImages : undefined;
 
   const cateringCards = catering.cards.some((c) => c.image || c.titleLine1)
@@ -104,25 +54,25 @@ export default async function HomePage() {
 
   return (
     <main>
-      {/* 01. Hero Section (Untouched) */}
+      {/* 01. Hero Section */}
       <HeroSection
-        eyebrow={heroEyebrow}
-        titleLine1={heroTitleLine1}
-        titleLine2={heroTitleLine2}
-        subtitle={heroSubtitle}
-        backgroundImage={heroBg}
-        actions={heroActions}
+        eyebrow={hero.eyebrow}
+        titleLine1={hero.titleLine1}
+        titleLine2={hero.titleLine2}
+        subtitle={hero.subtitle}
+        backgroundImage={hero.backgroundImage}
+        actions={hero.actions}
       />
 
-      {/* 02. Signature Dishes (Untouched) */}
+      {/* 02. Signature Dishes */}
       <SignatureDishes
-        eyebrow={menuEyebrow}
-        heading={menuHeading}
-        body={menuBody}
-        starImage={menuStarImage}
-        ctaLabel={menuCtaLabel}
-        ctaHref={menuCtaHref}
-        cards={menuCards}
+        eyebrow={menu.eyebrow}
+        heading={menu.heading}
+        body={menu.body}
+        starImage={menu.starImage}
+        ctaLabel={menu.ctaLabel}
+        ctaHref={menu.ctaHref}
+        cards={menu.cards}
       />
 
       {/* 03-07. Generated Sections & Interactive Dialogs */}

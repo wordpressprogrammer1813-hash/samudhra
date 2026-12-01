@@ -26,42 +26,23 @@ export interface CateringEventsProps {
   onInquiryClick?: () => void;
 }
 
-const DEFAULT_CARDS: CateringCardItem[] = [
-  {
-    image: '/images/biryani-dish.jpg',
-    titleLine1: 'CATERING',
-    titleLine2: 'MENU',
-    subtitle: 'For gatherings of every size',
-    ctaLabel: 'VIEW THE MENU',
-    href: '#menu',
-  },
-  {
-    image: '/images/thali-plate.jpg',
-    titleLine1: 'EVENT',
-    titleLine2: 'INQUIRY',
-    subtitle: 'Tell us about your occasion',
-    ctaLabel: 'START AN INQUIRY',
-    href: '#contact',
-  },
-];
-
 export function CateringEvents({
-  eyebrow = '04 — CATERING & EVENTS',
-  headingLine1 = 'Bring the',
-  headingLine2 = 'Table to',
-  headingLine3 = 'You',
-  description = 'Celebrations, gatherings and occasions large or small — shaped around your guests, at Samudhra or wherever you host.',
+  eyebrow = '',
+  headingLine1 = '',
+  headingLine2 = '',
+  headingLine3 = '',
+  description = '',
   cards,
   card1,
   card2,
   onInquiryClick,
 }: CateringEventsProps) {
-  const activeCards =
-    cards && cards.length > 0
-      ? cards
-      : card1 || card2
-        ? [card1 ?? DEFAULT_CARDS[0], card2 ?? DEFAULT_CARDS[1]]
-        : DEFAULT_CARDS;
+  const sourceCards = cards && cards.length > 0 ? cards : [card1, card2].filter(Boolean) as CateringCardItem[];
+  const activeCards = sourceCards.filter(
+    (c) => c.image || c.titleLine1 || c.titleLine2 || c.subtitle || c.ctaLabel,
+  );
+  const headingLines = [headingLine1, headingLine2, headingLine3].filter(Boolean);
+  const hasIntro = Boolean(eyebrow || headingLines.length || description);
   const sectionRef = useRef<HTMLElement>(null);
   const [tracking, setTracking] = useState(false);
 
@@ -108,30 +89,40 @@ export function CateringEvents({
       <div className="relative z-10 mx-auto max-w-[960px] px-6 sm:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
           {/* ================= LEFT COLUMN: Display Heading & Description ================= */}
-          <Reveal className="lg:col-span-5">
-            <div className="flex flex-col items-start gap-3.5">
-              <span className="text-[9.5px] font-semibold tracking-[0.24em] text-zest uppercase">
-                {eyebrow}
-              </span>
+          {hasIntro ? (
+            <Reveal className="lg:col-span-5">
+              <div className="flex flex-col items-start gap-3.5">
+                {eyebrow ? (
+                  <span className="text-[9.5px] font-semibold tracking-[0.24em] text-zest uppercase">
+                    {eyebrow}
+                  </span>
+                ) : null}
 
-              <h2
-                id="catering-title"
-                className="text-[clamp(32px,3.4vw,44px)] leading-[1.06] font-normal tracking-[-0.02em] text-serenade"
-              >
-                {headingLine1}
-                <br />
-                {headingLine2}
-                <br />
-                {headingLine3}
-              </h2>
+                {headingLines.length > 0 ? (
+                  <h2
+                    id="catering-title"
+                    className="text-[clamp(32px,3.4vw,44px)] leading-[1.06] font-normal tracking-[-0.02em] text-serenade"
+                  >
+                    {headingLines.map((line, i) => (
+                      <span key={i}>
+                        {line}
+                        {i < headingLines.length - 1 ? <br /> : null}
+                      </span>
+                    ))}
+                  </h2>
+                ) : null}
 
-              <p className="max-w-[235px] text-[11px] xl:text-[11.5px] leading-[1.65] font-normal text-serenade/75">
-                {description}
-              </p>
-            </div>
-          </Reveal>
+                {description ? (
+                  <p className="max-w-[235px] text-[11px] xl:text-[11.5px] leading-[1.65] font-normal text-serenade/75">
+                    {description}
+                  </p>
+                ) : null}
+              </div>
+            </Reveal>
+          ) : null}
 
           {/* ================= RIGHT COLUMN: Staggered Circular Overlapping Cards ================= */}
+          {activeCards.length > 0 ? (
           <div className="grid grid-cols-1 items-end gap-20 pt-16 sm:grid-cols-2 sm:gap-5 sm:pt-20 lg:col-span-7 lg:gap-6">
             {activeCards.map((card, index) => {
               const isStaggered = index % 2 === 1;
@@ -158,33 +149,41 @@ export function CateringEvents({
                   </div>
 
                   {/* Title & Subtitle */}
-                  <div className="flex flex-col items-start gap-1.5 pt-1">
-                    <h3 className="text-[24px] lg:text-[27px] leading-[1.04] font-normal tracking-[-0.01em] text-heath uppercase">
-                      {card.titleLine1}
-                      <br />
-                      {card.titleLine2}
-                    </h3>
-                    <p className="text-[11px] lg:text-[11.5px] leading-normal font-normal text-heath/75">
-                      {card.subtitle}
-                    </p>
-                  </div>
+                  {card.titleLine1 || card.titleLine2 || card.subtitle ? (
+                    <div className="flex flex-col items-start gap-1.5 pt-1">
+                      {card.titleLine1 || card.titleLine2 ? (
+                        <h3 className="text-[24px] lg:text-[27px] leading-[1.04] font-normal tracking-[-0.01em] text-heath uppercase">
+                          {card.titleLine1}
+                          {card.titleLine1 && card.titleLine2 ? <br /> : null}
+                          {card.titleLine2}
+                        </h3>
+                      ) : null}
+                      {card.subtitle ? (
+                        <p className="text-[11px] lg:text-[11.5px] leading-normal font-normal text-heath/75">
+                          {card.subtitle}
+                        </p>
+                      ) : null}
+                    </div>
+                  ) : null}
 
                   {/* Divider & Action CTA */}
-                  <div className="mt-3 flex w-full flex-col gap-3.5">
-                    <div className="h-px w-full bg-heath/15" />
-                    <div className="flex w-full items-center justify-between text-[9.5px] font-semibold tracking-[0.18em] text-heath uppercase">
-                      <span>{card.ctaLabel}</span>
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.4"
-                        className="size-3.5 transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1"
-                      >
-                        <path d="M4 12h16M14 6l6 6-6 6" />
-                      </svg>
+                  {card.ctaLabel ? (
+                    <div className="mt-3 flex w-full flex-col gap-3.5">
+                      <div className="h-px w-full bg-heath/15" />
+                      <div className="flex w-full items-center justify-between text-[9.5px] font-semibold tracking-[0.18em] text-heath uppercase">
+                        <span>{card.ctaLabel}</span>
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.4"
+                          className="size-3.5 transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1"
+                        >
+                          <path d="M4 12h16M14 6l6 6-6 6" />
+                        </svg>
+                      </div>
                     </div>
-                  </div>
+                  ) : null}
                 </>
               );
 
@@ -217,6 +216,7 @@ export function CateringEvents({
               );
             })}
           </div>
+          ) : null}
         </div>
       </div>
     </section>

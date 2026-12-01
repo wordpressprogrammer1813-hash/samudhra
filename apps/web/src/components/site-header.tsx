@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
+import Link from 'next/link';
 import { sanitizeHref } from '@/lib/safe-url';
 import { lockBodyScroll, unlockBodyScroll } from '@/lib/scroll-lock';
 import type { HeaderButton } from '@/lib/settings';
@@ -79,8 +80,8 @@ export function SiteHeader({
             <span className="sr-only">Open site menu</span>
           </button>
 
-          <a
-            href="#top"
+          <Link
+            href="/"
             aria-label="Samudhra, home"
             className="order-1 flex min-h-11 items-center justify-self-start sm:order-2 sm:col-start-2 sm:justify-self-center"
           >
@@ -92,7 +93,7 @@ export function SiteHeader({
                 Samudhra
               </span>
             )}
-          </a>
+          </Link>
 
           <div className="hidden items-center justify-self-end gap-3 sm:order-3 sm:flex">
             <a
