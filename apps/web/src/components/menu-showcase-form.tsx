@@ -90,17 +90,6 @@ export function MenuShowcaseForm({
         />
       </div>
 
-      <div className="mt-6">
-        <span className="mb-1.5 block text-xs font-medium tracking-[0.2em] text-heath/60 uppercase">
-          Decorative frame (rotates around each dish)
-        </span>
-        <MediaPicker
-          value={draft.starImage.startsWith('http') ? draft.starImage : null}
-          media={media}
-          onChange={(v) => setField('starImage', v)}
-        />
-      </div>
-
       <div className="mt-6 flex flex-col gap-5 sm:flex-row">
         <div className="flex-1">
           <CustomizeTextField

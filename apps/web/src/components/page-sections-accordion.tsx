@@ -23,16 +23,24 @@ export function PageSectionsAccordion({ items }: { items: SectionItem[] }) {
               type="button"
               disabled={!item.editable}
               onClick={() => setOpenId(open ? null : item.id)}
-              className="flex w-full items-center justify-between px-5 py-4 text-left disabled:cursor-default"
+              className={`flex w-full items-center justify-between px-5 py-4 text-left transition-colors duration-200 disabled:cursor-default ${
+                open ? 'bg-heath text-serenade' : 'bg-heath/8 hover:bg-heath/15'
+              }`}
             >
-              <span className="text-sm font-medium text-heath">{item.label}</span>
+              <span
+                className={`text-sm font-medium ${open ? 'text-serenade' : 'text-heath'}`}
+              >
+                {item.label}
+              </span>
               {item.editable ? (
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.6"
-                  className={`size-4 text-heath/50 transition-transform duration-300 ${open ? 'rotate-180' : ''}`}
+                  className={`size-4 transition-transform duration-300 ${
+                    open ? 'rotate-180 text-serenade/80' : 'text-heath/50'
+                  }`}
                 >
                   <path d="M6 9l6 6 6-6" />
                 </svg>

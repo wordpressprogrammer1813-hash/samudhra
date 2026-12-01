@@ -2,7 +2,9 @@ import Link from 'next/link';
 import { listPages } from '@/lib/pages';
 
 export default async function AdminPagesPage() {
-  const pages = await listPages();
+  const allPages = await listPages();
+  // Header & footer live in Website Customize, not here.
+  const pages = allPages.filter((page) => page.slug !== 'global');
 
   return (
     <div>
