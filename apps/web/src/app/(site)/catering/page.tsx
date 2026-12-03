@@ -3,6 +3,7 @@ import { CateringPageClient } from '@/components/catering-page-client';
 import {
   ensurePageBySlug,
   getPublicPageSections,
+  getPublicPageSeo,
   toCateringHeroContent,
   toCateringInquiryContent,
   toCateringMarqueeContent,
@@ -10,11 +11,13 @@ import {
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: 'Catering & Events — Samudhra',
-  description:
-    'Rooted in tradition, served your way. Explore Samudhra catering menus and plan your private event.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { seoTitle, seoDescription } = await getPublicPageSeo('catering');
+  return {
+    title: seoTitle || 'Catering & Events — Samudhra',
+    description: seoDescription || 'Rooted in tradition, served your way. Explore Samudhra catering menus and plan your private event.',
+  };
+}
 
 export default async function CateringPage() {
   let sections = await getPublicPageSections('catering');

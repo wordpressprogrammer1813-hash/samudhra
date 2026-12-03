@@ -1594,14 +1594,33 @@ export async function listPages(): Promise<PageSummary[]> {
   }));
 }
 
+export async function getPublicPageSeo(
+  slug: string,
+): Promise<{ seoTitle: string; seoDescription: string }> {
+  const { data, error } = await supabasePublic()
+    .from('pages')
+    .select('seo_title, seo_description')
+    .eq('slug', slug)
+    .maybeSingle();
+
+  if (error) {
+    console.error(`[pages] getPublicPageSeo failed for "${slug}":`, error);
+  }
+
+  return {
+    seoTitle: (data?.seo_title as string | null) ?? '',
+    seoDescription: (data?.seo_description as string | null) ?? '',
+  };
+}
+
 export async function getPageWithSections(
   id: string,
-): Promise<{ id: string; slug: string; title: string; sections: PageSection[] } | null> {
+): Promise<{ id: string; slug: string; title: string; seoTitle: string; seoDescription: string; sections: PageSection[] } | null> {
   const db = supabaseAdmin();
 
   const { data: page, error: pageError } = await db
     .from('pages')
-    .select('id, slug, title')
+    .select('id, slug, title, seo_title, seo_description')
     .eq('id', id)
     .maybeSingle();
   if (pageError) throw pageError;
@@ -1616,6 +1635,8 @@ export async function getPageWithSections(
 
   return {
     ...page,
+    seoTitle: (page.seo_title as string | null) ?? '',
+    seoDescription: (page.seo_description as string | null) ?? '',
     sections: (rows ?? [])
       .filter(
         (row) =>

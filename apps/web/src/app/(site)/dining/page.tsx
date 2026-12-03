@@ -3,6 +3,7 @@ import { DiningPageClient } from '@/components/dining-page-client';
 import {
   ensurePageBySlug,
   getPublicPageSections,
+  getPublicPageSeo,
   toDiningContactContent,
   toDiningGalleryContent,
   toDiningHeroContent,
@@ -13,11 +14,13 @@ import {
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: 'Dining & Lounge — Samudhra',
-  description:
-    'Explore The Dining Room, The Lounge, Private Dining, and our Photo Gallery at Samudhra.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { seoTitle, seoDescription } = await getPublicPageSeo('dining');
+  return {
+    title: seoTitle || 'Dining & Lounge — Samudhra',
+    description: seoDescription || 'Explore The Dining Room, The Lounge, Private Dining, and our Photo Gallery at Samudhra.',
+  };
+}
 
 export default async function DiningPage() {
   let sections = await getPublicPageSections('dining');

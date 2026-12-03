@@ -38,6 +38,7 @@ import {
 } from '@/components/menu-section-forms';
 import { OurStoryForm } from '@/components/our-story-form';
 import { PageSectionsAccordion, type SectionItem } from '@/components/page-sections-accordion';
+import { PageSeoForm } from '@/components/page-seo-form';
 import { WeekendThaliForm } from '@/components/weekend-thali-form';
 import { listMedia } from '@/lib/media';
 import {
@@ -393,7 +394,13 @@ export default async function AdminPageEditor({ params }: { params: Promise<{ id
         ← Pages
       </Link>
 
-      <h1 className="mt-2 mb-8 text-2xl font-semibold text-heath">{page.title}</h1>
+      <h1 className="mt-2 mb-6 text-2xl font-semibold text-heath">{page.title}</h1>
+
+      <PageSeoForm
+        pageId={page.id}
+        initialSeoTitle={page.seoTitle}
+        initialSeoDescription={page.seoDescription}
+      />
 
       <PageSectionsAccordion items={items} />
     </div>

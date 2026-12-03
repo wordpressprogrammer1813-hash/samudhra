@@ -3,6 +3,7 @@ import { AboutPageClient } from '@/components/about-page-client';
 import {
   ensurePageBySlug,
   getPublicPageSections,
+  getPublicPageSeo,
   toAboutFaqContent,
   toAboutHeroContent,
   toAboutReadyContent,
@@ -12,11 +13,13 @@ import {
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: 'About Samudhra — Our Story & Team',
-  description:
-    'Discover Samudhra: our culinary heritage, chefs, locations, and frequently asked questions.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { seoTitle, seoDescription } = await getPublicPageSeo('about');
+  return {
+    title: seoTitle || 'About Samudhra — Our Story & Team',
+    description: seoDescription || 'Discover Samudhra: our culinary heritage, chefs, locations, and frequently asked questions.',
+  };
+}
 
 export default async function AboutPage() {
   let sections = await getPublicPageSections('about');

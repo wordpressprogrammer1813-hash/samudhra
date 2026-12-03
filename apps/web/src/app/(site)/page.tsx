@@ -1,8 +1,10 @@
+import type { Metadata } from 'next';
 import { HeroSection } from '@/components/hero-section';
 import { HomeSectionsClient } from '@/components/home-sections-client';
 import { SignatureDishes } from '@/components/signature-dishes';
 import {
   getPublicPageSections,
+  getPublicPageSeo,
   toCateringEventsContent,
   toContactContent,
   toDiningLoungeContent,
@@ -13,6 +15,14 @@ import {
 } from '@/lib/pages';
 import { flattenMenuLinks, getPublicMenuById } from '@/lib/menus';
 import { getPublicLocationGateSettings, getPublicSiteSettings } from '@/lib/settings';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { seoTitle, seoDescription } = await getPublicPageSeo('home');
+  return {
+    title: seoTitle || 'Samudhra — Contemporary Indian Dining',
+    description: seoDescription || 'Tradition, reinterpreted. A contemporary expression of Indian warmth.',
+  };
+}
 
 function str(value: string): string | undefined {
   return value || undefined;

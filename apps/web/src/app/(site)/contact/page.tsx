@@ -3,6 +3,7 @@ import { ContactPageClient } from '@/components/contact-page-client';
 import {
   ensurePageBySlug,
   getPublicPageSections,
+  getPublicPageSeo,
   toContactDirectionsContent,
   toContactHeroContent,
   toContactTakeawayContent,
@@ -10,11 +11,13 @@ import {
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: 'Contact & Reservations — Samudhra',
-  description:
-    'Reserve a table, get directions to our New Jersey and New York locations, or order takeaway online.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { seoTitle, seoDescription } = await getPublicPageSeo('contact');
+  return {
+    title: seoTitle || 'Contact & Reservations — Samudhra',
+    description: seoDescription || 'Reserve a table, get directions to our New Jersey and New York locations, or order takeaway online.',
+  };
+}
 
 export default async function ContactPage() {
   let sections = await getPublicPageSections('contact');

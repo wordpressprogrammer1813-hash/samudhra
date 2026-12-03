@@ -33,3 +33,29 @@ export async function updateSectionContent(
   revalidatePath(`/admin/pages/${pageId}`);
   revalidatePath('/', 'layout');
 }
+
+export async function updatePageSeo(
+  pageId: string,
+  seoTitle: string,
+  seoDescription: string,
+): Promise<void> {
+  await requireAdminSession();
+
+  if (!pageId) throw new Error('Invalid page id.');
+
+  const { error } = await supabaseAdmin()
+    .from('pages')
+    .update({
+      seo_title: seoTitle.trim() || null,
+      seo_description: seoDescription.trim() || null,
+    })
+    .eq('id', pageId);
+
+  if (error) {
+    console.error('[pages] updatePageSeo failed:', error);
+    throw new Error('Failed to save SEO fields.');
+  }
+
+  revalidatePath(`/admin/pages/${pageId}`);
+  revalidatePath('/', 'layout');
+}
