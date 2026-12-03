@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import Image from 'next/image';
 import { HERO_GLINT_SIZE, HERO_GLINT_URL } from '@/lib/constants';
 import type { HeroAction } from '@/lib/pages';
 
@@ -50,8 +51,14 @@ export function HeroSection({
       className="relative mx-2 flex min-h-[600px] items-center justify-center overflow-hidden rounded-2xl bg-creole text-serenade sm:mx-3.5 sm:min-h-[860px] sm:rounded-[22px]"
     >
       {hasPhoto ? (
-        // eslint-disable-next-line @next/next/no-img-element -- arbitrary storage URL, not a next/image case yet
-        <img src={backgroundImage} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <Image
+          src={backgroundImage}
+          alt=""
+          fill
+          priority
+          sizes="(max-width: 640px) 100vw, 100vw"
+          className="object-cover"
+        />
       ) : null}
 
       <div
