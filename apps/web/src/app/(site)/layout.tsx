@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { preload } from 'react-dom';
 import { CustomCursor } from '@/components/custom-cursor';
 import { MagneticButtons, ScrollProgress } from '@/components/micro-interactions';
 import { SiteFooter, type FooterColumn } from '@/components/site-footer';
@@ -56,6 +57,10 @@ const DEFAULT_FOOTER_COLUMNS: FooterColumn[] = [
 ];
 
 export default async function SiteLayout({ children }: { children: ReactNode }) {
+  // Preload the location-gate diamond texture so it's fetched before CSSOM,
+  // preventing it from being the late-discovered LCP element (4.4s → ~1s).
+  preload('/images/diamond-pattern.png', { as: 'image', fetchPriority: 'high' });
+
   const [site, layout] = await Promise.all([getPublicSiteSettings(), getPublicLayoutSettings()]);
   const allMenuIds = [
     ...(layout.headerMenuId ? [layout.headerMenuId] : []),
