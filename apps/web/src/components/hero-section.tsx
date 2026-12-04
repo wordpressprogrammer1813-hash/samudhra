@@ -57,7 +57,8 @@ export function HeroSection({
           fill
           priority
           fetchPriority="high"
-          sizes="(max-width: 640px) 100vw, 100vw"
+          quality={60}
+          sizes="(max-width: 640px) 640px, (max-width: 1280px) 1280px, 1920px"
           className="object-cover"
         />
       ) : null}
