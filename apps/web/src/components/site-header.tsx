@@ -96,18 +96,18 @@ export function SiteHeader({
           </Link>
 
           <div className="hidden items-center justify-self-end gap-3 sm:order-3 sm:flex">
-            <a
+            <Link
               href={sanitizeHref(outlineButton.link)}
               className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath px-5 text-[11px] font-medium tracking-[0.24em] text-heath uppercase transition-colors duration-[350ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:bg-heath hover:text-serenade"
             >
               {outlineButton.label}
-            </a>
-            <a
+            </Link>
+            <Link
               href={sanitizeHref(filledButton.link)}
               className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath bg-heath px-5 text-[11px] font-medium tracking-[0.24em] text-serenade uppercase transition-colors duration-[350ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:border-zest hover:bg-zest hover:text-heath"
             >
               {filledButton.label}
-            </a>
+            </Link>
           </div>
         </div>
       </header>
@@ -165,34 +165,34 @@ export function SiteHeader({
                   {group.label}
                 </p>
                 {group.links.map((link) => (
-                  <a
+                  <Link
                     key={link.label}
                     href={sanitizeHref(link.href)}
                     onClick={handleNavClick}
                     className="flex min-h-[34px] items-center pl-5 text-xs font-medium tracking-[0.2em] text-heath/75 uppercase transition-[color,padding] duration-[350ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:pl-6.5 hover:text-korma"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 ))}
               </div>
             ))}
           </nav>
 
           <div className="mt-10 flex flex-col gap-3 border-t border-heath/18 pt-6">
-            <a
+            <Link
               href={sanitizeHref(filledButton.link)}
               onClick={handleNavClick}
               className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-heath bg-heath px-5 text-[11px] font-medium tracking-[0.24em] text-serenade uppercase transition-colors duration-[350ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:border-zest hover:bg-zest hover:text-heath"
             >
               {filledButton.label}
-            </a>
-            <a
+            </Link>
+            <Link
               href={sanitizeHref(outlineButton.link)}
               onClick={handleNavClick}
               className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-heath px-5 text-[11px] font-medium tracking-[0.24em] text-heath uppercase transition-colors duration-[350ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:bg-heath hover:text-serenade"
             >
               {outlineButton.label}
-            </a>
+            </Link>
           </div>
         </div>
       </div>

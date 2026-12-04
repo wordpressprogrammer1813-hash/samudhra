@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 export interface FooterColumn {
   heading: string;
   links: { label: string; href: string }[];
@@ -33,13 +35,13 @@ export function SiteFooter({
               </p>
               <div className="flex flex-col">
                 {column.links.map((link) => (
-                  <a
+                  <Link
                     key={link.label}
                     href={link.href}
                     className="inline-flex min-h-9 items-center text-[16px] text-heath decoration-zest underline-offset-[5px] hover:underline"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>
