@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { preload } from 'react-dom';
 import { HeroSection } from '@/components/hero-section';
 import { HomeSectionsClient } from '@/components/home-sections-client';
 import { SignatureDishes } from '@/components/signature-dishes';
@@ -35,6 +36,16 @@ export default async function HomePage() {
     getPublicSiteSettings(),
   ]);
   const hero = toHeroContent(sections['hero'] ?? {});
+
+  // Explicit preload with direct href so Lighthouse can link the LCP image to this hint.
+  // next/image's built-in preload uses imageSrcSet without href, which Lighthouse doesn't match.
+  if (hero.backgroundImage) {
+    preload(
+      `/_next/image?url=${encodeURIComponent(hero.backgroundImage)}&w=640&q=75`,
+      { as: 'image', fetchPriority: 'high' },
+    );
+  }
+
   const menu = toMenuShowcaseContent(sections['menu-showcase'] ?? {});
   const thali = toWeekendThaliContent(sections['weekend-thali'] ?? {});
   const dining = toDiningLoungeContent(sections['dining-lounge'] ?? {});

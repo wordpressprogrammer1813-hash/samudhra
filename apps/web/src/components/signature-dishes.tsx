@@ -27,14 +27,14 @@ function DishImage({
           }`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- arbitrary storage URL, not a next/image case yet */}
-          <img src={starImage} alt="" className="h-full w-full object-contain" />
+          <img src={starImage} alt="" loading="lazy" className="h-full w-full object-contain" />
         </div>
       ) : null}
 
       <div className="absolute inset-[16.5%] overflow-hidden rounded-full bg-heath/5 shadow-[0_0_0_7px_#fff,0_30px_50px_-18px_rgba(77,15,16,0.55)] transition-transform duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]">
         {hasPhoto ? (
           // eslint-disable-next-line @next/next/no-img-element -- arbitrary storage URL, not a next/image case yet
-          <img src={card.image} alt={card.title} className="h-full w-full object-cover" />
+          <img src={card.image} alt={card.title} loading="lazy" className="h-full w-full object-cover" />
         ) : null}
       </div>
     </div>
