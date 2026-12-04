@@ -165,6 +165,7 @@ export function LocationGate({
             <img
               src={logoUrl}
               alt="Samudhra"
+              fetchPriority="high"
               className="h-[32px] w-auto sm:h-[40px] object-contain"
               onError={(e) => {
                 // Graceful fallback to styled brand wordmark if logo image is missing

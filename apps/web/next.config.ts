@@ -28,6 +28,9 @@ const nextConfig: NextConfig = {
         hostname: '*.supabase.co',
       },
     ],
+    // Keep processed images cached for a year on Vercel's CDN to avoid
+    // cold-cache on-demand processing (~500ms) hurting LCP between runs.
+    minimumCacheTTL: 31536000,
   },
 
   async headers() {
