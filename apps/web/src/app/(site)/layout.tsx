@@ -12,38 +12,12 @@ import { getPublicLayoutSettings, getPublicSiteSettings } from '@/lib/settings';
 export const revalidate = 60;
 
 const DEFAULT_NAV_GROUPS: NavGroup[] = [
-  {
-    label: 'Our Menu',
-    links: [
-      { label: 'Food & Drinks', href: '/menu' },
-      { label: 'Weekend Thali', href: '/menu#weekend-thali' },
-    ],
-  },
-  {
-    label: 'Dining & Lounge',
-    links: [
-      { label: 'Dining Experience', href: '/dining' },
-      { label: 'Photo Gallery', href: '/dining#gallery' },
-    ],
-  },
-  {
-    label: 'Catering & Events',
-    links: [
-      { label: 'Catering Menu', href: '/catering' },
-      { label: 'Event Inquiry', href: '/catering#plan-event' },
-    ],
-  },
-  {
-    label: 'Our Story',
-    links: [{ label: 'About Samudhra', href: '/about' }],
-  },
-  {
-    label: 'Contact',
-    links: [
-      { label: 'Location & Hours', href: '/contact' },
-      { label: 'Contact Details', href: '/contact' },
-    ],
-  },
+  { label: 'Home', links: [{ label: 'Home', href: '/' }] },
+  { label: 'Menu', links: [{ label: 'Menu', href: '/menu' }] },
+  { label: 'Dining & Lounge', links: [{ label: 'Dining & Lounge', href: '/dining' }] },
+  { label: 'Catering & Events', links: [{ label: 'Catering & Events', href: '/catering' }] },
+  { label: 'Our Story', links: [{ label: 'Our Story', href: '/about' }] },
+  { label: 'Contact', links: [{ label: 'Contact', href: '/contact' }] },
 ];
 
 const DEFAULT_FOOTER_COLUMNS: FooterColumn[] = [
@@ -91,10 +65,17 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
 
   const headerMenu = layout.headerMenuId ? menusById.get(layout.headerMenuId) : undefined;
   const dbNavGroups: NavGroup[] = headerMenu
-    ? headerMenu.items.map((item) => ({
-        label: item.label,
-        links: item.children.map((child) => ({ label: child.label, href: child.link })),
-      }))
+    ? headerMenu.items
+        .map((item) => ({
+          label: item.label,
+          links:
+            item.children.length > 0
+              ? item.children.map((child) => ({ label: child.label, href: child.link }))
+              : item.link
+                ? [{ label: item.label, href: item.link }]
+                : [],
+        }))
+        .filter((group) => group.links.length > 0)
     : [];
 
   const dbFooterColumns: FooterColumn[] = layout.footerMenuIds

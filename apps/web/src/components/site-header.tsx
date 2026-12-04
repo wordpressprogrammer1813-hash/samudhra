@@ -159,23 +159,46 @@ export function SiteHeader({
           </div>
 
           <nav aria-label="Site" className="flex flex-col">
-            {navGroups.map((group) => (
-              <div key={group.label}>
-                <p className="mt-6 mb-1.5 text-xs font-medium tracking-[0.24em] text-heath uppercase first:mt-0">
+            {navGroups.map((group) =>
+              group.links.length === 1 ? (
+                // Page-level link: one prominent entry per page
+                <Link
+                  key={group.label}
+                  href={sanitizeHref(group.links[0].href)}
+                  onClick={handleNavClick}
+                  className="group flex min-h-[60px] items-center justify-between border-b border-heath/12 text-[24px] font-normal tracking-[-0.01em] text-heath transition-colors duration-300 hover:text-korma first:border-t first:border-heath/12"
+                >
                   {group.label}
-                </p>
-                {group.links.map((link) => (
-                  <Link
-                    key={link.label}
-                    href={sanitizeHref(link.href)}
-                    onClick={handleNavClick}
-                    className="flex min-h-[34px] items-center pl-5 text-xs font-medium tracking-[0.2em] text-heath/75 uppercase transition-[color,padding] duration-[350ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:pl-6.5 hover:text-korma"
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.3"
+                    aria-hidden
+                    className="size-5 shrink-0 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
                   >
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-            ))}
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </Link>
+              ) : (
+                // Multi-link group: heading + indented sub-links (DB-configured navs)
+                <div key={group.label}>
+                  <p className="mt-6 mb-1.5 text-xs font-medium tracking-[0.24em] text-heath uppercase first:mt-0">
+                    {group.label}
+                  </p>
+                  {group.links.map((link) => (
+                    <Link
+                      key={link.label}
+                      href={sanitizeHref(link.href)}
+                      onClick={handleNavClick}
+                      className="flex min-h-[34px] items-center pl-5 text-xs font-medium tracking-[0.2em] text-heath/75 uppercase transition-[color,padding] duration-[350ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:pl-6.5 hover:text-korma"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              )
+            )}
           </nav>
 
           <div className="mt-10 flex flex-col gap-3 border-t border-heath/18 pt-6">
