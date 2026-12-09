@@ -77,7 +77,6 @@ export interface LocationGateProps {
   instant?: boolean;
   onSelectLocation: (location: string, index: number) => void;
   onNavigate: (href: string) => void;
-  onOpenMenu: () => void;
   logoUrl?: string;
   cards?: [LocationGateCard, LocationGateCard];
   navLinks?: LocationGateNavLink[];
@@ -92,7 +91,6 @@ export function LocationGate({
   instant = false,
   onSelectLocation,
   onNavigate,
-  onOpenMenu,
   logoUrl = '/images/samudhra-logo.png',
   cards = DEFAULT_CARDS,
   navLinks = DEFAULT_NAV_LINKS,
@@ -150,8 +148,8 @@ export function LocationGate({
 
       {/* ================= TOP NAVIGATION BAR ================= */}
       <header className="relative z-10 w-full px-5 pt-5 pb-3 sm:px-8 sm:pt-7 sm:pb-4">
-        <div className="mx-auto flex max-w-[1180px] items-center justify-between">
-          {/* Logo on Left */}
+        <div className="mx-auto flex max-w-[1180px] items-center justify-center">
+          {/* Centered Logo */}
           <a
             href="#top"
             onClick={(e) => {
@@ -183,18 +181,6 @@ export function LocationGate({
               samudhra
             </span>
           </a>
-
-          {/* Hamburger Icon on Right - Opens Site Sidebar Drawer */}
-          <button
-            type="button"
-            onClick={onOpenMenu}
-            aria-label="Open navigation menu"
-            className="group flex size-10 flex-col items-end justify-center gap-[6px] py-1.5 pl-1.5 pr-0 text-heath transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-heath cursor-pointer"
-          >
-            <span className="block h-[1.5px] w-7 bg-current transition-transform duration-300" />
-            <span className="block h-[1.5px] w-7 bg-current transition-transform duration-300" />
-            <span className="block h-[1.5px] w-7 bg-current transition-transform duration-300" />
-          </button>
         </div>
       </header>
 

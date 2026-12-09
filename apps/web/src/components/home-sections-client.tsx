@@ -140,12 +140,6 @@ export function HomeSectionsClient({
     }
   }
 
-  function handleOpenMenu() {
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent('samudhra:open-menu'));
-    }
-  }
-
   function openAction(intent: ActionIntent, location: string | null = null) {
     setActionState({
       isOpen: true,
@@ -166,7 +160,6 @@ export function HomeSectionsClient({
         instant={gateInstant}
         onSelectLocation={handleSelectLocation}
         onNavigate={handleNavigate}
-        onOpenMenu={handleOpenMenu}
         logoUrl={locationGate?.logoUrl}
         cards={locationGate?.cards}
         navLinks={locationGate?.navLinks}
