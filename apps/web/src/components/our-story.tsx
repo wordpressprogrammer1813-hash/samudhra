@@ -57,15 +57,15 @@ export function OurStory({
           {/* ================= LEFT COLUMN: Image Card ================= */}
           {hasImage ? (
             <div className="relative flex justify-center lg:col-span-6 lg:justify-start">
-              <div className="relative w-full max-w-[420px] sm:max-w-[460px] xl:max-w-[490px]">
+              <div className="relative w-full max-w-[480px] sm:max-w-[540px] xl:max-w-[580px]">
                 {/* Main Photo Card (Rounded Corners with Rich Elevation) */}
                 <Reveal variant="clip">
-                  <div className="group relative z-10 aspect-[3.3/4] w-full overflow-hidden rounded-[24px] sm:rounded-[28px] bg-white p-1.5 shadow-[0_24px_50px_-15px_rgba(77,15,16,0.45)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1">
+                  <div className="group relative z-10 aspect-[3.3/4] w-full overflow-hidden rounded-[24px] sm:rounded-[28px] shadow-[0_24px_50px_-15px_rgba(77,15,16,0.45)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1">
                     <ImageWithFallback
                       src={image}
                       alt="Samudhra Heritage & Culinary Craft"
                       loading="lazy"
-                      className="size-full rounded-[20px] sm:rounded-[24px] object-cover object-[45%_35%] transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                      className="size-full object-cover object-[45%_35%] transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                     />
                   </div>
                 </Reveal>
@@ -111,14 +111,14 @@ export function OurStory({
                     <button
                       type="button"
                       onClick={onCtaClick}
-                      className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-heath bg-heath px-8 text-[11px] font-semibold tracking-[0.2em] text-serenade uppercase transition-colors duration-300 hover:bg-serenade hover:text-heath shadow-md"
+                      className="btn-inset inline-flex min-h-[46px] items-center justify-center rounded-full border border-heath bg-heath px-8 text-[11px] font-semibold tracking-[0.2em] text-serenade uppercase transition-colors duration-300 hover:bg-serenade hover:text-heath shadow-md"
                     >
                       {ctaLabel}
                     </button>
                   ) : (
                     <a
                       href={ctaHref}
-                      className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-heath bg-heath px-8 text-[11px] font-semibold tracking-[0.2em] text-serenade uppercase transition-colors duration-300 hover:bg-serenade hover:text-heath shadow-md"
+                      className="btn-inset inline-flex min-h-[46px] items-center justify-center rounded-full border border-heath bg-heath px-8 text-[11px] font-semibold tracking-[0.2em] text-serenade uppercase transition-colors duration-300 hover:bg-serenade hover:text-heath shadow-md"
                     >
                       {ctaLabel}
                     </a>

@@ -97,14 +97,14 @@ export function ContactSection({
                         <button
                           type="button"
                           onClick={() => onReserveClick(activeLoc?.name)}
-                          className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-heath bg-heath px-7 text-[11px] font-semibold tracking-[0.18em] text-serenade uppercase transition-colors duration-300 hover:bg-serenade hover:text-heath shadow-md cursor-pointer"
+                          className="btn-inset inline-flex min-h-[46px] items-center justify-center rounded-full border border-heath bg-heath px-7 text-[11px] font-semibold tracking-[0.18em] text-serenade uppercase transition-colors duration-300 hover:bg-serenade hover:text-heath shadow-md cursor-pointer"
                         >
                           {reserveCtaLabel}
                         </button>
                       ) : (
                         <a
                           href={reserveCtaHref}
-                          className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-heath bg-heath px-7 text-[11px] font-semibold tracking-[0.18em] text-serenade uppercase transition-colors duration-300 hover:bg-serenade hover:text-heath shadow-md"
+                          className="btn-inset inline-flex min-h-[46px] items-center justify-center rounded-full border border-heath bg-heath px-7 text-[11px] font-semibold tracking-[0.18em] text-serenade uppercase transition-colors duration-300 hover:bg-serenade hover:text-heath shadow-md"
                         >
                           {reserveCtaLabel}
                         </a>
@@ -135,59 +135,55 @@ export function ContactSection({
             </Reveal>
           ) : null}
 
-          {/* ================= RIGHT COLUMN: Location Table (Displays Chosen Location) ================= */}
+          {/* ================= RIGHT COLUMN: Location Card (bordered, 2x2 detail grid) ================= */}
           {activeLoc ? (
             <Reveal delay={140} className="lg:col-span-7">
-              <div className="flex w-full flex-col gap-4">
-                {/* Header: Location Number Label + Location Name */}
-                {activeLoc.numberLabel || activeLoc.name ? (
-                  <div className="flex flex-col gap-2">
-                    {activeLoc.numberLabel ? (
-                      <span className="text-[11px] xl:text-[12px] font-medium tracking-[0.24em] text-heath/70 uppercase">
-                        {activeLoc.numberLabel}
-                      </span>
-                    ) : null}
-                    {activeLoc.name ? (
-                      <h3 className="text-[clamp(32px,3.4vw,46px)] leading-[1.0] font-normal tracking-[-0.01em] text-heath">
-                        {activeLoc.name}
-                      </h3>
-                    ) : null}
-                  </div>
+              <div className="w-full rounded-[24px] border border-heath/20 p-7 sm:p-9 xl:p-11">
+                {/* Header: Eyebrow + Location Name with underline */}
+                {activeLoc.numberLabel ? (
+                  <span className="text-[11px] xl:text-[12px] font-medium tracking-[0.24em] text-heath/70 uppercase">
+                    {activeLoc.numberLabel}
+                  </span>
+                ) : null}
+                {activeLoc.name ? (
+                  <h3 className="mt-2.5 border-b border-heath/20 pb-5 text-[clamp(32px,3.4vw,46px)] leading-[1.0] font-normal tracking-[-0.01em] text-heath">
+                    {activeLoc.name}
+                  </h3>
                 ) : null}
 
-                {/* Location Data Table with Hairline Dividers */}
+                {/* 2x2 Detail Grid: Address / Hours, Phone / Email */}
                 {activeLoc.address || activeLoc.hours || activeLoc.phone || activeLoc.email ? (
-                  <div className="mt-2 divide-y divide-heath/20 border-t border-b border-heath/20">
+                  <div className="mt-6 grid grid-cols-1 gap-x-10 gap-y-5 sm:grid-cols-2">
                     {activeLoc.address ? (
-                      <div className="grid grid-cols-[100px_1fr] items-center gap-4 py-4 sm:grid-cols-[140px_1fr]">
+                      <div className="flex items-center justify-between gap-3 border-b border-heath/15 pb-2.5">
                         <span className="text-[11px] font-medium tracking-[0.2em] text-heath/70 uppercase">
                           ADDRESS
                         </span>
-                        <span className="text-right text-[13px] xl:text-[14px] font-normal text-heath">
+                        <span className="rounded-[3px] bg-zest/15 px-1.5 py-0.5 text-right text-[13px] xl:text-[14px] font-normal text-heath">
                           {activeLoc.address}
                         </span>
                       </div>
                     ) : null}
 
                     {activeLoc.hours ? (
-                      <div className="grid grid-cols-[100px_1fr] items-center gap-4 py-4 sm:grid-cols-[140px_1fr]">
+                      <div className="flex items-center justify-between gap-3 border-b border-heath/15 pb-2.5">
                         <span className="text-[11px] font-medium tracking-[0.2em] text-heath/70 uppercase">
                           HOURS
                         </span>
-                        <span className="text-right text-[13px] xl:text-[14px] font-normal text-heath">
+                        <span className="rounded-[3px] bg-zest/15 px-1.5 py-0.5 text-right text-[13px] xl:text-[14px] font-normal text-heath">
                           {activeLoc.hours}
                         </span>
                       </div>
                     ) : null}
 
                     {activeLoc.phone ? (
-                      <div className="grid grid-cols-[100px_1fr] items-center gap-4 py-4 sm:grid-cols-[140px_1fr]">
+                      <div className="flex items-center justify-between gap-3 border-b border-heath/15 pb-2.5">
                         <span className="text-[11px] font-medium tracking-[0.2em] text-heath/70 uppercase">
                           PHONE
                         </span>
                         <a
                           href={`tel:${activeLoc.phone.replace(/[^0-9+]/g, '')}`}
-                          className="text-right text-[13px] xl:text-[14px] font-normal text-heath transition-colors hover:text-zest"
+                          className="rounded-[3px] bg-zest/15 px-1.5 py-0.5 text-right text-[13px] xl:text-[14px] font-normal text-heath transition-colors hover:text-zest"
                         >
                           {activeLoc.phone}
                         </a>
@@ -195,13 +191,13 @@ export function ContactSection({
                     ) : null}
 
                     {activeLoc.email ? (
-                      <div className="grid grid-cols-[100px_1fr] items-center gap-4 py-4 sm:grid-cols-[140px_1fr]">
+                      <div className="flex items-center justify-between gap-3 border-b border-heath/15 pb-2.5">
                         <span className="text-[11px] font-medium tracking-[0.2em] text-heath/70 uppercase">
                           EMAIL
                         </span>
                         <a
                           href={`mailto:${activeLoc.email}`}
-                          className="text-right text-[13px] xl:text-[14px] font-normal text-heath transition-colors hover:text-zest"
+                          className="rounded-[3px] bg-zest/15 px-1.5 py-0.5 text-right text-[13px] xl:text-[14px] font-normal text-heath transition-colors hover:text-zest"
                         >
                           {activeLoc.email}
                         </a>
@@ -211,7 +207,7 @@ export function ContactSection({
                 ) : null}
 
                 {/* Action Link: Reserve Here */}
-                <div className="pt-2">
+                <div className="mt-8">
                   {onReserveClick ? (
                     <button
                       type="button"

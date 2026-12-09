@@ -30,7 +30,7 @@ export function SiteFooter({
 
           {columns.map((column) => (
             <div key={column.heading}>
-              <p className="mb-3.5 text-[10px] font-semibold tracking-[0.26em] text-korma uppercase">
+              <p className="mb-3.5 text-[13px] font-semibold tracking-[0.22em] text-korma uppercase">
                 {column.heading}
               </p>
               <div className="flex flex-col">

@@ -9,16 +9,20 @@ import type { HeaderButton } from '@/lib/settings';
 export interface NavGroup {
   label: string;
   links: { label: string; href: string }[];
+  /** True when this entry is a heading with sub-links (DB item with children). */
+  isGroup?: boolean;
 }
 
 export function SiteHeader({
   navGroups,
   logoUrl,
   buttons,
+  address,
 }: {
   navGroups: NavGroup[];
   logoUrl: string | null;
   buttons: [HeaderButton, HeaderButton];
+  address?: string;
 }) {
   const [outlineButton, filledButton] = buttons;
   const [open, setOpen] = useState(false);
@@ -104,7 +108,7 @@ export function SiteHeader({
             </Link>
             <Link
               href={sanitizeHref(filledButton.link)}
-              className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath bg-heath px-5 text-[11px] font-medium tracking-[0.24em] text-serenade uppercase transition-colors duration-[350ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:border-zest hover:bg-zest hover:text-heath"
+              className="btn-inset inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath bg-heath px-5 text-[11px] font-medium tracking-[0.24em] text-serenade uppercase transition-colors duration-[350ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:border-zest hover:bg-zest hover:text-heath"
             >
               {filledButton.label}
             </Link>
@@ -128,8 +132,8 @@ export function SiteHeader({
           }`}
         />
         <div
-          className={`absolute inset-y-0 left-0 w-full overflow-y-auto bg-serenade p-8 text-heath shadow-[20px_0_60px_-30px_rgba(0,0,0,0.5)] transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] sm:w-[min(420px,100vw)] sm:p-10`}
-          style={{ transform: open ? 'none' : 'translateX(-100%)' }}
+          className={`absolute left-0 top-0 h-[100dvh] w-full max-w-[420px] overflow-y-auto bg-serenade p-8 text-heath shadow-[24px_0_60px_-28px_rgba(0,0,0,0.5)] transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] sm:p-10`}
+          style={{ transform: open ? 'none' : 'translateY(-100%)' }}
         >
           <div className="mb-10 flex items-center justify-between">
             {logoUrl ? (
@@ -160,7 +164,7 @@ export function SiteHeader({
 
           <nav aria-label="Site" className="flex flex-col">
             {navGroups.map((group) =>
-              group.links.length === 1 ? (
+              !group.isGroup && group.links.length === 1 ? (
                 // Page-level link: one prominent entry per page
                 <Link
                   key={group.label}
@@ -205,7 +209,7 @@ export function SiteHeader({
             <Link
               href={sanitizeHref(filledButton.link)}
               onClick={handleNavClick}
-              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-heath bg-heath px-5 text-[11px] font-medium tracking-[0.24em] text-serenade uppercase transition-colors duration-[350ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:border-zest hover:bg-zest hover:text-heath"
+              className="btn-inset inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-heath bg-heath px-5 text-[11px] font-medium tracking-[0.24em] text-serenade uppercase transition-colors duration-[350ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:border-zest hover:bg-zest hover:text-heath"
             >
               {filledButton.label}
             </Link>
@@ -217,6 +221,12 @@ export function SiteHeader({
               {outlineButton.label}
             </Link>
           </div>
+
+          {address ? (
+            <p className="mt-6 text-[12px] leading-[1.6] font-normal whitespace-pre-line text-heath/70">
+              {address}
+            </p>
+          ) : null}
         </div>
       </div>
     </>

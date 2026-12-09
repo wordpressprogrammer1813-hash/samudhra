@@ -126,7 +126,7 @@ export function SignatureDishes({
           <div className="mt-[clamp(56px,6vw,80px)] flex justify-center">
             <a
               href={ctaHref || '#contact'}
-              className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-heath bg-heath px-8 text-[12px] font-medium tracking-[0.2em] text-serenade uppercase transition-colors duration-300 hover:bg-zest hover:text-heath"
+              className="btn-inset inline-flex min-h-[52px] items-center justify-center rounded-full border border-heath bg-heath px-8 text-[12px] font-medium tracking-[0.2em] text-serenade uppercase transition-colors duration-300 hover:bg-serenade hover:text-heath"
             >
               {ctaLabel}
             </a>

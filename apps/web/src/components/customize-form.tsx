@@ -27,6 +27,7 @@ const FOOTER_SLOT_LABELS = [
 interface Draft {
   logoUrl: string | null;
   tagline: string;
+  address: string;
   headerMenuId: string | null;
   headerButtons: [HeaderButton, HeaderButton];
   footerMenuIds: (string | null)[];
@@ -41,6 +42,7 @@ function toDraft(
   return {
     logoUrl: site.logoUrl,
     tagline: site.tagline,
+    address: site.address ?? '',
     headerMenuId: layout.headerMenuId,
     headerButtons: layout.headerButtons,
     footerMenuIds: layout.footerMenuIds,
@@ -182,6 +184,18 @@ export function CustomizeForm({
           </div>
         </Section>
 
+        <Section
+          title="Header Address"
+          description="Address text shown under the buttons in the header nav drawer."
+        >
+          <CustomizeTextField
+            label="Address"
+            value={draft.address}
+            multiline
+            onChange={(address) => setDraft((prev) => ({ ...prev, address }))}
+          />
+        </Section>
+
         <Section title="Footer Content" description="The tagline next to the logo in the footer.">
           <CustomizeTextField
             label="Tagline"
@@ -250,6 +264,22 @@ export function CustomizeForm({
                       label="Order button label"
                       value={card.orderLabel}
                       onChange={(v) => setGateCard(index as 0 | 1, { orderLabel: v })}
+                    />
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <div className="flex-1">
+                    <CustomizeTextField
+                      label="Explore link label"
+                      value={card.exploreLabel ?? ''}
+                      onChange={(v) => setGateCard(index as 0 | 1, { exploreLabel: v })}
+                    />
+                  </div>
+                  <div className="flex-1">
+                    <CustomizeTextField
+                      label="Explore link URL"
+                      value={card.exploreHref ?? ''}
+                      onChange={(v) => setGateCard(index as 0 | 1, { exploreHref: v })}
                     />
                   </div>
                 </div>

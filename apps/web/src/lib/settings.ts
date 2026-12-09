@@ -6,6 +6,7 @@ export interface SiteSettings {
   name: string;
   logoUrl: string | null;
   tagline: string;
+  address: string;
 }
 
 export interface HeaderButton {
@@ -25,6 +26,8 @@ export interface LocationGateCard {
   backgroundImage: string;
   reserveLabel: string;
   orderLabel: string;
+  exploreLabel: string;
+  exploreHref: string;
 }
 
 export interface LocationGateSocialLinks {
@@ -38,7 +41,7 @@ export interface LocationGateSettings {
   socialLinks: LocationGateSocialLinks;
 }
 
-const DEFAULT_SITE: SiteSettings = { name: 'Samudhra', logoUrl: null, tagline: '' };
+const DEFAULT_SITE: SiteSettings = { name: 'Samudhra', logoUrl: null, tagline: '', address: '' };
 const DEFAULT_LAYOUT: LayoutSettings = {
   headerMenuId: null,
   headerButtons: [
@@ -55,6 +58,8 @@ const DEFAULT_LOCATION_GATE: LocationGateSettings = {
       backgroundImage: '',
       reserveLabel: '',
       orderLabel: '',
+      exploreLabel: '',
+      exploreHref: '',
     },
     {
       name: '',
@@ -62,6 +67,8 @@ const DEFAULT_LOCATION_GATE: LocationGateSettings = {
       backgroundImage: '',
       reserveLabel: '',
       orderLabel: '',
+      exploreLabel: '',
+      exploreHref: '',
     },
   ],
   menuId: null,

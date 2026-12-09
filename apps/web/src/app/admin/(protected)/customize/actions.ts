@@ -30,6 +30,7 @@ async function patchSetting<T extends object>(key: string, patch: Partial<T>): P
 export interface CustomizeDraft {
   logoUrl: string | null;
   tagline: string;
+  address: string;
   headerMenuId: string | null;
   headerButtons: [HeaderButton, HeaderButton];
   footerMenuIds: (string | null)[];
@@ -40,7 +41,11 @@ export async function saveCustomize(draft: CustomizeDraft): Promise<void> {
   await requireAdminSession();
 
   await Promise.all([
-    patchSetting<SiteSettings>('site', { logoUrl: draft.logoUrl, tagline: draft.tagline }),
+    patchSetting<SiteSettings>('site', {
+      logoUrl: draft.logoUrl,
+      tagline: draft.tagline,
+      address: draft.address,
+    }),
     patchSetting<LayoutSettings>('layout', {
       headerMenuId: draft.headerMenuId,
       headerButtons: draft.headerButtons,

@@ -73,6 +73,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
     ? headerMenu.items
         .map((item) => ({
           label: item.label,
+          isGroup: item.children.length > 0,
           links:
             item.children.length > 0
               ? item.children.map((child) => ({ label: child.label, href: child.link }))
@@ -103,7 +104,12 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
       <ScrollProgress />
       <MagneticButtons />
       <CustomCursor />
-      <SiteHeader navGroups={navGroups} logoUrl={logoUrl} buttons={layout.headerButtons} />
+      <SiteHeader
+        navGroups={navGroups}
+        logoUrl={logoUrl}
+        buttons={layout.headerButtons}
+        address={site.address}
+      />
       {children}
       <SiteFooter columns={footerColumns} logoUrl={logoUrl} tagline={tagline} />
     </>

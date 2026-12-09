@@ -1,7 +1,7 @@
 'use client';
 
 import { ImageWithFallback } from '@/components/image-with-fallback';
-import { Reveal, ScrollParallax } from '@/components/scroll-reveal';
+import { Reveal } from '@/components/scroll-reveal';
 
 export interface WeekendThaliProps {
   eyebrow?: string;
@@ -109,73 +109,65 @@ export function WeekendThali({
           {/* ================= 4 SURROUNDING CARDS (Coordinates calibrated to screenshot) ================= */}
           {/* Card 1: Top-Right (Tall rectangular card) */}
           {figureImages.fig1 ? (
-            <div className="group absolute top-[4%] right-[16%] z-10 w-[170px] xl:right-[18%] xl:w-[210px]">
-              <ScrollParallax speed={-34}>
+            <div className="group absolute top-[1%] right-[15%] z-10 w-[210px] xl:right-[16%] xl:w-[250px]">
                 <Reveal delay={100}>
-                  <div className="aspect-[3.2/4] overflow-hidden rounded-[24px] bg-white p-1.5 shadow-[0_20px_35px_-12px_rgba(77,15,16,0.4)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5">
+                  <div className="aspect-[3.2/4] overflow-hidden rounded-[24px] shadow-[0_20px_35px_-12px_rgba(77,15,16,0.4)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5">
                     <ImageWithFallback
                       src={figureImages.fig1}
                       alt=""
                       loading="lazy"
-                      className="size-full rounded-[20px] object-cover object-[45%_60%] contrast-[1.05] grayscale brightness-95 transition-all duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:filter-none"
+                      className="size-full object-cover object-[45%_60%] contrast-[1.05] grayscale brightness-95 transition-all duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:filter-none"
                     />
                   </div>
                 </Reveal>
-              </ScrollParallax>
             </div>
           ) : null}
 
           {/* Card 2: Mid-Right (Square card above text description) */}
           {figureImages.fig3 ? (
-            <div className="group absolute top-[40%] right-[13%] z-10 w-[160px] xl:right-[15%] xl:w-[190px]">
-              <ScrollParallax speed={30}>
+            <div className="group absolute top-[42%] right-[11%] z-10 w-[195px] xl:right-[13%] xl:w-[230px]">
                 <Reveal delay={200}>
-                  <div className="aspect-square overflow-hidden rounded-[24px] bg-white p-1.5 shadow-[0_20px_35px_-12px_rgba(77,15,16,0.4)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5">
+                  <div className="aspect-square overflow-hidden rounded-[24px] shadow-[0_20px_35px_-12px_rgba(77,15,16,0.4)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5">
                     <ImageWithFallback
                       src={figureImages.fig3}
                       alt=""
                       loading="lazy"
-                      className="size-full rounded-[20px] object-cover contrast-[1.05] grayscale brightness-95 transition-all duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:filter-none"
+                      className="size-full object-cover contrast-[1.05] grayscale brightness-95 transition-all duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:filter-none"
                     />
                   </div>
                 </Reveal>
-              </ScrollParallax>
             </div>
           ) : null}
 
           {/* Card 3: Mid-Left (Below title) */}
           {figureImages.fig2 ? (
-            <div className="group absolute top-[45%] left-[5%] z-10 w-[150px] xl:left-[7%] xl:w-[185px]">
-              <ScrollParallax speed={-26}>
+            <div className="group absolute top-[40%] left-[4%] z-10 w-[185px] xl:left-[6%] xl:w-[225px]">
                 <Reveal delay={160}>
-                  <div className="aspect-square overflow-hidden rounded-[24px] bg-white p-1.5 shadow-[0_20px_35px_-12px_rgba(77,15,16,0.4)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5">
+                  <div className="aspect-square overflow-hidden rounded-[24px] shadow-[0_20px_35px_-12px_rgba(77,15,16,0.4)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5">
                     <ImageWithFallback
                       src={figureImages.fig2}
                       alt=""
                       loading="lazy"
-                      className="size-full rounded-[20px] object-cover object-[45%_40%] contrast-[1.05] grayscale brightness-95 transition-all duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:filter-none"
+                      className="size-full object-cover object-[45%_40%] contrast-[1.05] grayscale brightness-95 transition-all duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:filter-none"
                     />
                   </div>
                 </Reveal>
-              </ScrollParallax>
             </div>
           ) : null}
 
           {/* Card 4: Bottom-Left (Landscape card) */}
           {figureImages.fig4 ? (
-            <div className="group absolute bottom-[6%] left-[12%] z-10 w-[175px] xl:left-[15%] xl:w-[215px]">
-              <ScrollParallax speed={34}>
+            <div className="group absolute bottom-[2%] left-[11%] z-10 w-[215px] xl:left-[13%] xl:w-[255px]">
                 <Reveal delay={240}>
-                  <div className="aspect-[4/3] overflow-hidden rounded-[24px] bg-white p-1.5 shadow-[0_20px_35px_-12px_rgba(77,15,16,0.4)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5">
+                  <div className="aspect-[4/3] overflow-hidden rounded-[24px] shadow-[0_20px_35px_-12px_rgba(77,15,16,0.4)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5">
                     <ImageWithFallback
                       src={figureImages.fig4}
                       alt=""
                       loading="lazy"
-                      className="size-full rounded-[20px] object-cover contrast-[1.05] grayscale brightness-95 transition-all duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:filter-none"
+                      className="size-full object-cover contrast-[1.05] grayscale brightness-95 transition-all duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:filter-none"
                     />
                   </div>
                 </Reveal>
-              </ScrollParallax>
             </div>
           ) : null}
 
@@ -195,14 +187,14 @@ export function WeekendThali({
                       <button
                         type="button"
                         onClick={onReserveClick}
-                        className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath bg-heath px-6 text-[12px] font-semibold tracking-[0.14em] text-serenade transition-colors duration-300 hover:bg-serenade hover:text-heath shadow-md"
+                        className="btn-inset inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath bg-heath px-6 text-[12px] font-semibold tracking-[0.14em] text-serenade transition-colors duration-300 hover:bg-serenade hover:text-heath shadow-md"
                       >
                         {reserveLabel}
                       </button>
                     ) : (
                       <a
                         href={reserveHref}
-                        className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath bg-heath px-6 text-[12px] font-semibold tracking-[0.14em] text-serenade transition-colors duration-300 hover:bg-serenade hover:text-heath shadow-md"
+                        className="btn-inset inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath bg-heath px-6 text-[12px] font-semibold tracking-[0.14em] text-serenade transition-colors duration-300 hover:bg-serenade hover:text-heath shadow-md"
                       >
                         {reserveLabel}
                       </a>
@@ -271,13 +263,13 @@ export function WeekendThali({
               {mobileFigures.map((img, idx) => (
                 <div
                   key={idx}
-                  className="aspect-[4/3] overflow-hidden rounded-[18px] bg-white p-1.5 shadow-md"
+                  className="aspect-[4/3] overflow-hidden rounded-[18px] shadow-md"
                 >
                   <ImageWithFallback
                     src={img}
                     alt=""
                     loading="lazy"
-                    className="size-full rounded-[14px] object-cover contrast-[1.05]"
+                    className="size-full object-cover contrast-[1.05]"
                   />
                 </div>
               ))}
@@ -295,14 +287,14 @@ export function WeekendThali({
                       <button
                         type="button"
                         onClick={onReserveClick}
-                        className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath bg-heath px-6 text-[12px] font-semibold tracking-[0.14em] text-serenade shadow-sm"
+                        className="btn-inset inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath bg-heath px-6 text-[12px] font-semibold tracking-[0.14em] text-serenade shadow-sm"
                       >
                         {reserveLabel}
                       </button>
                     ) : (
                       <a
                         href={reserveHref}
-                        className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath bg-heath px-6 text-[12px] font-semibold tracking-[0.14em] text-serenade shadow-sm"
+                        className="btn-inset inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath bg-heath px-6 text-[12px] font-semibold tracking-[0.14em] text-serenade shadow-sm"
                       >
                         {reserveLabel}
                       </a>

@@ -340,9 +340,46 @@ export function MenuCategoriesForm({
                         onChange={(v) => setDish(catIdx, dishIdx, { story: v })}
                       />
                       <CustomizeTextField
-                        label="Dietary / Calories"
+                        label="Dietary / Calories (legacy label)"
                         value={dish.dietary}
                         onChange={(v) => setDish(catIdx, dishIdx, { dietary: v })}
+                      />
+                      <CustomizeTextField
+                        label="Dish Image URL (falls back to category image)"
+                        value={dish.image ?? ''}
+                        onChange={(v) => setDish(catIdx, dishIdx, { image: v })}
+                      />
+                      <CustomizeTextField
+                        label="Spice Level (e.g. Mild / Medium / Hot)"
+                        value={dish.spiceLevel ?? ''}
+                        onChange={(v) => setDish(catIdx, dishIdx, { spiceLevel: v })}
+                      />
+                      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                        <CustomizeTextField
+                          label="Calories"
+                          value={dish.calories ?? ''}
+                          onChange={(v) => setDish(catIdx, dishIdx, { calories: v })}
+                        />
+                        <CustomizeTextField
+                          label="Protein"
+                          value={dish.protein ?? ''}
+                          onChange={(v) => setDish(catIdx, dishIdx, { protein: v })}
+                        />
+                        <CustomizeTextField
+                          label="Carbs"
+                          value={dish.carbs ?? ''}
+                          onChange={(v) => setDish(catIdx, dishIdx, { carbs: v })}
+                        />
+                        <CustomizeTextField
+                          label="Fat"
+                          value={dish.fat ?? ''}
+                          onChange={(v) => setDish(catIdx, dishIdx, { fat: v })}
+                        />
+                      </div>
+                      <CustomizeTextField
+                        label="Allergens (shown as “Contains: …”)"
+                        value={dish.allergens ?? ''}
+                        onChange={(v) => setDish(catIdx, dishIdx, { allergens: v })}
                       />
                     </div>
                   </div>

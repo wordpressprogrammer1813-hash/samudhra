@@ -641,6 +641,16 @@ export interface MenuDishContent {
   story: string;
   dietary: string;
   isVeg: boolean;
+  /** Per-dish photo for the hover card / modal; falls back to the category image. */
+  image?: string;
+  /** Spice level label, e.g. "Mild", "Medium", "Hot". */
+  spiceLevel?: string;
+  calories?: string;
+  protein?: string;
+  carbs?: string;
+  fat?: string;
+  /** Allergen note, shown as "Contains: …". */
+  allergens?: string;
 }
 
 export interface MenuCategoryContent {
@@ -867,6 +877,13 @@ export function toMenuCategoriesContent(content: Record<string, unknown>): MenuC
             story: String(dish.story ?? ''),
             dietary: String(dish.dietary ?? ''),
             isVeg: Boolean(dish.isVeg),
+            image: String(dish.image ?? ''),
+            spiceLevel: String(dish.spiceLevel ?? ''),
+            calories: String(dish.calories ?? ''),
+            protein: String(dish.protein ?? ''),
+            carbs: String(dish.carbs ?? ''),
+            fat: String(dish.fat ?? ''),
+            allergens: String(dish.allergens ?? ''),
           };
         }),
       };

@@ -9,6 +9,8 @@ export interface LocationGateCard {
   backgroundImage: string;
   reserveLabel: string;
   orderLabel: string;
+  exploreLabel: string;
+  exploreHref: string;
 }
 
 const DEFAULT_CARDS: [LocationGateCard, LocationGateCard] = [
@@ -18,6 +20,8 @@ const DEFAULT_CARDS: [LocationGateCard, LocationGateCard] = [
     backgroundImage: '',
     reserveLabel: '',
     orderLabel: '',
+    exploreLabel: '',
+    exploreHref: '',
   },
   {
     name: '',
@@ -25,6 +29,8 @@ const DEFAULT_CARDS: [LocationGateCard, LocationGateCard] = [
     backgroundImage: '',
     reserveLabel: '',
     orderLabel: '',
+    exploreLabel: '',
+    exploreHref: '',
   },
 ];
 
@@ -226,13 +232,17 @@ export function LocationGate({
                 </div>
               ) : null}
 
-              {cardOne.name ? (
+              {cardOne.exploreLabel || cardOne.name ? (
                 <button
                   type="button"
-                  onClick={() => onSelectLocation(cardOne.name, 0)}
+                  onClick={() =>
+                    cardOne.exploreHref
+                      ? onNavigate(sanitizeHref(cardOne.exploreHref))
+                      : onSelectLocation(cardOne.name, 0)
+                  }
                   className="group/explore mt-6 inline-flex items-center gap-2 border-b border-white/45 pb-1 text-[11px] font-medium tracking-[0.1em] text-white transition-colors duration-300 hover:border-white cursor-pointer"
                 >
-                  Explore Samudhra {cardOne.name}
+                  {cardOne.exploreLabel || `Explore Samudhra ${cardOne.name}`}
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -298,13 +308,17 @@ export function LocationGate({
                 </div>
               ) : null}
 
-              {cardTwo.name ? (
+              {cardTwo.exploreLabel || cardTwo.name ? (
                 <button
                   type="button"
-                  onClick={() => onSelectLocation(cardTwo.name, 1)}
+                  onClick={() =>
+                    cardTwo.exploreHref
+                      ? onNavigate(sanitizeHref(cardTwo.exploreHref))
+                      : onSelectLocation(cardTwo.name, 1)
+                  }
                   className="group/explore mt-6 inline-flex items-center gap-2 border-b border-white/45 pb-1 text-[11px] font-medium tracking-[0.1em] text-white transition-colors duration-300 hover:border-white cursor-pointer"
                 >
-                  Explore Samudhra {cardTwo.name}
+                  {cardTwo.exploreLabel || `Explore Samudhra ${cardTwo.name}`}
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
