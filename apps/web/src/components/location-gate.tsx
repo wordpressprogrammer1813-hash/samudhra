@@ -33,15 +33,6 @@ export interface LocationGateNavLink {
   href: string;
 }
 
-const DEFAULT_NAV_LINKS: LocationGateNavLink[] = [
-  { label: 'MENU', href: '/menu' },
-  { label: 'DINING EXPERIENCE', href: '/dining' },
-  { label: 'GALLERY', href: '/dining#gallery' },
-  { label: 'CATERING & EVENTS', href: '/catering' },
-  { label: 'OUR STORY', href: '/about' },
-  { label: 'LOCATION & HOURS', href: '/contact' },
-];
-
 function CardBackground({ image }: { image: string }) {
   const safeImage = sanitizeImageUrl(image);
   if (safeImage) {
@@ -79,7 +70,6 @@ export interface LocationGateProps {
   onNavigate: (href: string) => void;
   logoUrl?: string;
   cards?: [LocationGateCard, LocationGateCard];
-  navLinks?: LocationGateNavLink[];
   socialLinks?: {
     instagramUrl?: string;
     tiktokUrl?: string;
@@ -93,7 +83,6 @@ export function LocationGate({
   onNavigate,
   logoUrl = '/images/samudhra-logo.png',
   cards = DEFAULT_CARDS,
-  navLinks = DEFAULT_NAV_LINKS,
   socialLinks = {
     instagramUrl: '',
     tiktokUrl: '',
@@ -219,7 +208,7 @@ export function LocationGate({
                     <button
                       type="button"
                       onClick={() => onSelectLocation(cardOne.name, 0)}
-                      className="inline-flex min-h-[40px] sm:min-h-[42px] w-[185px] sm:w-[200px] items-center justify-center border border-white/75 bg-black/15 px-5 text-[10.5px] sm:text-[11px] font-medium tracking-[0.18em] text-white uppercase backdrop-blur-[1px] transition-all duration-300 hover:border-white hover:bg-white hover:text-heath cursor-pointer"
+                      className="inline-flex min-h-[40px] sm:min-h-[42px] w-[185px] sm:w-[200px] items-center justify-center rounded-full border border-white/75 bg-black/15 px-5 text-[10.5px] sm:text-[11px] font-medium tracking-[0.18em] text-white uppercase backdrop-blur-[1px] transition-all duration-300 hover:border-white hover:bg-white hover:text-heath cursor-pointer"
                     >
                       {cardOne.reserveLabel}
                     </button>
@@ -229,12 +218,32 @@ export function LocationGate({
                     <button
                       type="button"
                       onClick={() => onSelectLocation(cardOne.name, 0)}
-                      className="inline-flex min-h-[40px] sm:min-h-[42px] w-[185px] sm:w-[200px] items-center justify-center border border-white/75 bg-black/15 px-5 text-[10.5px] sm:text-[11px] font-medium tracking-[0.18em] text-white uppercase backdrop-blur-[1px] transition-all duration-300 hover:border-white hover:bg-white hover:text-heath cursor-pointer"
+                      className="inline-flex min-h-[40px] sm:min-h-[42px] w-[185px] sm:w-[200px] items-center justify-center rounded-full border border-white/75 bg-black/15 px-5 text-[10.5px] sm:text-[11px] font-medium tracking-[0.18em] text-white uppercase backdrop-blur-[1px] transition-all duration-300 hover:border-white hover:bg-white hover:text-heath cursor-pointer"
                     >
                       {cardOne.orderLabel}
                     </button>
                   ) : null}
                 </div>
+              ) : null}
+
+              {cardOne.name ? (
+                <button
+                  type="button"
+                  onClick={() => onSelectLocation(cardOne.name, 0)}
+                  className="group/explore mt-6 inline-flex items-center gap-2 border-b border-white/45 pb-1 text-[11px] font-medium tracking-[0.1em] text-white transition-colors duration-300 hover:border-white cursor-pointer"
+                >
+                  Explore Samudhra {cardOne.name}
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    aria-hidden="true"
+                    className="size-4 transition-transform duration-300 group-hover/explore:translate-x-1"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </button>
               ) : null}
             </div>
           </article>
@@ -271,7 +280,7 @@ export function LocationGate({
                     <button
                       type="button"
                       onClick={() => onSelectLocation(cardTwo.name, 1)}
-                      className="inline-flex min-h-[40px] sm:min-h-[42px] w-[185px] sm:w-[200px] items-center justify-center border border-white/75 bg-black/15 px-5 text-[10.5px] sm:text-[11px] font-medium tracking-[0.18em] text-white uppercase backdrop-blur-[1px] transition-all duration-300 hover:border-white hover:bg-white hover:text-heath cursor-pointer"
+                      className="inline-flex min-h-[40px] sm:min-h-[42px] w-[185px] sm:w-[200px] items-center justify-center rounded-full border border-white/75 bg-black/15 px-5 text-[10.5px] sm:text-[11px] font-medium tracking-[0.18em] text-white uppercase backdrop-blur-[1px] transition-all duration-300 hover:border-white hover:bg-white hover:text-heath cursor-pointer"
                     >
                       {cardTwo.reserveLabel}
                     </button>
@@ -281,12 +290,32 @@ export function LocationGate({
                     <button
                       type="button"
                       onClick={() => onSelectLocation(cardTwo.name, 1)}
-                      className="inline-flex min-h-[40px] sm:min-h-[42px] w-[185px] sm:w-[200px] items-center justify-center border border-white/75 bg-black/15 px-5 text-[10.5px] sm:text-[11px] font-medium tracking-[0.18em] text-white uppercase backdrop-blur-[1px] transition-all duration-300 hover:border-white hover:bg-white hover:text-heath cursor-pointer"
+                      className="inline-flex min-h-[40px] sm:min-h-[42px] w-[185px] sm:w-[200px] items-center justify-center rounded-full border border-white/75 bg-black/15 px-5 text-[10.5px] sm:text-[11px] font-medium tracking-[0.18em] text-white uppercase backdrop-blur-[1px] transition-all duration-300 hover:border-white hover:bg-white hover:text-heath cursor-pointer"
                     >
                       {cardTwo.orderLabel}
                     </button>
                   ) : null}
                 </div>
+              ) : null}
+
+              {cardTwo.name ? (
+                <button
+                  type="button"
+                  onClick={() => onSelectLocation(cardTwo.name, 1)}
+                  className="group/explore mt-6 inline-flex items-center gap-2 border-b border-white/45 pb-1 text-[11px] font-medium tracking-[0.1em] text-white transition-colors duration-300 hover:border-white cursor-pointer"
+                >
+                  Explore Samudhra {cardTwo.name}
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    aria-hidden="true"
+                    className="size-4 transition-transform duration-300 group-hover/explore:translate-x-1"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </button>
               ) : null}
             </div>
           </article>
@@ -326,29 +355,6 @@ export function LocationGate({
               </a>
             ) : null}
           </div>
-
-          {/* Navigation Links on Right */}
-          <nav
-            aria-label="Welcome screen navigation"
-            className="flex flex-wrap items-center gap-x-6 gap-y-2 sm:gap-x-8"
-          >
-            {navLinks.map((item) => {
-              const safeHref = sanitizeHref(item.href);
-              return (
-                <a
-                  key={item.label}
-                  href={safeHref}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(safeHref);
-                  }}
-                  className="text-[10.5px] sm:text-[11px] font-medium tracking-[0.16em] text-heath/85 transition-colors hover:text-korma uppercase whitespace-nowrap"
-                >
-                  {item.label}
-                </a>
-              );
-            })}
-          </nav>
         </div>
       </footer>
     </div>

@@ -162,7 +162,6 @@ export function HomeSectionsClient({
         onNavigate={handleNavigate}
         logoUrl={locationGate?.logoUrl}
         cards={locationGate?.cards}
-        navLinks={locationGate?.navLinks}
         socialLinks={locationGate?.socialLinks}
       />
 
