@@ -100,7 +100,7 @@ export function EventInquiryModal({ isOpen, onClose }: EventInquiryModalProps) {
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-heath bg-heath px-8 text-[11px] font-semibold tracking-[0.2em] text-serenade uppercase transition-colors hover:bg-zest hover:text-heath"
+                className="btn-inset inline-flex min-h-[46px] items-center justify-center rounded-full border border-heath bg-heath px-8 text-[11px] font-semibold tracking-[0.2em] text-serenade uppercase transition-colors hover:bg-zest hover:text-heath"
               >
                 Close
               </button>
@@ -232,7 +232,7 @@ export function EventInquiryModal({ isOpen, onClose }: EventInquiryModalProps) {
             <div className="col-span-full flex flex-wrap items-center justify-between gap-4 pt-3">
               <button
                 type="submit"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-heath bg-heath px-8 text-[11px] font-semibold tracking-[0.2em] text-serenade uppercase transition-colors hover:bg-zest hover:text-heath"
+                className="btn-inset inline-flex min-h-[48px] items-center justify-center rounded-full border border-heath bg-heath px-8 text-[11px] font-semibold tracking-[0.2em] text-serenade uppercase transition-colors hover:bg-zest hover:text-heath"
               >
                 Send Inquiry
               </button>

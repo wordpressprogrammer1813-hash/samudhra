@@ -82,6 +82,14 @@ export function CateringHeroForm({
           value={draft.secondaryCtaHref}
           onChange={(v) => setField('secondaryCtaHref', v)}
         />
+        <div className="sm:col-span-2">
+          <CustomizeTextField
+            label="Bottom Burgundy Text"
+            value={draft.footerNote ?? ''}
+            onChange={(v) => setField('footerNote', v)}
+            multiline
+          />
+        </div>
       </div>
 
       <div className="mt-6 border-t border-heath/15 pt-5">
@@ -270,17 +278,25 @@ export function CateringInquiryForm({
   pageId,
   sectionId,
   content,
+  media,
 }: {
   pageId: string;
   sectionId: string;
   content: CateringInquiryContent;
+  media: MediaItem[];
 }) {
   const { draft, setDraft, setField, dirty, pending, handleSave, handleDiscard } =
     useSectionFormState(pageId, sectionId, content);
 
   return (
     <div className="pb-24">
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-5 sm:flex-row">
+        <MediaPicker
+          value={(draft.backgroundImage ?? '').startsWith('http') ? draft.backgroundImage! : null}
+          media={media}
+          onChange={(v) => setField('backgroundImage', v)}
+        />
+        <div className="flex flex-1 flex-col gap-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <CustomizeTextField
             label="Eyebrow"
@@ -304,6 +320,9 @@ export function CateringInquiryForm({
           multiline
           onChange={(v) => setField('description', v)}
         />
+        </div>
+      </div>
+      <div className="mt-4 flex flex-col gap-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <CustomizeTextField
             label="Form Eyebrow"

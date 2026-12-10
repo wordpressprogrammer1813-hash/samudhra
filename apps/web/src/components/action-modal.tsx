@@ -147,7 +147,7 @@ export function ActionModal({ isOpen, onClose, intent, initialLocation = null }:
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-heath bg-heath px-6 text-[11px] font-semibold tracking-[0.2em] text-serenade uppercase transition-colors hover:bg-zest hover:text-heath"
+                className="btn-inset inline-flex min-h-[46px] items-center justify-center rounded-full border border-heath bg-heath px-6 text-[11px] font-semibold tracking-[0.2em] text-serenade uppercase transition-colors hover:bg-zest hover:text-heath"
               >
                 Close
               </button>

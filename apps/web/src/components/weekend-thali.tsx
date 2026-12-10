@@ -52,22 +52,22 @@ export function WeekendThali({
       {/* Background Ambience & Decorative Glow */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_50%,rgba(255,248,237,0.18),transparent_100%)]" />
 
-      {/* Main Container - Controlled width with ample gutters to guarantee zero right-side clipping */}
-      <div className="relative mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
+      {/* Main Container - 1170px content + 20px left/right padding */}
+      <div className="relative mx-auto max-w-[1210px] px-5">
         {/* ================= DESKTOP POSTER CANVAS (lg and above: 1024px+) ================= */}
-        <div className="relative hidden h-[760px] xl:h-[840px] lg:block">
+        <div className="relative hidden h-[900px] xl:h-[1000px] lg:block">
           {/* Top-Left: Eyebrow + Display Heading */}
           {hasTitle ? (
-            <div className="absolute top-2 left-2 z-20 flex max-w-[500px] flex-col gap-3">
+            <div className="absolute top-0 left-0 z-20 flex w-[64%] flex-col gap-[18px]">
               {eyebrow ? (
-                <p className="text-[12px] xl:text-[13px] font-semibold tracking-[0.2em] text-heath/90">
+                <p className="text-[clamp(11px,1vw,13px)] font-semibold tracking-[0.06em] text-heath/90">
                   {eyebrow}
                 </p>
               ) : null}
               {titleLine1 || titleLine2 ? (
                 <h2
                   id="thali-title"
-                  className="text-[clamp(62px,6.8vw,110px)] leading-[0.92] font-bold tracking-[-0.03em] text-heath"
+                  className="text-[clamp(48px,8.6vw,136px)] leading-[0.88] font-semibold tracking-[-0.02em] text-heath"
                 >
                   {titleLine1}
                   {titleLine1 && titleLine2 ? <br /> : null}
@@ -78,105 +78,104 @@ export function WeekendThali({
           ) : null}
 
           {/* ================= CENTERPIECE: Rotating Sacred Mandala + Thali Plate ================= */}
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            {/* Rotating Sacred Mandala SVG */}
-            <div className="pointer-events-none absolute top-[52%] left-[48%] -translate-x-1/2 -translate-y-1/2">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/thali-mandala.svg"
-                alt=""
-                className="size-[580px] xl:size-[700px] animate-[spin_50s_linear_infinite] opacity-45 drop-shadow-sm motion-reduce:animate-none"
-              />
-            </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-[30%] left-[calc(49%-340px)] mt-[calc(25%-340px)] z-10 size-[680px] xl:left-[calc(49%-390px)] xl:mt-[calc(25%-390px)] xl:size-[780px] [mask-image:radial-gradient(closest-side,transparent_70%,#000_76%,#000_92%,transparent_100%)]"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/thali-mandala.svg"
+              alt=""
+              className="size-full animate-[spin_50s_linear_infinite] opacity-45 motion-reduce:animate-none"
+            />
           </div>
 
           {/* Centered Circular Thali Plate (Sitting in front of the rotating mandala) */}
           {plateImage ? (
-            <div className="absolute top-[52%] left-[48%] z-20 aspect-square w-[340px] xl:w-[420px] -translate-x-1/2 -translate-y-1/2">
+            <div className="absolute top-[30%] left-[24%] z-20 aspect-square w-[50%] max-w-[580px] max-h-[580px]">
               <Reveal variant="scale" className="size-full">
-                <div className="group size-full overflow-hidden rounded-full shadow-[0_0_0_12px_#FFF8ED,0_0_0_13px_rgba(77,15,16,0.3),0_40px_65px_-20px_rgba(77,15,16,0.65)] transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:rotate-[-6deg]">
+                <div className="group size-full overflow-hidden rounded-full transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:rotate-[-6deg]">
                   <ImageWithFallback
                     src={plateImage}
                     alt="Samudhra Weekend Thali Spread"
                     loading="lazy"
-                    className="size-full scale-105 object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-100"
+                    className="size-full scale-[1.15] object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08]"
                   />
                 </div>
               </Reveal>
             </div>
           ) : null}
 
-          {/* ================= 4 SURROUNDING CARDS (Coordinates calibrated to screenshot) ================= */}
+          {/* ================= 4 SURROUNDING CARDS (Calibrated to prototype .fr-1..fr-4) ================= */}
           {/* Card 1: Top-Right (Tall rectangular card) */}
           {figureImages.fig1 ? (
-            <div className="group absolute top-[1%] right-[15%] z-10 w-[210px] xl:right-[16%] xl:w-[250px]">
-                <Reveal delay={100}>
-                  <div className="aspect-[3.2/4] overflow-hidden rounded-[24px] shadow-[0_20px_35px_-12px_rgba(77,15,16,0.4)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5">
-                    <ImageWithFallback
-                      src={figureImages.fig1}
-                      alt=""
-                      loading="lazy"
-                      className="size-full object-cover object-[45%_60%] contrast-[1.05] grayscale brightness-95 transition-all duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:filter-none"
-                    />
-                  </div>
-                </Reveal>
+            <div className="group absolute top-0 right-[3%] z-10 h-[36%] w-[28%]">
+              <Reveal delay={100} className="size-full">
+                <div className="size-full overflow-hidden rounded-[16px]">
+                  <ImageWithFallback
+                    src={figureImages.fig1}
+                    alt=""
+                    loading="lazy"
+                    className="size-full object-cover object-[45%_60%] contrast-[1.08] grayscale brightness-95 transition-all duration-[800ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-105 group-hover:filter-none"
+                  />
+                </div>
+              </Reveal>
             </div>
           ) : null}
 
-          {/* Card 2: Mid-Right (Square card above text description) */}
+          {/* Card 2: Mid-Right (above text description) */}
           {figureImages.fig3 ? (
-            <div className="group absolute top-[42%] right-[11%] z-10 w-[195px] xl:right-[13%] xl:w-[230px]">
-                <Reveal delay={200}>
-                  <div className="aspect-square overflow-hidden rounded-[24px] shadow-[0_20px_35px_-12px_rgba(77,15,16,0.4)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5">
-                    <ImageWithFallback
-                      src={figureImages.fig3}
-                      alt=""
-                      loading="lazy"
-                      className="size-full object-cover contrast-[1.05] grayscale brightness-95 transition-all duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:filter-none"
-                    />
-                  </div>
-                </Reveal>
+            <div className="group absolute top-[41%] right-0 z-10 h-[30%] w-[24%]">
+              <Reveal delay={200} className="size-full">
+                <div className="size-full overflow-hidden rounded-[16px]">
+                  <ImageWithFallback
+                    src={figureImages.fig3}
+                    alt=""
+                    loading="lazy"
+                    className="size-full object-cover contrast-[1.08] grayscale brightness-95 transition-all duration-[800ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-105 group-hover:filter-none"
+                  />
+                </div>
+              </Reveal>
             </div>
           ) : null}
 
           {/* Card 3: Mid-Left (Below title) */}
           {figureImages.fig2 ? (
-            <div className="group absolute top-[40%] left-[4%] z-10 w-[185px] xl:left-[6%] xl:w-[225px]">
-                <Reveal delay={160}>
-                  <div className="aspect-square overflow-hidden rounded-[24px] shadow-[0_20px_35px_-12px_rgba(77,15,16,0.4)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5">
-                    <ImageWithFallback
-                      src={figureImages.fig2}
-                      alt=""
-                      loading="lazy"
-                      className="size-full object-cover object-[45%_40%] contrast-[1.05] grayscale brightness-95 transition-all duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:filter-none"
-                    />
-                  </div>
-                </Reveal>
+            <div className="group absolute top-[48%] left-0 z-10 h-[28%] w-[20%]">
+              <Reveal delay={160} className="size-full">
+                <div className="size-full overflow-hidden rounded-[16px]">
+                  <ImageWithFallback
+                    src={figureImages.fig2}
+                    alt=""
+                    loading="lazy"
+                    className="size-full object-cover object-[45%_40%] contrast-[1.08] grayscale brightness-95 transition-all duration-[800ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-105 group-hover:filter-none"
+                  />
+                </div>
+              </Reveal>
             </div>
           ) : null}
 
           {/* Card 4: Bottom-Left (Landscape card) */}
           {figureImages.fig4 ? (
-            <div className="group absolute bottom-[2%] left-[11%] z-10 w-[215px] xl:left-[13%] xl:w-[255px]">
-                <Reveal delay={240}>
-                  <div className="aspect-[4/3] overflow-hidden rounded-[24px] shadow-[0_20px_35px_-12px_rgba(77,15,16,0.4)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5">
-                    <ImageWithFallback
-                      src={figureImages.fig4}
-                      alt=""
-                      loading="lazy"
-                      className="size-full object-cover contrast-[1.05] grayscale brightness-95 transition-all duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:filter-none"
-                    />
-                  </div>
-                </Reveal>
+            <div className="group absolute bottom-0 left-[9%] z-10 h-[21%] w-[24%]">
+              <Reveal delay={240} className="size-full">
+                <div className="size-full overflow-hidden rounded-[16px]">
+                  <ImageWithFallback
+                    src={figureImages.fig4}
+                    alt=""
+                    loading="lazy"
+                    className="size-full object-cover contrast-[1.08] grayscale brightness-95 transition-all duration-[800ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-105 group-hover:filter-none"
+                  />
+                </div>
+              </Reveal>
             </div>
           ) : null}
 
           {/* ================= BOTTOM-RIGHT: Description & Stacked Pill Buttons ================= */}
-          {/* Positioned comfortably inside right gutter (right-[13%]..right-[15%]) with generous width and NO screen cut-off */}
           {hasActions ? (
-            <div className="absolute right-[13%] bottom-[6%] z-20 flex w-full max-w-[310px] xl:right-[15%] xl:max-w-[340px] flex-col items-end gap-5 text-right">
+            <div className="absolute right-0 bottom-0 z-20 flex w-[32%] flex-col items-end gap-5 text-right">
               {description ? (
-                <p className="text-[14px] xl:text-[15px] leading-[1.65] font-normal text-heath">
+                <p className="text-[clamp(15px,1.25vw,18px)] leading-[1.55] font-normal text-heath">
                   {description}
                 </p>
               ) : null}
@@ -187,14 +186,14 @@ export function WeekendThali({
                       <button
                         type="button"
                         onClick={onReserveClick}
-                        className="btn-inset inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath bg-heath px-6 text-[12px] font-semibold tracking-[0.14em] text-serenade transition-colors duration-300 hover:bg-serenade hover:text-heath shadow-md"
+                        className="btn-inset inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath bg-heath px-6 text-[12px] font-medium tracking-[0.04em] text-serenade transition-colors duration-300 hover:bg-serenade hover:text-heath cursor-pointer"
                       >
                         {reserveLabel}
                       </button>
                     ) : (
                       <a
                         href={reserveHref}
-                        className="btn-inset inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath bg-heath px-6 text-[12px] font-semibold tracking-[0.14em] text-serenade transition-colors duration-300 hover:bg-serenade hover:text-heath shadow-md"
+                        className="btn-inset inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath bg-heath px-6 text-[12px] font-medium tracking-[0.04em] text-serenade transition-colors duration-300 hover:bg-serenade hover:text-heath"
                       >
                         {reserveLabel}
                       </a>
@@ -203,7 +202,7 @@ export function WeekendThali({
                   {menuLabel ? (
                     <a
                       href={menuHref}
-                      className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath bg-transparent px-6 text-[12px] font-semibold tracking-[0.14em] text-heath transition-colors duration-300 hover:bg-heath hover:text-serenade"
+                      className="inline-flex min-h-[38px] items-center justify-center rounded-full border border-heath bg-transparent px-5 text-[11px] font-medium tracking-[0.04em] text-heath transition-colors duration-300 hover:bg-heath hover:text-serenade"
                     >
                       {menuLabel}
                     </a>
@@ -220,12 +219,12 @@ export function WeekendThali({
           {hasTitle ? (
             <div>
               {eyebrow ? (
-                <p className="mb-2 text-[12px] font-semibold tracking-[0.2em] text-heath/90">
+                <p className="mb-2 text-[clamp(11px,1vw,13px)] font-semibold tracking-[0.06em] text-heath/90">
                   {eyebrow}
                 </p>
               ) : null}
               {titleLine1 || titleLine2 ? (
-                <h2 className="text-[clamp(42px,8vw,68px)] leading-[0.94] font-bold tracking-[-0.03em]">
+                <h2 className="text-[clamp(42px,8vw,68px)] leading-[0.88] font-semibold tracking-[-0.02em]">
                   {titleLine1} {titleLine2}
                 </h2>
               ) : null}
@@ -241,17 +240,17 @@ export function WeekendThali({
                 <img
                   src="/images/thali-mandala.svg"
                   alt=""
-                  className="size-[135%] animate-[spin_50s_linear_infinite] opacity-45 motion-reduce:animate-none"
+                  className="size-[150%] animate-[spin_50s_linear_infinite] opacity-45 motion-reduce:animate-none"
                 />
               </div>
 
               {/* Circular Plate */}
-              <div className="relative z-10 size-[74%] overflow-hidden rounded-full shadow-[0_0_0_8px_#FFF8ED,0_0_0_9px_rgba(77,15,16,0.3),0_28px_45px_-15px_rgba(77,15,16,0.65)]">
+              <div className="relative z-10 size-[74%] max-w-[580px] max-h-[580px] overflow-hidden rounded-full">
                 <ImageWithFallback
                   src={plateImage}
                   alt="Samudhra Weekend Thali Spread"
                   loading="lazy"
-                  className="size-full scale-105 object-cover"
+                  className="size-full scale-[1.14] object-cover"
                 />
               </div>
             </div>
@@ -263,7 +262,7 @@ export function WeekendThali({
               {mobileFigures.map((img, idx) => (
                 <div
                   key={idx}
-                  className="aspect-[4/3] overflow-hidden rounded-[18px] shadow-md"
+                  className="aspect-[4/3] overflow-hidden rounded-[18px]"
                 >
                   <ImageWithFallback
                     src={img}
@@ -279,7 +278,7 @@ export function WeekendThali({
           {/* Description & Action Buttons */}
           {hasActions ? (
             <div className="flex flex-col gap-4 pt-1">
-              {description ? <p className="text-[15px] leading-[1.65] text-heath">{description}</p> : null}
+              {description ? <p className="text-[18px] leading-[1.6] text-heath">{description}</p> : null}
               {reserveLabel || menuLabel ? (
                 <div className="flex flex-wrap gap-3">
                   {reserveLabel ? (
@@ -287,14 +286,14 @@ export function WeekendThali({
                       <button
                         type="button"
                         onClick={onReserveClick}
-                        className="btn-inset inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath bg-heath px-6 text-[12px] font-semibold tracking-[0.14em] text-serenade shadow-sm"
+                        className="btn-inset inline-flex min-h-[52px] items-center justify-center rounded-full border border-heath bg-heath px-[30px] text-[13px] font-medium tracking-[0.06em] text-serenade shadow-sm"
                       >
                         {reserveLabel}
                       </button>
                     ) : (
                       <a
                         href={reserveHref}
-                        className="btn-inset inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath bg-heath px-6 text-[12px] font-semibold tracking-[0.14em] text-serenade shadow-sm"
+                        className="btn-inset inline-flex min-h-[52px] items-center justify-center rounded-full border border-heath bg-heath px-[30px] text-[13px] font-medium tracking-[0.06em] text-serenade shadow-sm"
                       >
                         {reserveLabel}
                       </a>
@@ -303,7 +302,7 @@ export function WeekendThali({
                   {menuLabel ? (
                     <a
                       href={menuHref}
-                      className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath bg-transparent px-6 text-[12px] font-semibold tracking-[0.14em] text-heath"
+                      className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath bg-transparent px-6 text-[13px] font-semibold tracking-[0.06em] text-heath"
                     >
                       {menuLabel}
                     </a>

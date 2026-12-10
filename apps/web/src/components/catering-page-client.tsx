@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type CSSProperties, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import Link from 'next/link';
 import { ImageWithFallback } from '@/components/image-with-fallback';
 import { Reveal } from '@/components/scroll-reveal';
@@ -30,6 +30,7 @@ export function CateringPageClient({
     titleNormal: '',
     titleAccent: '',
     subtitle: '',
+    footerNote: '',
     primaryCtaLabel: '',
     secondaryCtaLabel: '',
     secondaryCtaHref: '/menu',
@@ -56,7 +57,6 @@ export function CateringPageClient({
 }: CateringPageClientProps) {
   const slides = hero.slides;
   const marqueeImages = marquee.images;
-  const locationOptions = inquiry.locations;
   const occasionOptions = inquiry.occasions;
 
   const [slideIndex, setSlideIndex] = useState(0);
@@ -68,7 +68,6 @@ export function CateringPageClient({
   const dragStartXRef = useRef<number | null>(null);
 
   const [form, setForm] = useState({
-    location: locationOptions[0] ?? '',
     name: '',
     email: '',
     occasion: occasionOptions[0] ?? '',
@@ -79,6 +78,17 @@ export function CateringPageClient({
   const [submitted, setSubmitted] = useState(false);
 
   const activeSlide = slides[slideIndex] ?? slides[0];
+
+  useEffect(() => {
+    if (slides.length <= 1) return;
+    const id = window.setInterval(() => {
+      setSlideIndex((current) => {
+        setPrevSlideIndex(current);
+        return (current + 1) % slides.length;
+      });
+    }, 5000);
+    return () => window.clearInterval(id);
+  }, [slides.length, slideIndex]);
 
   function goToSlide(nextIdx: number) {
     if (slides.length === 0) return;
@@ -134,7 +144,7 @@ export function CateringPageClient({
         <section
           ref={heroRef}
           onMouseMove={onHeroMouseMove}
-          className="relative flex min-h-[calc(100vh-72px)] min-h-[calc(100dvh-72px)] flex-col justify-center overflow-hidden rounded-b-[120px] bg-serenade pt-10 pb-16 sm:min-h-[calc(100vh-92px)] sm:min-h-[calc(100dvh-92px)] sm:rounded-b-[220px] sm:pt-12 sm:pb-20 md:rounded-b-[320px] lg:rounded-b-[420px] xl:rounded-b-[480px]"
+          className="relative flex min-h-[calc(100vh-72px)] min-h-[calc(100dvh-72px)] flex-col justify-center overflow-hidden rounded-b-[90px] bg-serenade pt-10 pb-16 sm:min-h-[calc(100vh-92px)] sm:min-h-[calc(100dvh-92px)] sm:rounded-b-[160px] sm:pt-12 sm:pb-20 md:rounded-b-[230px] lg:rounded-b-[300px] xl:rounded-b-[350px]"
         >
           {/* Subtle Diamond Pattern Background */}
           <div
@@ -192,9 +202,9 @@ export function CateringPageClient({
               <span className="h-px w-7 bg-zest" />
             </p>
 
-            <h1 className="mt-4 text-[clamp(38px,5.5vw,80px)] leading-[0.98] font-normal tracking-[-0.02em] text-heath">
+            <h1 className="mt-4 text-[clamp(44px,8.6vw,124px)] leading-[0.98] font-normal tracking-[-0.02em] text-heath">
               {hero.titleNormal}{' '}
-              {hero.titleAccent ? <span className="text-zest">{hero.titleAccent}</span> : null}
+              {hero.titleAccent ? <span className="text-korma">{hero.titleAccent}</span> : null}
             </h1>
 
             <p className="mt-3 text-[clamp(15px,1.55vw,22px)] font-normal text-heath/75">
@@ -275,9 +285,8 @@ export function CateringPageClient({
                           zIndex: diff === 0 ? 20 : Math.abs(diff) === 1 ? 10 : 1,
                           transitionDuration: duration,
                         }}
-                        className={`pointer-events-none absolute inset-x-0 top-0 flex justify-center transition-[transform,opacity] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
-                          diff !== 0 ? 'max-sm:opacity-0' : 'max-sm:opacity-100'
-                        }`}
+                        className={`pointer-events-none absolute inset-x-0 top-0 flex justify-center transition-[transform,opacity] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform ${diff !== 0 ? 'max-sm:opacity-0' : 'max-sm:opacity-100'
+                          }`}
                       >
                         <div
                           style={{
@@ -291,7 +300,7 @@ export function CateringPageClient({
                             <ImageWithFallback
                               src={slideImg}
                               alt={slide.title}
-                              className="size-full object-cover"
+                              className="size-full animate-[spin_28s_linear_infinite] object-cover motion-reduce:animate-none"
                             />
                           ) : null}
                         </div>
@@ -315,10 +324,12 @@ export function CateringPageClient({
               <div className="relative z-20 mt-4 flex flex-col items-center sm:-mt-6">
                 {activeSlide ? (
                   <>
-                    <h2 className="text-[clamp(22px,2.2vw,30px)] font-normal text-heath">
+                    <h2 className="text-[clamp(24px,2.8vw,40px)] font-normal text-heath">
                       {activeSlide.title}
                     </h2>
-                    <p className="mt-1 text-[13px] text-heath/70">{activeSlide.subtitle}</p>
+                    <p className="mt-1 text-[clamp(13px,1vw,14px)] text-heath/70">
+                      {activeSlide.subtitle}
+                    </p>
                   </>
                 ) : null}
 
@@ -330,11 +341,10 @@ export function CateringPageClient({
                       type="button"
                       onClick={() => goToSlide(idx)}
                       aria-label={`Slide ${idx + 1}: ${s.title}`}
-                      className={`size-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                        idx === slideIndex
-                          ? 'bg-zest'
-                          : 'border border-heath/40 bg-transparent hover:border-heath'
-                      }`}
+                      className={`size-1.5 rounded-full transition-all duration-300 cursor-pointer ${idx === slideIndex
+                        ? 'bg-zest'
+                        : 'border border-heath/40 bg-transparent hover:border-heath'
+                        }`}
                     />
                   ))}
                 </div>
@@ -345,7 +355,7 @@ export function CateringPageClient({
                     <button
                       type="button"
                       onClick={scrollToForm}
-                      className="inline-flex min-h-[38px] items-center justify-center rounded-full bg-heath px-6 text-[10px] font-semibold tracking-[0.2em] text-serenade uppercase transition-colors hover:bg-zest hover:text-heath cursor-pointer"
+                      className="btn-inset inline-flex min-h-[38px] items-center justify-center rounded-full border border-heath bg-heath px-6 text-[10px] font-semibold tracking-[0.2em] text-serenade uppercase transition-colors hover:bg-zest hover:text-heath cursor-pointer"
                     >
                       {hero.primaryCtaLabel}
                     </button>
@@ -364,29 +374,34 @@ export function CateringPageClient({
           </div>
         </section>
 
-        {/* ================= 02. BLANK BURGUNDY SECTION (Per User Request) ================= */}
-        <section
-          aria-hidden="true"
-          className="min-h-[320px] w-full bg-heath sm:min-h-[420px]"
-        />
+        {/* ================= 02. BOTTOM BURGUNDY INTRO TEXT SECTION ================= */}
+        <section className="w-full bg-heath py-[clamp(48px,6vw,84px)] text-center text-serenade">
+          {hero.footerNote ? (
+            <div className="mx-auto max-w-[720px] px-6">
+              <p className="text-[clamp(15px,1.2vw,17px)] leading-[1.8] font-normal text-serenade/85">
+                {hero.footerNote}
+              </p>
+            </div>
+          ) : (
+            <div aria-hidden="true" className="min-h-[160px] sm:min-h-[220px]" />
+          )}
+        </section>
       </div>
 
       {/* ================= 03. WE BRING THE TABLE TO YOU + MARQUEE SLIDER ================= */}
-      <section className="overflow-hidden bg-serenade py-[clamp(64px,7vw,105px)] text-center text-heath">
-        <div className="mx-auto max-w-[820px] px-6">
-          <Reveal>
-            <h2 className="text-[clamp(32px,3.4vw,48px)] leading-[1.08] font-normal tracking-[-0.015em] text-heath">
-              {marquee.headingPrefix}{' '}
-              {marquee.headingAccent ? (
-                <span className="text-zest italic">{marquee.headingAccent}</span>
-              ) : null}{' '}
-              {marquee.headingSuffix}
-            </h2>
-            <p className="mx-auto mt-4 max-w-[540px] text-[clamp(14px,1.15vw,16px)] leading-[1.68] text-heath/75">
-              {marquee.description}
-            </p>
-          </Reveal>
-        </div>
+      <section className="overflow-hidden bg-serenade pt-[clamp(80px,11vw,160px)] pb-[clamp(72px,9vw,130px)] text-center text-heath">
+        <Reveal>
+          <h2 className="text-[clamp(34px,4.8vw,70px)] leading-[1.08] font-medium text-heath">
+            {marquee.headingPrefix}{' '}
+            {marquee.headingAccent ? (
+              <span className="text-korma">{marquee.headingAccent}</span>
+            ) : null}{' '}
+            {marquee.headingSuffix}
+          </h2>
+          <p className="mx-auto mt-4 max-w-[540px] text-[clamp(14px,1.1vw,15px)] leading-[1.68] text-heath/75">
+            {marquee.description}
+          </p>
+        </Reveal>
 
         {/* Continuous Horizontal Marquee Slider */}
         {marqueeImages.length > 0 ? (
@@ -398,7 +413,7 @@ export function CateringPageClient({
                 return (
                   <div
                     key={`${img.src}-${idx}`}
-                    className="aspect-[4/3] w-[260px] shrink-0 overflow-hidden rounded-[14px] bg-creole shadow-md sm:w-[320px] lg:w-[360px]"
+                    className="aspect-[4/3] w-[320px] shrink-0 overflow-hidden rounded-[14px] bg-creole shadow-md sm:w-[420px] lg:w-[500px]"
                   >
                     <ImageWithFallback
                       src={imgUrl}
@@ -421,15 +436,27 @@ export function CateringPageClient({
         onMouseMove={onEventMouseMove}
         className="relative scroll-mt-20 overflow-hidden bg-creole py-[clamp(72px,8vw,120px)] text-serenade"
       >
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/bartender-mixing.jpg')" }}
-        />
+        {sanitizeImageUrl(inquiry.backgroundImage) ? (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url('${sanitizeImageUrl(inquiry.backgroundImage)}')` }}
+          />
+        ) : (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-15"
+            style={{
+              backgroundImage: "url('/images/diamond-pattern.png')",
+              backgroundRepeat: 'repeat',
+              backgroundSize: '320px auto',
+            }}
+          />
+        )}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
-          style={{ backgroundColor: '#1404059E' }}
+          style={{ background: 'linear-gradient(180deg, rgba(29, 5, 6, 0.7), rgba(77, 15, 16, 0.75))' }}
         />
 
         {/* Hero-style Cursor Hover Spotlight Glint */}
@@ -456,18 +483,18 @@ export function CateringPageClient({
             {/* Left Column: Plan your event */}
             <Reveal className="lg:col-span-5">
               <div className="flex flex-col items-start">
-                <span className="flex items-center gap-3 text-[clamp(11px,0.85vw,12px)] font-semibold tracking-[0.24em] text-zest uppercase">
+                <span className="flex items-center gap-3 text-[clamp(10px,0.85vw,11px)] font-semibold tracking-[0.24em] text-zest uppercase">
                   <span className="h-px w-6 bg-zest" />
                   {inquiry.eyebrow}
                 </span>
 
-                <h2 className="mt-4 text-[clamp(32px,3.6vw,52px)] leading-[1.06] font-normal tracking-[-0.02em] text-serenade">
+                <h2 className="mt-4 text-[clamp(36px,5.2vw,76px)] leading-[1.02] font-normal tracking-[-0.02em] text-serenade">
                   {inquiry.headingLine1}
                   <br />
-                  <span className="text-zest italic">{inquiry.headingAccent}</span>
+                  <span className="text-zest">{inquiry.headingAccent}</span>
                 </h2>
 
-                <p className="mt-5 max-w-[360px] text-[clamp(14px,1.15vw,16px)] leading-[1.68] text-serenade/80">
+                <p className="mt-5 max-w-[360px] text-[clamp(14px,1.1vw,15px)] leading-[1.68] text-serenade/80">
                   {inquiry.description}
                 </p>
               </div>
@@ -475,65 +502,45 @@ export function CateringPageClient({
 
             {/* Right Column: Tell us about your occasion Card */}
             <Reveal delay={120} className="lg:col-span-7">
-              <div className="rounded-[6px] border-t-[3px] border-zest bg-serenade p-7 text-heath shadow-2xl sm:p-10">
-                <span className="block text-[clamp(11px,0.85vw,12px)] font-semibold tracking-[0.22em] text-zest uppercase">
+              <div className="rounded-none border-t-[3px] border-zest bg-serenade p-7 text-heath shadow-2xl sm:p-10">
+                <span className="block text-[clamp(10px,0.85vw,11px)] font-semibold tracking-[0.22em] text-zest uppercase">
                   {inquiry.formEyebrow}
                 </span>
-                <h3 className="mt-2 text-[clamp(15px,1.15vw,16px)] font-medium text-heath">
-                  {inquiry.formHeading}
+                <h3 className="mt-2 text-[clamp(26px,3.2vw,46px)] leading-[1.1] font-normal text-heath">
+                  {(() => {
+                    const heading = inquiry.formHeading || '';
+                    const match = /(.*?)(\boccasion\b)(.*)/i.exec(heading);
+                    if (!match) return heading;
+                    return (
+                      <>
+                        {match[1]}
+                        <span className="text-korma">{match[2]}</span>
+                        {match[3]}
+                      </>
+                    );
+                  })()}
                 </h3>
 
                 {submitted ? (
                   <div className="mt-6 rounded-[8px] border border-zest/40 bg-zest/10 p-5">
                     <p className="text-[14px] text-heath">
                       Thank you{form.name ? `, ${form.name}` : ''}. We’ve noted your{' '}
-                      <strong>{form.occasion}</strong> inquiry for <strong>{form.location}</strong>.
+                      <strong>{form.occasion}</strong> inquiry.
                     </p>
                     <button
                       type="button"
                       onClick={() => setSubmitted(false)}
-                      className="mt-4 inline-flex min-h-[36px] items-center rounded-full bg-heath px-5 text-[10px] font-semibold tracking-[0.18em] text-serenade uppercase hover:bg-zest hover:text-heath cursor-pointer"
+                      className="btn-inset mt-4 inline-flex min-h-[36px] items-center rounded-full border border-heath bg-heath px-5 text-[10px] font-semibold tracking-[0.18em] text-serenade uppercase hover:bg-zest hover:text-heath cursor-pointer"
                     >
                       Send another inquiry
                     </button>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="mt-6 space-y-5">
-                    {/* Location Radio Pills */}
-                    <div>
-                      <span className="block text-[10px] font-medium tracking-[0.2em] text-heath/65 uppercase">
-                        Location
-                      </span>
-                      <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        {locationOptions.map((loc) => {
-                          const active = form.location === loc;
-                          return (
-                            <button
-                              key={loc}
-                              type="button"
-                              onClick={() => setForm((p) => ({ ...p, location: loc }))}
-                              className={`flex items-center gap-2.5 rounded-[4px] border px-4 py-2.5 text-left text-[13px] transition-colors cursor-pointer ${
-                                active
-                                  ? 'border-heath bg-heath/5 text-heath font-medium'
-                                  : 'border-heath/20 text-heath/70 hover:border-heath/50'
-                              }`}
-                            >
-                              <span
-                                className={`size-3 rounded-full border ${
-                                  active ? 'border-zest bg-zest' : 'border-heath/35'
-                                }`}
-                              />
-                              <span>{loc}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
                     {/* Name & Email */}
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                       <label className="block">
-                        <span className="block text-[10px] font-medium tracking-[0.2em] text-heath/65 uppercase">
+                        <span className="block text-[10px] font-semibold tracking-[0.24em] text-heath/65 uppercase">
                           Name
                         </span>
                         <input
@@ -541,12 +548,12 @@ export function CateringPageClient({
                           required
                           value={form.name}
                           onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
-                          className="mt-1.5 w-full border-b border-heath/25 bg-transparent pb-2 text-[clamp(15px,1.25vw,18px)] text-heath outline-none focus:border-zest"
+                          className="mt-1.5 w-full border-b border-heath/25 bg-transparent pb-2 text-[clamp(13px,1vw,14px)] text-heath outline-none focus:border-zest"
                         />
                       </label>
 
                       <label className="block">
-                        <span className="block text-[10px] font-medium tracking-[0.2em] text-heath/65 uppercase">
+                        <span className="block text-[10px] font-semibold tracking-[0.24em] text-heath/65 uppercase">
                           Email
                         </span>
                         <input
@@ -554,7 +561,7 @@ export function CateringPageClient({
                           required
                           value={form.email}
                           onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
-                          className="mt-1.5 w-full border-b border-heath/25 bg-transparent pb-2 text-[clamp(15px,1.25vw,18px)] text-heath outline-none focus:border-zest"
+                          className="mt-1.5 w-full border-b border-heath/25 bg-transparent pb-2 text-[clamp(13px,1vw,14px)] text-heath outline-none focus:border-zest"
                         />
                       </label>
                     </div>
@@ -562,13 +569,13 @@ export function CateringPageClient({
                     {/* Occasion & Guests */}
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                       <label className="block">
-                        <span className="block text-[10px] font-medium tracking-[0.2em] text-heath/65 uppercase">
+                        <span className="block text-[10px] font-semibold tracking-[0.24em] text-heath/65 uppercase">
                           Occasion
                         </span>
                         <select
                           value={form.occasion}
                           onChange={(e) => setForm((p) => ({ ...p, occasion: e.target.value }))}
-                          className="mt-1.5 w-full border-b border-heath/25 bg-serenade pb-2 text-[clamp(15px,1.25vw,18px)] text-heath outline-none focus:border-zest cursor-pointer"
+                          className="mt-1.5 w-full border-b border-heath/25 bg-serenade pb-2 text-[clamp(13px,1vw,14px)] text-heath outline-none focus:border-zest cursor-pointer"
                         >
                           {occasionOptions.map((opt) => (
                             <option key={opt} value={opt}>
@@ -579,48 +586,48 @@ export function CateringPageClient({
                       </label>
 
                       <label className="block">
-                        <span className="block text-[10px] font-medium tracking-[0.2em] text-heath/65 uppercase">
+                        <span className="block text-[10px] font-semibold tracking-[0.24em] text-heath/65 uppercase">
                           Guests
                         </span>
                         <input
                           type="text"
                           value={form.guests}
                           onChange={(e) => setForm((p) => ({ ...p, guests: e.target.value }))}
-                          className="mt-1.5 w-full border-b border-heath/25 bg-transparent pb-2 text-[clamp(15px,1.25vw,18px)] text-heath outline-none focus:border-zest"
+                          className="mt-1.5 w-full border-b border-heath/25 bg-transparent pb-2 text-[clamp(13px,1vw,14px)] text-heath outline-none focus:border-zest"
                         />
                       </label>
                     </div>
 
                     {/* Preferred date */}
                     <label className="block">
-                      <span className="block text-[10px] font-medium tracking-[0.2em] text-heath/65 uppercase">
+                      <span className="block text-[10px] font-semibold tracking-[0.24em] text-heath/65 uppercase">
                         Preferred date
                       </span>
                       <input
                         type="date"
                         value={form.date}
                         onChange={(e) => setForm((p) => ({ ...p, date: e.target.value }))}
-                        className="mt-1.5 w-full border-b border-heath/25 bg-transparent pb-2 text-[clamp(15px,1.25vw,18px)] text-heath outline-none focus:border-zest"
+                        className="mt-1.5 w-full border-b border-heath/25 bg-transparent pb-2 text-[clamp(13px,1vw,14px)] text-heath outline-none focus:border-zest"
                       />
                     </label>
 
                     {/* Tell us more */}
                     <label className="block">
-                      <span className="block text-[10px] font-medium tracking-[0.2em] text-heath/65 uppercase">
+                      <span className="block text-[10px] font-semibold tracking-[0.24em] text-heath/65 uppercase">
                         Tell us more
                       </span>
                       <textarea
                         rows={2}
                         value={form.notes}
                         onChange={(e) => setForm((p) => ({ ...p, notes: e.target.value }))}
-                        className="mt-1.5 w-full resize-none border-b border-heath/25 bg-transparent pb-2 text-[clamp(15px,1.25vw,18px)] text-heath outline-none focus:border-zest"
+                        className="mt-1.5 w-full resize-none border-b border-heath/25 bg-transparent pb-2 text-[clamp(13px,1vw,14px)] text-heath outline-none focus:border-zest"
                       />
                     </label>
 
                     <div className="flex flex-wrap items-center gap-4 pt-2">
                       <button
                         type="submit"
-                        className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-heath px-7 text-[10px] font-semibold tracking-[0.2em] text-serenade uppercase transition-colors hover:bg-zest hover:text-heath cursor-pointer"
+                        className="btn-inset inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath bg-heath px-7 text-[10px] font-semibold tracking-[0.2em] text-serenade uppercase transition-colors hover:bg-zest hover:text-heath cursor-pointer"
                       >
                         {inquiry.submitLabel || 'Send Inquiry'}
                       </button>

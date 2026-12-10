@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useState, useSyncExternalStore, type FormEvent } from 'react';
 import Link from 'next/link';
 import { ActionModal } from '@/components/action-modal';
 import { ImageWithFallback } from '@/components/image-with-fallback';
 import { Reveal } from '@/components/scroll-reveal';
+import { readLocationCookie } from '@/lib/location-cookie';
 import type {
   ContactDirectionsContent,
   ContactHeroContent,
@@ -36,7 +37,22 @@ export function ContactPageClient({
   },
 }: ContactPageClientProps) {
   const locations = directions.locations;
-  const [activePin, setActivePin] = useState<string>(locations[0]?.num ?? '01');
+  const selectedLocIndex = useSyncExternalStore(
+    () => () => {},
+    () => readLocationCookie(),
+    () => null,
+  );
+  const visibleLocations =
+    selectedLocIndex !== null && locations[selectedLocIndex]
+      ? [locations[selectedLocIndex]]
+      : locations;
+  const [userPin, setUserPin] = useState<string | null>(null);
+  const activePin =
+    userPin ??
+    (selectedLocIndex !== null && locations[selectedLocIndex]
+      ? locations[selectedLocIndex].num
+      : (locations[0]?.num ?? '01'));
+  const setActivePin = (pin: string) => setUserPin(pin);
   const [orderModalOpen, setOrderModalOpen] = useState(false);
 
   const [form, setForm] = useState({
@@ -46,7 +62,6 @@ export function ContactPageClient({
     guests: '2 guests',
     date: '',
     time: '7:00 pm',
-    location: locations[0]?.name ?? '',
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
@@ -64,16 +79,16 @@ export function ContactPageClient({
         aria-labelledby="contact-hero-title"
         className="relative overflow-hidden bg-heath py-[clamp(64px,7vw,110px)] text-serenade"
       >
-        {/* Right-edge decorative rotating mandala */}
+        {/* Top-right corner decorative rotating mandala */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 -right-44 -translate-y-1/2 select-none sm:-right-36 lg:-right-28"
+          className="pointer-events-none absolute -top-[150px] -right-[150px] select-none sm:-top-[175px] sm:-right-[175px] lg:-top-[195px] lg:-right-[195px]"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/story-mandala.svg"
             alt=""
-            className="size-[420px] sm:size-[520px] lg:size-[600px] animate-[spin_65s_linear_infinite] opacity-25 motion-reduce:animate-none"
+            className="size-[340px] sm:size-[400px] lg:size-[440px] animate-[spin_65s_linear_infinite] opacity-[0.26] motion-reduce:animate-none"
           />
         </div>
 
@@ -108,8 +123,7 @@ export function ContactPageClient({
                     </p>
                     <p className="mt-2 text-[14px] leading-relaxed text-serenade/90">
                       Thank you{form.name ? `, ${form.name}` : ''}. Your table inquiry for{' '}
-                      <strong className="font-medium text-serenade">{form.guests}</strong> at{' '}
-                      <strong className="font-medium text-serenade">{form.location}</strong> has
+                      <strong className="font-medium text-serenade">{form.guests}</strong> has
                       been noted. Our team will confirm within a day.
                     </p>
                     <button
@@ -125,7 +139,7 @@ export function ContactPageClient({
                     {/* Row 1: Name & Phone */}
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                       <label className="block">
-                        <span className="block text-[clamp(11px,0.85vw,12px)] tracking-[0.14em] text-serenade/65">
+                        <span className="block text-[clamp(11px,0.9vw,12px)] font-normal tracking-[0.24em] text-serenade/65 uppercase">
                           Name
                         </span>
                         <input
@@ -133,19 +147,19 @@ export function ContactPageClient({
                           required
                           value={form.name}
                           onChange={(e) => setForm({ ...form, name: e.target.value })}
-                          className="mt-1.5 w-full border-b border-serenade/25 bg-transparent pb-2 text-[clamp(14px,1.05vw,15px)] text-serenade outline-none transition-colors focus:border-zest"
+                          className="mt-1.5 w-full border-b border-serenade/25 bg-transparent pb-2 text-[clamp(13px,1vw,14px)] leading-[1.4] text-serenade outline-none transition-colors focus:border-zest"
                         />
                       </label>
 
                       <label className="block">
-                        <span className="block text-[clamp(11px,0.85vw,12px)] tracking-[0.14em] text-serenade/65">
+                        <span className="block text-[clamp(11px,0.9vw,12px)] font-normal tracking-[0.24em] text-serenade/65 uppercase">
                           Phone
                         </span>
                         <input
                           type="tel"
                           value={form.phone}
                           onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                          className="mt-1.5 w-full border-b border-serenade/25 bg-transparent pb-2 text-[clamp(14px,1.05vw,15px)] text-serenade outline-none transition-colors focus:border-zest"
+                          className="mt-1.5 w-full border-b border-serenade/25 bg-transparent pb-2 text-[clamp(13px,1vw,14px)] leading-[1.4] text-serenade outline-none transition-colors focus:border-zest"
                         />
                       </label>
                     </div>
@@ -153,7 +167,7 @@ export function ContactPageClient({
                     {/* Row 2: Email & Number of guests */}
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                       <label className="block">
-                        <span className="block text-[clamp(11px,0.85vw,12px)] tracking-[0.14em] text-serenade/65">
+                        <span className="block text-[clamp(11px,0.9vw,12px)] font-normal tracking-[0.24em] text-serenade/65 uppercase">
                           Email
                         </span>
                         <input
@@ -161,18 +175,18 @@ export function ContactPageClient({
                           required
                           value={form.email}
                           onChange={(e) => setForm({ ...form, email: e.target.value })}
-                          className="mt-1.5 w-full border-b border-serenade/25 bg-transparent pb-2 text-[clamp(14px,1.05vw,15px)] text-serenade outline-none transition-colors focus:border-zest"
+                          className="mt-1.5 w-full border-b border-serenade/25 bg-transparent pb-2 text-[clamp(13px,1vw,14px)] leading-[1.4] text-serenade outline-none transition-colors focus:border-zest"
                         />
                       </label>
 
                       <label className="block">
-                        <span className="block text-[clamp(11px,0.85vw,12px)] tracking-[0.14em] text-serenade/65">
+                        <span className="block text-[clamp(11px,0.9vw,12px)] font-normal tracking-[0.24em] text-serenade/65 uppercase">
                           Number of guests
                         </span>
                         <select
                           value={form.guests}
                           onChange={(e) => setForm({ ...form, guests: e.target.value })}
-                          className="mt-1.5 w-full border-b border-serenade/25 bg-heath pb-2 text-[clamp(14px,1.05vw,15px)] text-serenade outline-none transition-colors focus:border-zest cursor-pointer"
+                          className="mt-1.5 w-full border-b border-serenade/25 bg-heath pb-2 text-[clamp(13px,1vw,14px)] leading-[1.4] text-serenade outline-none transition-colors focus:border-zest cursor-pointer"
                         >
                           {GUEST_OPTIONS.map((opt) => (
                             <option key={opt} value={opt} className="bg-heath text-serenade">
@@ -186,25 +200,25 @@ export function ContactPageClient({
                     {/* Row 3: Date & Time */}
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                       <label className="block">
-                        <span className="block text-[clamp(11px,0.85vw,12px)] tracking-[0.14em] text-serenade/65">
+                        <span className="block text-[clamp(11px,0.9vw,12px)] font-normal tracking-[0.24em] text-serenade/65 uppercase">
                           Date
                         </span>
                         <input
                           type="date"
                           value={form.date}
                           onChange={(e) => setForm({ ...form, date: e.target.value })}
-                          className="mt-1.5 w-full border-b border-serenade/25 bg-transparent pb-2 text-[clamp(14px,1.05vw,15px)] text-serenade scheme-dark outline-none transition-colors focus:border-zest"
+                          className="mt-1.5 w-full border-b border-serenade/25 bg-transparent pb-2 text-[clamp(13px,1vw,14px)] leading-[1.4] text-serenade scheme-dark outline-none transition-colors focus:border-zest"
                         />
                       </label>
 
                       <label className="block">
-                        <span className="block text-[clamp(11px,0.85vw,12px)] tracking-[0.14em] text-serenade/65">
+                        <span className="block text-[clamp(11px,0.9vw,12px)] font-normal tracking-[0.24em] text-serenade/65 uppercase">
                           Time
                         </span>
                         <select
                           value={form.time}
                           onChange={(e) => setForm({ ...form, time: e.target.value })}
-                          className="mt-1.5 w-full border-b border-serenade/25 bg-heath pb-2 text-[clamp(14px,1.05vw,15px)] text-serenade outline-none transition-colors focus:border-zest cursor-pointer"
+                          className="mt-1.5 w-full border-b border-serenade/25 bg-heath pb-2 text-[clamp(13px,1vw,14px)] leading-[1.4] text-serenade outline-none transition-colors focus:border-zest cursor-pointer"
                         >
                           {TIME_OPTIONS.map((opt) => (
                             <option key={opt} value={opt} className="bg-heath text-serenade">
@@ -215,44 +229,24 @@ export function ContactPageClient({
                       </label>
                     </div>
 
-                    {/* Row 4: Location */}
-                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                      <label className="block">
-                        <span className="block text-[clamp(11px,0.85vw,12px)] tracking-[0.14em] text-serenade/65">
-                          Location
-                        </span>
-                        <select
-                          value={form.location}
-                          onChange={(e) => setForm({ ...form, location: e.target.value })}
-                          className="mt-1.5 w-full border-b border-serenade/25 bg-heath pb-2 text-[clamp(14px,1.05vw,15px)] text-serenade outline-none transition-colors focus:border-zest cursor-pointer"
-                        >
-                          {locations.map((loc) => (
-                            <option key={loc.num} value={loc.name} className="bg-heath text-serenade">
-                              {loc.name}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                    </div>
-
-                    {/* Row 5: Message */}
+                    {/* Row 4: Message */}
                     <label className="block">
-                      <span className="block text-[clamp(11px,0.85vw,12px)] tracking-[0.14em] text-serenade/65">
+                      <span className="block text-[clamp(11px,0.9vw,12px)] font-normal tracking-[0.24em] text-serenade/65 uppercase">
                         Write your message
                       </span>
                       <textarea
                         rows={2}
                         value={form.message}
                         onChange={(e) => setForm({ ...form, message: e.target.value })}
-                        className="mt-1.5 w-full resize-none border-b border-serenade/25 bg-transparent pb-2 text-[clamp(14px,1.05vw,15px)] text-serenade outline-none transition-colors focus:border-zest"
+                        className="mt-1.5 w-full resize-none border-b border-serenade/25 bg-transparent pb-2 text-[clamp(13px,1vw,14px)] leading-[1.4] text-serenade outline-none transition-colors focus:border-zest"
                       />
                     </label>
 
                     {/* Submit Button */}
-                    <div className="pt-2">
+                    <div className="flex justify-center pt-2">
                       <button
                         type="submit"
-                        className="group inline-flex min-h-[42px] items-center gap-2.5 rounded-full border border-serenade/55 bg-transparent px-7 text-[11px] font-medium tracking-[0.12em] text-serenade transition-colors duration-300 hover:border-serenade hover:bg-serenade hover:text-heath cursor-pointer"
+                        className="group inline-flex min-h-[42px] items-center gap-2.5 rounded-full border border-zest bg-transparent px-7 text-[11px] font-medium tracking-[0.12em] text-serenade transition-colors duration-300 hover:bg-zest hover:text-heath cursor-pointer"
                       >
                         <span>{hero.submitLabel || 'Reserve a table'}</span>
                         <svg
@@ -271,14 +265,29 @@ export function ContactPageClient({
               </div>
             </Reveal>
 
-            {/* Right Column: Rounded Bartender Photo */}
+            {/* Right Column: Rounded Photo or Placeholder */}
             <Reveal variant="clip" delay={140} className="lg:col-span-6">
-              <div className="group mx-auto aspect-square w-full max-w-[460px] overflow-hidden rounded-[22px] bg-creole shadow-[0_28px_60px_-18px_rgba(0,0,0,0.65)]">
-                <ImageWithFallback
-                  src="/images/bartender-mixing.jpg"
-                  alt="Samudhra bartender preparing signature cocktail"
-                  className="size-full object-cover object-[45%_35%] transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-                />
+              <div className="group relative mx-auto flex aspect-square w-full max-w-[460px] items-center justify-center overflow-hidden rounded-[22px] bg-creole shadow-[0_28px_60px_-18px_rgba(0,0,0,0.65)]">
+                {sanitizeImageUrl(hero.image) ? (
+                  <ImageWithFallback
+                    src={sanitizeImageUrl(hero.image)}
+                    alt={hero.headingLine1 || 'Samudhra reservation'}
+                    className="size-full object-cover object-[45%_35%] transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                  />
+                ) : (
+                  <>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/images/story-mandala.svg"
+                      alt=""
+                      aria-hidden="true"
+                      className="pointer-events-none size-[220px] animate-[spin_60s_linear_infinite] opacity-20 motion-reduce:animate-none"
+                    />
+                    <span className="absolute text-[12px] tracking-[0.06em] text-serenade/45">
+                      Photo to come
+                    </span>
+                  </>
+                )}
               </div>
             </Reveal>
           </div>
@@ -420,9 +429,16 @@ export function ContactPageClient({
                   {directions.heading}
                 </h2>
 
-                {/* 2-Column Locations Grid */}
-                <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10">
-                  {locations.map((loc) => {
+                {/* Small divider matching hero/takeaway in text color */}
+                <span className="my-5 block h-px w-8 bg-heath" aria-hidden="true" />
+
+                {/* Locations Grid (filtered by selected popup location if chosen) */}
+                <div
+                  className={`mt-2 grid grid-cols-1 gap-8 ${
+                    visibleLocations.length > 1 ? 'sm:grid-cols-2 sm:gap-10' : ''
+                  }`}
+                >
+                  {visibleLocations.map((loc) => {
                     const isActive = activePin === loc.num;
                     return (
                       <div
@@ -501,13 +517,13 @@ export function ContactPageClient({
         {/* Bottom-left decorative rotating mandala */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-36 -left-36 select-none sm:-bottom-28 sm:-left-28"
+          className="pointer-events-none absolute -bottom-[145px] -left-[145px] select-none sm:-bottom-[170px] sm:-left-[170px] lg:-bottom-[190px] lg:-left-[190px]"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/thali-mandala.svg"
             alt=""
-            className="size-[380px] sm:size-[460px] animate-[spin_65s_linear_infinite] opacity-25 motion-reduce:animate-none"
+            className="size-[340px] sm:size-[400px] lg:size-[440px] animate-[spin_65s_linear_infinite] opacity-[0.26] motion-reduce:animate-none"
           />
         </div>
 
@@ -544,7 +560,7 @@ export function ContactPageClient({
                     <button
                       type="button"
                       onClick={() => setOrderModalOpen(true)}
-                      className="group inline-flex min-h-[42px] items-center gap-2.5 rounded-full bg-zest px-6 text-[11px] font-semibold tracking-[0.1em] text-heath transition-colors duration-300 hover:bg-serenade cursor-pointer"
+                      className="group inline-flex min-h-[42px] items-center gap-2.5 rounded-full border border-heath bg-zest px-6 text-[11px] font-semibold tracking-[0.1em] text-heath transition-colors duration-300 hover:bg-serenade cursor-pointer"
                     >
                       <span>{takeaway.primaryCtaLabel}</span>
                       <svg
@@ -600,7 +616,7 @@ export function ContactPageClient({
       <ActionModal
         isOpen={orderModalOpen}
         intent="order"
-        initialLocation={form.location}
+        initialLocation={visibleLocations[0]?.name}
         onClose={() => setOrderModalOpen(false)}
       />
     </main>

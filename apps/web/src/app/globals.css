@@ -49,6 +49,7 @@
   body {
     background-color: var(--background);
     color: var(--foreground);
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -86,11 +87,16 @@
 .btn-inset::before {
   content: '';
   position: absolute;
-  inset: 3.5px;
+  inset: 4px;
   border-radius: 9999px;
-  border: 1px solid currentColor;
-  opacity: 0.7;
+  border: 1px solid var(--color-zest);
+  opacity: 0.9;
   pointer-events: none;
+  transition: inset 0.4s var(--ease-samudhra);
+}
+.btn-inset:hover::before,
+.btn-inset:focus-visible::before {
+  inset: 7px;
 }
 
 .marquee-track {
@@ -121,6 +127,18 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes book-grow {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.35;
   }
 }
 

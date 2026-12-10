@@ -83,6 +83,11 @@ export function MenuIntroForm({
           multiline
           onChange={(v) => setField('description', v)}
         />
+        <CustomizeTextField
+          label="Bottom Note (below category pills)"
+          value={draft.note ?? ''}
+          onChange={(v) => setField('note', v)}
+        />
       </div>
       <SectionSaveBar
         dirty={dirty}
@@ -344,11 +349,31 @@ export function MenuCategoriesForm({
                         value={dish.dietary}
                         onChange={(v) => setDish(catIdx, dishIdx, { dietary: v })}
                       />
-                      <CustomizeTextField
-                        label="Dish Image URL (falls back to category image)"
-                        value={dish.image ?? ''}
-                        onChange={(v) => setDish(catIdx, dishIdx, { image: v })}
-                      />
+                      <div className="block">
+                        <span className="mb-1.5 block text-xs font-medium tracking-[0.2em] text-heath/60 uppercase">
+                          Dish Image
+                        </span>
+                        <div className="flex flex-wrap items-center gap-3">
+                          <MediaPicker
+                            value={dish.image || null}
+                            media={media}
+                            onChange={(v) => setDish(catIdx, dishIdx, { image: v })}
+                          />
+                          {dish.image ? (
+                            <button
+                              type="button"
+                              onClick={() => setDish(catIdx, dishIdx, { image: '' })}
+                              className="text-[11px] font-medium tracking-[0.14em] text-korma uppercase hover:text-heath"
+                            >
+                              Remove image
+                            </button>
+                          ) : null}
+                        </div>
+                        <span className="mt-1.5 block text-[11px] text-heath/50">
+                          Leave empty to show the dark &ldquo;PHOTO&rdquo; placeholder on the hover
+                          card.
+                        </span>
+                      </div>
                       <CustomizeTextField
                         label="Spice Level (e.g. Mild / Medium / Hot)"
                         value={dish.spiceLevel ?? ''}

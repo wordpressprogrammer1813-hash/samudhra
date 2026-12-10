@@ -78,7 +78,10 @@ export function AboutPageClient({
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
-          style={{ backgroundColor: '#1404059E' }}
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(29, 5, 6, 0.55), rgba(29, 5, 6, 0.45) 50%, rgba(77, 15, 16, 0.95))',
+          }}
         />
 
         {/* Left-to-right sweep on load */}
@@ -135,7 +138,7 @@ export function AboutPageClient({
         />
 
         <div className="relative z-10 mx-auto max-w-[1000px] px-6">
-          <h1 className="text-[clamp(48px,7.8vw,112px)] leading-[0.98] font-normal tracking-[-0.02em] text-serenade">
+          <h1 className="text-[clamp(52px,7.4vw,112px)] leading-none font-light tracking-[-0.03em] text-serenade">
             {hero.title}
           </h1>
           <nav
@@ -167,36 +170,25 @@ export function AboutPageClient({
         </div>
 
         <div className="relative z-10 mx-auto max-w-[1160px] px-6 sm:px-10">
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="grid grid-cols-1 items-center gap-12 border-t border-serenade/15 pt-12 lg:grid-cols-12 lg:gap-14">
             {/* Left Column: Bringing the flavours */}
             <Reveal className="lg:col-span-6">
               <div className="flex flex-col items-start">
-                <span className="text-[clamp(11px,0.85vw,12px)] font-semibold tracking-[0.22em] text-zest uppercase">
+                <span className="text-[11px] font-semibold tracking-normal text-zest capitalize">
                   {story.eyebrow}
                 </span>
                 <h2 className="mt-2.5 text-[clamp(32px,3.4vw,48px)] leading-[1.08] font-normal tracking-[-0.015em] text-serenade">
                   {story.heading}
                 </h2>
 
-                <div className="mt-5 space-y-4 text-[clamp(14px,1.15vw,16px)] leading-[1.7] text-serenade/80">
+                <div className="mt-5 space-y-4 text-[clamp(14px,1.15vw,16px)] leading-[1.7] text-serenade/78">
                   {storyParagraphs.map((paragraph, idx) => (
                     <p key={idx}>{paragraph}</p>
                   ))}
                 </div>
 
-                {storyImg ? (
-                  <div className="mt-8 aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-creole shadow-2xl">
-                    <ImageWithFallback
-                      src={storyImg}
-                      alt={story.heading}
-                      loading="lazy"
-                      className="size-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-105"
-                    />
-                  </div>
-                ) : null}
-
                 {story.reservationLabel || story.phone ? (
-                  <p className="mt-4 text-[clamp(13px,1vw,14px)] text-serenade/75">
+                  <p className="mt-6 text-[clamp(13px,1vw,14px)] text-serenade/75">
                     {story.reservationLabel}{' '}
                     {story.phone ? (
                       <a
@@ -211,45 +203,28 @@ export function AboutPageClient({
               </div>
             </Reveal>
 
-            {/* Right Column: At a glance / Counters */}
-            <Reveal delay={120} className="lg:col-span-6">
-              <div className="flex flex-col">
-                <span className="text-[clamp(11px,0.85vw,12px)] font-semibold tracking-[0.22em] text-zest uppercase">
-                  {story.statsEyebrow}
-                </span>
-                <h2 className="mt-2.5 text-[clamp(32px,3.4vw,48px)] leading-[1.08] font-normal tracking-[-0.015em] text-serenade">
-                  {story.statsHeading}
-                </h2>
-
-                <div className="mt-8 grid grid-cols-2 border-t border-serenade/15">
-                  {story.stats.map((stat, idx) => (
-                    <div
-                      key={`${stat.label}-${idx}`}
-                      className={`border-b border-serenade/15 py-7 ${
-                        idx % 2 === 0 ? 'border-r pr-6' : 'pl-6 sm:pl-8'
-                      }`}
-                    >
-                      <p className="whitespace-pre-line text-[clamp(44px,5.4vw,80px)] leading-[0.98] font-normal tracking-[-0.02em] text-serenade">
-                        {stat.value}
-                        {stat.accent ? <span className="text-zest">{stat.accent}</span> : null}
-                      </p>
-                      <p className="mt-3 text-[clamp(13px,1vw,14px)] leading-snug text-serenade/75">
-                        {stat.label}
-                      </p>
-                    </div>
-                  ))}
+            {/* Right Column: Story Image */}
+            {storyImg ? (
+              <Reveal delay={120} className="lg:col-span-6">
+                <div className="aspect-[4/4.2] w-full overflow-hidden rounded-[16px] bg-creole">
+                  <ImageWithFallback
+                    src={storyImg}
+                    alt={story.heading}
+                    loading="lazy"
+                    className="size-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-105"
+                  />
                 </div>
-              </div>
-            </Reveal>
+              </Reveal>
+            ) : null}
           </div>
         </div>
       </section>
 
       {/* ================= 03. MEET OUR TEAM ================= */}
-      <section className="border-t border-serenade/10 bg-heath py-[clamp(64px,7vw,105px)] text-center text-serenade">
+      <section className="bg-[#3E0B0C] py-[clamp(64px,7vw,105px)] text-center text-serenade">
         <div className="mx-auto max-w-[1160px] px-6 sm:px-10">
           <Reveal>
-            <span className="text-[clamp(11px,0.85vw,12px)] font-semibold tracking-[0.24em] text-zest uppercase">
+            <span className="text-[11px] font-semibold tracking-normal text-zest capitalize">
               {team.eyebrow}
             </span>
             <h2 className="mt-2.5 text-[clamp(32px,3.4vw,48px)] leading-[1.08] font-normal tracking-[-0.015em] text-serenade">
@@ -263,7 +238,7 @@ export function AboutPageClient({
               return (
                 <Reveal key={`${member.name}-${idx}`} delay={idx * 90}>
                   <div className="group flex flex-col items-center">
-                    <div className="relative flex aspect-[3/3.8] w-full items-center justify-center overflow-hidden rounded-[14px] border border-serenade/12 bg-[#3d0a0b] p-4 shadow-lg">
+                    <div className="relative flex aspect-[3/3.8] w-full items-center justify-center overflow-hidden rounded-[14px] border border-serenade/12 bg-heath p-4 shadow-lg">
                       {memberPhoto ? (
                         <ImageWithFallback
                           src={memberPhoto}
@@ -291,10 +266,10 @@ export function AboutPageClient({
                       />
                     </div>
 
-                    <h3 className="mt-4 text-[clamp(16px,1.25vw,18px)] font-medium text-serenade">
+                    <h3 className="mt-4 text-[17px] leading-[1.3] font-medium text-serenade">
                       {member.name}
                     </h3>
-                    <p className="mt-0.5 text-[clamp(13px,1vw,14px)] text-serenade/65">
+                    <p className="mt-0.5 text-[13px] text-zest">
                       {member.role}
                     </p>
                   </div>
@@ -307,7 +282,7 @@ export function AboutPageClient({
 
       {/* ================= 04. EVERYTHING IS READY FOR YOU ================= */}
       <section className="relative pb-12">
-        <div className="relative flex min-h-[400px] items-center justify-center overflow-hidden bg-creole px-6 py-24 text-center sm:min-h-[460px]">
+        <div className="relative flex min-h-[clamp(440px,60vh,600px)] items-center justify-center overflow-hidden bg-creole px-6 py-24 text-center">
           {readyBg ? (
             <div
               aria-hidden="true"
@@ -322,7 +297,7 @@ export function AboutPageClient({
           />
 
           <Reveal className="relative z-10 mx-auto max-w-[760px]">
-            <span className="text-[clamp(11px,0.85vw,12px)] font-medium tracking-[0.2em] text-zest">
+            <span className="text-[11px] font-medium tracking-normal text-zest capitalize">
               {ready.eyebrow}
             </span>
             <h2 className="mt-3 text-[clamp(32px,3.4vw,48px)] leading-[1.08] font-normal tracking-[-0.015em] text-serenade">
@@ -336,14 +311,20 @@ export function AboutPageClient({
 
         {/* Overlapping Circular Saffron Book a Table Button */}
         {ready.ctaLabel ? (
-          <div className="relative z-20 -mt-12 flex justify-center">
-            <button
-              type="button"
-              onClick={() => setReserveOpen(true)}
-              className="grid size-[96px] place-items-center rounded-full bg-zest px-3 text-center text-[11px] leading-tight font-semibold text-heath shadow-[0_16px_35px_-8px_rgba(0,0,0,0.65)] transition-transform duration-300 hover:scale-105 hover:bg-serenade cursor-pointer"
-            >
-              {ready.ctaLabel}
-            </button>
+          <div className="relative z-20 -mt-[75px] flex justify-center">
+            <div className="relative grid size-[150px] place-items-center">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-2 rounded-full bg-zest/35 animate-[book-grow_2.8s_ease-in-out_infinite] motion-reduce:animate-none"
+              />
+              <button
+                type="button"
+                onClick={() => setReserveOpen(true)}
+                className="relative z-10 grid size-[150px] place-items-center rounded-full bg-zest px-4 text-center text-[13px] leading-tight font-semibold text-heath transition-transform duration-300 hover:scale-105 hover:bg-serenade cursor-pointer"
+              >
+                {ready.ctaLabel}
+              </button>
+            </div>
           </div>
         ) : null}
       </section>
@@ -368,7 +349,7 @@ export function AboutPageClient({
             {/* Left Column: Help centre intro & direct contact */}
             <Reveal className="lg:col-span-5">
               <div className="flex flex-col items-start">
-                <span className="text-[clamp(11px,0.85vw,12px)] font-semibold tracking-[0.22em] text-zest uppercase">
+                <span className="text-[11px] font-semibold tracking-normal text-zest capitalize">
                   {faq.eyebrow}
                 </span>
                 <h2 className="mt-2.5 text-[clamp(32px,3.4vw,48px)] leading-[1.08] font-normal tracking-[-0.015em] text-serenade">
@@ -445,7 +426,9 @@ export function AboutPageClient({
                         return (
                           <div
                             key={itemId}
-                            className="overflow-hidden rounded-[8px] border border-serenade/12 bg-[#3d0a0b] transition-colors duration-300"
+                            className={`overflow-hidden rounded-[8px] border bg-transparent transition-colors duration-300 ${
+                              isOpen ? 'border-zest' : 'border-[#fff8ed29]'
+                            }`}
                           >
                             <button
                               type="button"
@@ -457,12 +440,12 @@ export function AboutPageClient({
                                   : 'bg-transparent text-serenade hover:bg-serenade/5'
                               }`}
                             >
-                              <span className="text-[clamp(15px,1.15vw,16px)] font-medium">
+                              <span className="text-[clamp(14px,1.1vw,15px)] font-medium">
                                 {item.question}
                               </span>
                               <span
                                 aria-hidden="true"
-                                className="shrink-0 text-[18px] leading-none font-normal"
+                                className="shrink-0 text-[24px] leading-none font-light"
                               >
                                 {isOpen ? '−' : '+'}
                               </span>

@@ -15,10 +15,12 @@ export function ContactHeroForm({
   pageId,
   sectionId,
   content,
+  media,
 }: {
   pageId: string;
   sectionId: string;
   content: ContactHeroContent;
+  media: MediaItem[];
 }) {
   const { draft, setField, dirty, pending, handleSave, handleDiscard } = useSectionFormState(
     pageId,
@@ -28,7 +30,13 @@ export function ContactHeroForm({
 
   return (
     <div className="pb-24">
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-5 sm:flex-row">
+        <MediaPicker
+          value={(draft.image ?? '').startsWith('http') ? draft.image! : null}
+          media={media}
+          onChange={(v) => setField('image', v)}
+        />
+        <div className="flex flex-1 flex-col gap-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <CustomizeTextField
             label="Heading Line 1"
@@ -52,6 +60,7 @@ export function ContactHeroForm({
           value={draft.submitLabel}
           onChange={(v) => setField('submitLabel', v)}
         />
+        </div>
       </div>
       <SectionSaveBar
         dirty={dirty}

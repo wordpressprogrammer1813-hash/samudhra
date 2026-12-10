@@ -358,7 +358,7 @@ export default async function AdminPageEditor({ params }: { params: Promise<{ id
         id: section.id,
         label: section.label,
         editable: true,
-        form: <CateringInquiryForm pageId={page.id} sectionId={section.id} content={toCateringInquiryContent(section.content)} />,
+        form: <CateringInquiryForm pageId={page.id} sectionId={section.id} content={toCateringInquiryContent(section.content)} media={media} />,
       };
     }
     if (section.kind === 'contactHero') {
@@ -366,7 +366,7 @@ export default async function AdminPageEditor({ params }: { params: Promise<{ id
         id: section.id,
         label: section.label,
         editable: true,
-        form: <ContactHeroForm pageId={page.id} sectionId={section.id} content={toContactHeroContent(section.content)} />,
+        form: <ContactHeroForm pageId={page.id} sectionId={section.id} content={toContactHeroContent(section.content)} media={media} />,
       };
     }
     if (section.kind === 'contactDirections') {

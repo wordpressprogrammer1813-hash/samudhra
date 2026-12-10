@@ -18,9 +18,8 @@ function VegSymbol({ isVeg }: { isVeg: boolean }) {
     <span
       title={isVeg ? 'Vegetarian' : 'Non-Vegetarian'}
       aria-label={isVeg ? 'Vegetarian' : 'Non-Vegetarian'}
-      className={`inline-grid size-3.5 shrink-0 place-items-center rounded-[2px] border ${
-        isVeg ? 'border-emerald-700' : 'border-red-700'
-      }`}
+      className={`inline-grid size-3.5 shrink-0 place-items-center rounded-[2px] border ${isVeg ? 'border-emerald-700' : 'border-red-700'
+        }`}
     >
       <span
         className={`size-1.5 rounded-full ${isVeg ? 'bg-emerald-700' : 'bg-red-700'}`}
@@ -108,9 +107,8 @@ function DishDetail({
   dish: MenuDishContent;
   variant: 'card' | 'modal';
 }) {
-  const vegLabel = `${dish.isVeg ? 'Vegetarian' : 'Non-vegetarian'}${
-    dish.spiceLevel ? ` · ${dish.spiceLevel}` : ''
-  }`;
+  const vegLabel = `${dish.isVeg ? 'Vegetarian' : 'Non-vegetarian'}${dish.spiceLevel ? ` · ${dish.spiceLevel}` : ''
+    }`;
 
   const info = (
     <div className="flex min-w-0 flex-1 flex-col">
@@ -250,13 +248,13 @@ export function MenuPageClient({
       ) : null}
 
       {/* ================= 02. THE MENU INTRO & CATEGORY JUMP PILLS ================= */}
-      <section className="border-b border-heath/12 bg-serenade pt-[clamp(56px,6vw,90px)] pb-[clamp(48px,5vw,76px)]">
+      <section className="bg-serenade pt-[clamp(56px,6vw,90px)] pb-[clamp(48px,5vw,76px)]">
         <div className="mx-auto max-w-[1120px] px-6 sm:px-10">
           <Reveal>
             <p className="text-[clamp(10px,0.8vw,11px)] font-semibold tracking-[0.26em] text-zest uppercase">
               {intro.eyebrow}
             </p>
-            <h1 className="mt-3 text-[clamp(54px,11.8vw,170px)] leading-[0.94] font-normal tracking-[-0.025em] text-heath">
+            <h1 className="mt-3 text-[clamp(54px,11.8vw,170px)] leading-[0.94] font-light tracking-[-0.035em] text-heath">
               {intro.heading}
             </h1>
             <p className="mt-5 max-w-[540px] text-[clamp(14px,1.15vw,16px)] leading-[1.68] text-heath/75">
@@ -276,6 +274,12 @@ export function MenuPageClient({
                 </button>
               ))}
             </nav>
+
+            {intro.note ? (
+              <p className="mt-6 text-[12px] text-heath/80">
+                <span className="bg-zest/20 px-1.5 py-0.5">{intro.note}</span>
+              </p>
+            ) : null}
           </Reveal>
         </div>
       </section>
@@ -318,7 +322,7 @@ export function MenuPageClient({
                   <div
                     key={dish.name}
                     onClick={() => handleDishTap(cat.id, dish.name)}
-                    className={`group relative -mx-3 cursor-pointer rounded-[10px] px-3 py-3.5 transition-colors duration-300 ${rowHoverClass}`}
+                    className={`group relative -mx-3 cursor-pointer px-3 py-3.5 transition-colors duration-300 ${rowHoverClass}`}
                   >
                     <div className="flex items-baseline justify-between gap-4">
                       <span
@@ -397,7 +401,7 @@ export function MenuPageClient({
       {/* ================= 08. BOTTOM RESERVATION BAR ================= */}
       <section
         aria-labelledby="menu-reservation-title"
-        className="border-t border-serenade/15 bg-heath py-[clamp(56px,6vw,84px)] text-serenade"
+        className="bg-heath py-[clamp(56px,6vw,84px)] text-serenade"
       >
         <div className="mx-auto max-w-[880px] px-6 sm:px-10">
           <Reveal>
@@ -478,7 +482,7 @@ export function MenuPageClient({
 
                 <button
                   type="submit"
-                  className="group inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-zest px-6 text-[11px] font-semibold tracking-[0.16em] text-heath uppercase transition-colors duration-300 hover:bg-serenade cursor-pointer"
+                  className="group inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full border border-heath bg-zest px-6 text-[11px] font-semibold tracking-[0.16em] text-heath uppercase transition-colors duration-300 hover:bg-serenade cursor-pointer"
                 >
                   <span>{reservationCopy.ctaLabel || 'Book a table'}</span>
                   <svg

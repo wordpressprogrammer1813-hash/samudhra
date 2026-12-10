@@ -25,12 +25,12 @@ export function SiteFooter({
             ) : (
               <span className="text-xl font-medium tracking-wide text-heath">Samudhra</span>
             )}
-            <p className="max-w-65 text-[17px] text-heath/78">{tagline}</p>
+            <p className="max-w-65 text-[16px] italic leading-[1.5] text-heath/78">{tagline}</p>
           </div>
 
           {columns.map((column) => (
             <div key={column.heading}>
-              <p className="mb-3.5 text-[13px] font-semibold tracking-[0.22em] text-korma uppercase">
+              <p className="mb-3.5 text-[10px] font-semibold tracking-[0.26em] text-korma uppercase">
                 {column.heading}
               </p>
               <div className="flex flex-col">

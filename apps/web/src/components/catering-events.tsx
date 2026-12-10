@@ -86,14 +86,28 @@ export function CateringEvents({
         }
       />
 
-      <div className="relative z-10 mx-auto max-w-[1240px] px-6 sm:px-10 lg:px-14">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="relative z-10 mx-auto max-w-[1210px] px-5">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-12 left-1/2 -z-10 h-[360px] w-screen -translate-x-1/2 mix-blend-screen opacity-[0.14] sm:h-[440px]"
+          style={{
+            backgroundImage: `url(${HERO_GLINT_URL})`,
+            backgroundRepeat: 'repeat',
+            backgroundPosition: 'center',
+            backgroundSize: HERO_GLINT_SIZE,
+            WebkitMaskImage:
+              'radial-gradient(ellipse 75% 75% at 55% 60%, #000 30%, transparent 100%)',
+            maskImage:
+              'radial-gradient(ellipse 75% 75% at 55% 60%, #000 30%, transparent 100%)',
+          }}
+        />
+        <div className="grid grid-cols-1 items-end gap-[clamp(32px,4vw,64px)] lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
           {/* ================= LEFT COLUMN: Display Heading & Description ================= */}
           {hasIntro ? (
-            <Reveal className="lg:col-span-5">
+            <Reveal>
               <div className="flex flex-col items-start gap-3.5">
                 {eyebrow ? (
-                  <span className="text-[11px] font-semibold tracking-[0.24em] text-zest uppercase">
+                  <span className="text-[clamp(10px,0.9vw,11px)] font-semibold tracking-[0.24em] text-zest uppercase">
                     {eyebrow}
                   </span>
                 ) : null}
@@ -101,7 +115,7 @@ export function CateringEvents({
                 {headingLines.length > 0 ? (
                   <h2
                     id="catering-title"
-                    className="text-[clamp(36px,4vw,56px)] leading-[1.04] font-normal tracking-[-0.02em] text-serenade"
+                    className="text-[clamp(36px,4.4vw,64px)] leading-none font-normal tracking-[-0.01em] text-serenade"
                   >
                     {headingLines.map((line, i) => (
                       <span key={i}>
@@ -113,7 +127,7 @@ export function CateringEvents({
                 ) : null}
 
                 {description ? (
-                  <p className="max-w-[300px] text-[13px] xl:text-[14px] leading-[1.7] font-normal text-serenade/75">
+                  <p className="max-w-[300px] text-[clamp(14px,1.1vw,15px)] leading-[1.8] font-normal text-serenade/78">
                     {description}
                   </p>
                 ) : null}
@@ -123,7 +137,7 @@ export function CateringEvents({
 
           {/* ================= RIGHT COLUMN: Staggered Circular Overlapping Cards ================= */}
           {activeCards.length > 0 ? (
-          <div className="grid grid-cols-1 items-end gap-24 pt-20 sm:grid-cols-2 sm:gap-7 sm:pt-24 lg:col-span-7 lg:gap-9">
+          <div className="grid grid-cols-1 items-end justify-items-center gap-24 pt-20 sm:grid-cols-[repeat(2,minmax(0,352px))] sm:justify-end sm:gap-7 sm:pt-24 lg:gap-9">
             {activeCards.map((card, index) => {
               const isStaggered = index % 2 === 1;
               const isInquiryTrigger =
@@ -134,32 +148,34 @@ export function CateringEvents({
                 <>
                   {/* Overlapping Top Circular Image */}
                   <div
-                    className={`absolute left-1/2 aspect-square -translate-x-1/2 overflow-hidden rounded-full shadow-[0_0_0_4px_#FFF8ED,0_0_0_6px_#4D0F10,0_16px_28px_-10px_rgba(0,0,0,0.55)] transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-1/2 group-hover:scale-[1.04] group-hover:rotate-[-6deg] ${
+                    className={`absolute left-1/2 aspect-square -translate-x-1/2 overflow-hidden rounded-full border-[6px] border-heath bg-serenade p-[4px] transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-1/2 group-hover:scale-[1.04] group-hover:rotate-[-6deg] ${
                       isStaggered
-                        ? '-top-[100px] w-[200px] sm:-top-[115px] sm:w-[230px]'
-                        : '-top-[98px] w-[196px] sm:-top-[112px] sm:w-[226px]'
+                        ? '-top-[94px] w-[188px] sm:-top-[106px] sm:w-[212px]'
+                        : '-top-[102px] w-[204px] sm:-top-[116px] sm:w-[232px]'
                     }`}
                   >
-                    <ImageWithFallback
-                      src={card.image}
-                      alt={card.titleLine1}
-                      loading="lazy"
-                      className="size-full object-cover"
-                    />
+                    <div className="size-full overflow-hidden rounded-full">
+                      <ImageWithFallback
+                        src={card.image}
+                        alt={card.titleLine1}
+                        loading="lazy"
+                        className="size-full object-cover"
+                      />
+                    </div>
                   </div>
 
                   {/* Title & Subtitle */}
                   {card.titleLine1 || card.titleLine2 || card.subtitle ? (
-                    <div className="flex flex-col items-start gap-1.5 pt-1">
+                    <div className="flex flex-col items-start gap-3 pt-1">
                       {card.titleLine1 || card.titleLine2 ? (
-                        <h3 className="text-[34px] lg:text-[42px] leading-[1.02] font-normal tracking-[-0.01em] text-heath uppercase">
+                        <h3 className="text-[clamp(34px,3.6vw,56px)] leading-[0.92] font-medium tracking-[-0.02em] text-heath uppercase">
                           {card.titleLine1}
                           {card.titleLine1 && card.titleLine2 ? <br /> : null}
                           {card.titleLine2}
                         </h3>
                       ) : null}
                       {card.subtitle ? (
-                        <p className="text-[12.5px] lg:text-[13.5px] leading-normal font-normal text-heath/75">
+                        <p className="text-[clamp(13px,1.15vw,16px)] leading-normal font-normal text-heath/75">
                           {card.subtitle}
                         </p>
                       ) : null}
@@ -170,7 +186,7 @@ export function CateringEvents({
                   {card.ctaLabel ? (
                     <div className="mt-4 flex w-full flex-col gap-4">
                       <div className="h-px w-full bg-heath/15" />
-                      <div className="flex w-full items-center justify-between text-[11px] font-semibold tracking-[0.18em] text-heath uppercase">
+                      <div className="flex w-full items-center justify-between text-[clamp(11px,1vw,13px)] font-medium tracking-[0.16em] text-heath uppercase">
                         <span>{card.ctaLabel}</span>
                         <svg
                           viewBox="0 0 24 24"
@@ -187,15 +203,17 @@ export function CateringEvents({
                 </>
               );
 
-              const cardClasses = `group relative flex w-full flex-col justify-between gap-5 rounded-[22px] bg-serenade px-7 pb-7 text-left text-heath no-underline shadow-[0_20px_45px_-15px_rgba(0,0,0,0.5)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2 sm:px-8 sm:pb-8 ${
-                isStaggered ? 'pt-[122px] sm:pt-[140px]' : 'pt-[132px] sm:pt-[155px]'
+              const cardClasses = `group relative flex w-full flex-col justify-between gap-5 rounded-[22px] bg-serenade px-7 text-left text-heath no-underline transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2 sm:px-8 ${
+                isStaggered
+                  ? 'pt-[134px] pb-7 sm:pt-[148px] sm:pb-8'
+                  : 'pt-[154px] pb-10 sm:pt-[176px] sm:pb-12 sm:min-h-[400px]'
               }`;
 
               return (
                 <ScrollParallax
                   key={index}
                   speed={isStaggered ? 8 : -8}
-                  className={`w-full ${isStaggered ? 'sm:mt-8' : ''}`}
+                  className={`w-full max-w-[352px] ${isStaggered ? 'sm:mt-8' : ''}`}
                 >
                   <Reveal delay={80 + index * 100} className="w-full">
                     {isInquiryTrigger ? (

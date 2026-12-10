@@ -51,28 +51,28 @@ export function DiningLounge({
         />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-14">
+      <div className="relative z-10 mx-auto max-w-[1210px] px-5">
         {/* Section Header (No bottom border — matches screenshot design) */}
         {hasHeader ? (
           <Reveal>
             <div className="mb-8 flex flex-col justify-between gap-4 md:mb-12 md:flex-row md:items-end">
               <div className="flex flex-col gap-2.5">
                 {eyebrow ? (
-                  <span className="text-[11px] xl:text-[12px] font-semibold tracking-[0.24em] text-zest uppercase">
+                  <span className="text-[clamp(10px,0.9vw,11px)] font-semibold tracking-[0.24em] text-zest uppercase">
                     {eyebrow}
                   </span>
                 ) : null}
                 {heading ? (
                   <h2
                     id="dining-title"
-                    className="text-[clamp(42px,4.8vw,70px)] leading-[0.94] font-normal tracking-[-0.02em] text-heath"
+                    className="text-[clamp(36px,4.4vw,64px)] leading-none font-normal tracking-[-0.01em] text-heath"
                   >
                     {heading}
                   </h2>
                 ) : null}
               </div>
               {intro ? (
-                <p className="max-w-[340px] text-[13px] xl:text-[14px] leading-[1.65] font-normal text-heath/80 md:text-right">
+                <p className="max-w-[340px] text-left text-[clamp(13px,1vw,14px)] leading-[1.7] font-normal text-heath/78">
                   {intro}
                 </p>
               ) : null}
@@ -87,16 +87,16 @@ export function DiningLounge({
               <Reveal key={idx} delay={idx * 110}>
                 <a
                   href={row.href || '#'}
-                  className="group grid grid-cols-[100px_1fr_44px] items-center gap-4 py-5 no-underline transition-colors duration-400 hover:bg-heath/[0.03] sm:grid-cols-[150px_1fr_52px] sm:gap-6 md:grid-cols-[200px_minmax(0,1fr)_minmax(0,1.8fr)_56px] md:gap-8 md:py-6 lg:grid-cols-[210px_minmax(0,1fr)_minmax(0,2fr)_60px]"
+                  className="group grid grid-cols-[96px_1fr_44px] items-center gap-4 py-[18px] no-underline transition-colors duration-400 hover:bg-zest/[0.07] sm:grid-cols-[140px_1fr_52px] sm:gap-6 md:grid-cols-[200px_minmax(0,1.1fr)_minmax(0,2fr)_60px] md:gap-7"
                 >
                   {/* Column 1: Thumbnail */}
                   {row.image ? (
-                    <div className="aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-heath/10 shadow-[0_12px_24px_-10px_rgba(77,15,16,0.3)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:shadow-[0_16px_30px_-10px_rgba(77,15,16,0.4)]">
+                    <div className="h-[80px] w-full overflow-hidden rounded-[12px] bg-heath/10 transition-[height] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] md:h-[110px] md:group-hover:h-[130px]">
                       <ImageWithFallback
                         src={row.image}
                         alt={row.title}
                         loading="lazy"
-                        className="size-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                        className="size-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08]"
                       />
                     </div>
                   ) : (
@@ -104,20 +104,20 @@ export function DiningLounge({
                   )}
 
                   {/* Column 2: Caption (Visible on md and above) */}
-                  <p className="hidden text-[13px] xl:text-[14px] leading-[1.6] font-normal text-heath/75 md:block md:max-w-[230px]">
+                  <p className="hidden text-[clamp(12px,0.95vw,13px)] leading-[1.6] font-normal text-heath/78 md:block md:max-w-[230px]">
                     {row.description}
                   </p>
 
                   {/* Column 3: Big Display Title */}
                   <div className="flex flex-col justify-center">
                     {row.title ? (
-                      <h3 className="max-w-[320px] text-[clamp(28px,3.6vw,52px)] leading-[1.02] font-normal tracking-[-0.01em] text-heath transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2">
+                      <h3 className="text-[clamp(32px,4.2vw,64px)] leading-none font-normal tracking-[-0.01em] text-heath transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2">
                         {row.title}
                       </h3>
                     ) : null}
                     {/* Mobile-only short description fallback */}
                     {row.description ? (
-                      <p className="mt-1 text-[12px] leading-snug text-heath/70 md:hidden">
+                      <p className="mt-1 text-[clamp(12px,0.95vw,13px)] leading-snug text-heath/70 md:hidden">
                         {row.description}
                       </p>
                     ) : null}

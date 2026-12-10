@@ -12,7 +12,6 @@ import type {
   AboutFaqItemContent,
   AboutHeroContent,
   AboutReadyContent,
-  AboutStatContent,
   AboutStoryContent,
   AboutTeamContent,
   AboutTeamMemberContent,
@@ -110,29 +109,8 @@ export function AboutStoryForm({
   content: AboutStoryContent;
   media: MediaItem[];
 }) {
-  const { draft, setDraft, setField, dirty, pending, handleSave, handleDiscard } =
+  const { draft, setField, dirty, pending, handleSave, handleDiscard } =
     useSectionFormState(pageId, sectionId, content);
-
-  function setStat(index: number, patch: Partial<AboutStatContent>) {
-    setDraft((prev) => ({
-      ...prev,
-      stats: prev.stats.map((s, i) => (i === index ? { ...s, ...patch } : s)),
-    }));
-  }
-
-  function addStat() {
-    setDraft((prev) => ({
-      ...prev,
-      stats: [...prev.stats, { value: '', accent: '', label: '' }],
-    }));
-  }
-
-  function removeStat(index: number) {
-    setDraft((prev) => ({
-      ...prev,
-      stats: prev.stats.filter((_, i) => i !== index),
-    }));
-  }
 
   return (
     <div className="pb-24">
@@ -171,75 +149,6 @@ export function AboutStoryForm({
               onChange={(v) => setField('phone', v)}
             />
           </div>
-        </div>
-      </div>
-
-      <div className="mt-8 border-t border-heath/15 pt-6">
-        <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <CustomizeTextField
-            label="Stats Eyebrow"
-            value={draft.statsEyebrow}
-            onChange={(v) => setField('statsEyebrow', v)}
-          />
-          <CustomizeTextField
-            label="Stats Heading"
-            value={draft.statsHeading}
-            onChange={(v) => setField('statsHeading', v)}
-          />
-        </div>
-
-        <div className="mb-3 flex items-center justify-between">
-          <span className="text-xs font-medium tracking-[0.2em] text-heath/60 uppercase">
-            Counters ({draft.stats.length})
-          </span>
-          <button
-            type="button"
-            onClick={addStat}
-            className="rounded-full border border-heath/30 px-4 py-1.5 text-[11px] font-medium tracking-[0.16em] text-heath uppercase transition-colors hover:bg-heath hover:text-serenade"
-          >
-            + Add counter
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {draft.stats.map((stat, index) => (
-            <div key={index} className="rounded-[3px] border border-heath/15 p-4">
-              <div className="mb-3 flex items-center justify-between">
-                <span className="text-xs font-medium tracking-[0.2em] text-heath/50 uppercase">
-                  Counter {index + 1}
-                </span>
-                {draft.stats.length > 1 ? (
-                  <button
-                    type="button"
-                    onClick={() => removeStat(index)}
-                    className="text-xs font-medium tracking-[0.12em] text-korma uppercase hover:text-heath"
-                  >
-                    Remove
-                  </button>
-                ) : null}
-              </div>
-              <div className="flex flex-col gap-3">
-                <div className="grid grid-cols-[1fr_90px] gap-3">
-                  <CustomizeTextField
-                    label="Value"
-                    value={stat.value}
-                    multiline
-                    onChange={(v) => setStat(index, { value: v })}
-                  />
-                  <CustomizeTextField
-                    label="Accent (+)"
-                    value={stat.accent}
-                    onChange={(v) => setStat(index, { accent: v })}
-                  />
-                </div>
-                <CustomizeTextField
-                  label="Label"
-                  value={stat.label}
-                  onChange={(v) => setStat(index, { label: v })}
-                />
-              </div>
-            </div>
-          ))}
         </div>
       </div>
 

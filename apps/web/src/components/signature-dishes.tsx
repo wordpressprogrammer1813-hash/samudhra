@@ -31,7 +31,7 @@ function DishImage({
         </div>
       ) : null}
 
-      <div className="absolute inset-[16.5%] overflow-hidden rounded-full bg-heath/5 shadow-[0_0_0_7px_#fff,0_30px_50px_-18px_rgba(77,15,16,0.55)] transition-transform duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]">
+      <div className="absolute inset-[16.5%] overflow-hidden rounded-full bg-heath/5 transition-transform duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]">
         {hasPhoto ? (
           // eslint-disable-next-line @next/next/no-img-element -- arbitrary storage URL, not a next/image case yet
           <img src={card.image} alt={card.title} loading="lazy" className="h-full w-full object-cover" />
@@ -66,24 +66,38 @@ export function SignatureDishes({
       <Reveal>
         <div className="mb-[clamp(56px,6vw,88px)] flex flex-col items-center gap-[18px] px-5 text-center">
           {eyebrow ? (
-            <p className="flex items-center gap-4 text-[11px] font-semibold tracking-[0.32em] text-zest uppercase">
+            <p className="flex items-center gap-4 text-[clamp(10px,0.9vw,11px)] font-semibold tracking-[0.32em] text-zest uppercase">
               <span className="h-px w-10 bg-zest" />
               {eyebrow}
               <span className="h-px w-10 bg-zest" />
             </p>
           ) : null}
           {heading ? (
-            <h2 className="text-[clamp(36px,5vw,76px)] leading-none font-normal tracking-[-0.01em]">
+            <h2 className="text-[clamp(38px,5vw,76px)] leading-none font-normal tracking-[-0.01em]">
               {heading}
             </h2>
           ) : null}
           {body ? (
-            <p className="max-w-[520px] text-[16px] leading-[1.75] text-heath/78">{body}</p>
+            <p className="max-w-[520px] text-[clamp(14px,1.2vw,16px)] leading-[1.75] text-heath/78">{body}</p>
           ) : null}
         </div>
       </Reveal>
 
-      <div className="mx-auto grid max-w-[1320px] gap-[clamp(32px,3vw,48px)] px-[clamp(20px,4vw,56px)] [grid-template-columns:repeat(auto-fit,minmax(240px,1fr))]">
+      <div className="relative mx-auto grid max-w-[1210px] gap-[clamp(32px,3vw,48px)] px-5 [grid-template-columns:repeat(auto-fit,minmax(240px,1fr))]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[300px] w-screen -translate-x-1/2 -translate-y-1/2 opacity-[0.13] sm:h-[440px]"
+          style={{
+            backgroundImage: "url('/images/diamond-pattern.png')",
+            backgroundRepeat: 'repeat-x',
+            backgroundPosition: 'center',
+            backgroundSize: 'auto 100%',
+            WebkitMaskImage:
+              'linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent)',
+            maskImage:
+              'linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent)',
+          }}
+        />
         {cards.map((card, index) => (
           <Reveal key={index} delay={index * 120}>
             <a
@@ -95,16 +109,16 @@ export function SignatureDishes({
                 <span className="text-[15px] text-zest italic">{card.numeral}</span>
               ) : null}
               {card.title ? (
-                <h3 className="text-[clamp(28px,2.4vw,36px)] leading-[1.1] font-normal">
+                <h3 className="text-[clamp(24px,2.4vw,36px)] leading-[1.1] font-normal">
                   {card.title}
                 </h3>
               ) : null}
               {card.description ? (
-                <p className="max-w-[280px] text-[14px] leading-[1.6] text-heath/78">
+                <p className="max-w-[280px] text-[clamp(13px,1vw,14px)] leading-[1.6] text-heath/78">
                   {card.description}
                 </p>
               ) : null}
-              <span className="inline-flex items-center gap-3 border-b border-zest pb-1.5 text-[11px] font-semibold tracking-[0.24em] uppercase">
+              <span className="inline-flex items-center gap-3 border-b border-zest pb-1.5 text-[clamp(10px,0.9vw,11px)] font-semibold tracking-[0.24em] uppercase">
                 {card.linkLabel || 'View menu'}
                 <svg
                   viewBox="0 0 24 24"
@@ -126,7 +140,7 @@ export function SignatureDishes({
           <div className="mt-[clamp(56px,6vw,80px)] flex justify-center">
             <a
               href={ctaHref || '#contact'}
-              className="btn-inset inline-flex min-h-[52px] items-center justify-center rounded-full border border-heath bg-heath px-8 text-[12px] font-medium tracking-[0.2em] text-serenade uppercase transition-colors duration-300 hover:bg-serenade hover:text-heath"
+              className="btn-inset inline-flex min-h-[52px] items-center justify-center rounded-full border border-heath bg-heath px-[30px] text-[12px] font-medium tracking-[0.2em] text-serenade uppercase transition-colors duration-300 hover:bg-serenade hover:text-heath"
             >
               {ctaLabel}
             </a>

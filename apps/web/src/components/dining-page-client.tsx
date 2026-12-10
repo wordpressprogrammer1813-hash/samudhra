@@ -306,20 +306,20 @@ export function DiningPageClient({
 
       {/* ================= 02. INTRO SAFFRON BANNER ================= */}
       <section className="relative overflow-hidden border-t border-b border-heath/15 bg-zest py-[clamp(64px,7vw,100px)] text-center text-heath">
-        {/* Animated Left & Right Corner Mandalas */}
+        {/* Animated Left-Top & Right-Bottom Corner Mandalas */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/about-mandala.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 -left-[170px] size-[340px] -translate-y-1/2 animate-[spin_65s_linear_infinite] opacity-[0.28] select-none motion-reduce:animate-none sm:-left-[200px] sm:size-[400px] lg:-left-[220px] lg:size-[440px]"
+          className="pointer-events-none absolute -top-[145px] -left-[145px] size-[340px] animate-[spin_65s_linear_infinite] opacity-[0.26] select-none motion-reduce:animate-none sm:-top-[170px] sm:-left-[170px] sm:size-[400px] lg:-top-[190px] lg:-left-[190px] lg:size-[440px]"
         />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/about-mandala.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 -right-[170px] size-[340px] -translate-y-1/2 animate-[spin_65s_linear_infinite_reverse] opacity-[0.28] select-none motion-reduce:animate-none sm:-right-[200px] sm:size-[400px] lg:-right-[220px] lg:size-[440px]"
+          className="pointer-events-none absolute -right-[145px] -bottom-[145px] size-[340px] animate-[spin_65s_linear_infinite_reverse] opacity-[0.26] select-none motion-reduce:animate-none sm:-right-[170px] sm:-bottom-[170px] sm:size-[400px] lg:-right-[190px] lg:-bottom-[190px] lg:size-[440px]"
         />
 
         <div className="relative z-10 mx-auto max-w-[920px] px-6">
@@ -371,33 +371,33 @@ export function DiningPageClient({
         ) : null;
 
         const textEl = (
-          <div className="relative flex w-full items-center justify-center overflow-hidden bg-serenade px-8 py-16 text-center sm:px-14 lg:px-16">
-            {/* Animated outer-edge mandala matching Figma (right edge when image is left, left edge when image is right) */}
+          <div className="relative flex w-full items-center justify-center overflow-hidden bg-serenade px-[clamp(24px,6vw,100px)] py-[clamp(48px,5.5vw,80px)] text-center">
+            {/* Animated bottom-corner mandala (right-bottom when text is right, left-bottom when text is left) */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/about-mandala-gold.svg"
               alt=""
               aria-hidden="true"
-              className={`pointer-events-none absolute top-1/2 size-[320px] -translate-y-1/2 opacity-[0.32] select-none motion-reduce:animate-none sm:size-[380px] lg:size-[420px] ${
+              className={`pointer-events-none absolute size-[320px] opacity-[0.28] select-none motion-reduce:animate-none sm:size-[380px] lg:size-[420px] ${
                 room.imageSide === 'left'
-                  ? '-right-[160px] animate-[spin_65s_linear_infinite] sm:-right-[190px] lg:-right-[210px]'
-                  : '-left-[160px] animate-[spin_65s_linear_infinite_reverse] sm:-left-[190px] lg:-left-[210px]'
+                  ? '-right-[135px] -bottom-[135px] animate-[spin_65s_linear_infinite] sm:-right-[160px] sm:-bottom-[160px] lg:-right-[180px] lg:-bottom-[180px]'
+                  : '-bottom-[135px] -left-[135px] animate-[spin_65s_linear_infinite_reverse] sm:-bottom-[160px] sm:-left-[160px] lg:-bottom-[180px] lg:-left-[180px]'
               }`}
             />
-            <Reveal className="relative z-10 flex max-w-[440px] flex-col items-center">
-              <h2 className="text-[clamp(28px,3vw,42px)] font-normal tracking-[0.12em] text-heath uppercase">
+            <Reveal className="relative z-10 flex w-full flex-col items-center text-center">
+              <h2 className="text-[clamp(28px,3vw,42px)] font-normal tracking-normal text-heath capitalize">
                 {room.title}
               </h2>
-              <p className="mt-2.5 text-[clamp(10px,0.8vw,11px)] font-semibold tracking-[0.22em] text-korma uppercase">
+              <p className="mt-6 text-[clamp(10px,0.8vw,11px)] font-semibold tracking-[0.22em] text-heath uppercase sm:mt-8">
                 {room.meta}
               </p>
-              <p className="mt-5 text-[clamp(15px,1.5vw,21px)] leading-[1.6] text-heath/80">
+              <p className="mt-7 max-w-[540px] text-[clamp(15px,1.5vw,21px)] leading-[1.6] text-heath/80 sm:mt-10">
                 {room.description}
               </p>
               <button
                 type="button"
                 onClick={() => setInquiryOpen(true)}
-                className="mt-7 inline-flex min-h-[38px] items-center justify-center rounded-full border border-heath/45 px-6 text-[10px] font-semibold tracking-[0.18em] text-heath uppercase transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
+                className="mt-9 inline-flex min-h-[38px] items-center justify-center rounded-full border border-heath/45 px-6 text-[10px] font-semibold tracking-[0.18em] text-heath uppercase transition-colors hover:bg-heath hover:text-serenade sm:mt-11 cursor-pointer"
               >
                 {room.ctaLabel}
               </button>
@@ -461,32 +461,32 @@ export function DiningPageClient({
 
         <Reveal className="relative z-10">
           <div className="mx-auto max-w-[750px] bg-serenade p-4 shadow-2xl">
-            <div className="flex flex-col items-center border border-heath/20 px-6 py-10 text-center sm:px-10">
+            <div className="flex flex-col items-center border border-zest px-6 py-12 text-center sm:px-10 sm:py-14">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/footer-mark.png" alt="" className="h-8 w-auto object-contain" />
-              <p className="mt-4 flex items-center gap-3 text-[9.5px] font-semibold tracking-[0.26em] text-korma uppercase">
-                <span className="h-px w-6 bg-zest" />
+              <img src="/images/footer-mark.png" alt="" className="h-11 w-auto object-contain" />
+              <p className="mt-6 flex items-center gap-5 text-[clamp(10px,0.9vw,11px)] font-semibold tracking-[0.26em] text-korma uppercase">
+                <span className="h-px w-12 bg-zest sm:w-20" />
                 {regulars.eyebrow}
-                <span className="h-px w-6 bg-zest" />
+                <span className="h-px w-12 bg-zest sm:w-20" />
               </p>
-              <h2 className="mt-2 text-[clamp(28px,3.4vw,48px)] leading-[1.1] font-normal text-heath">
+              <h2 className="mt-5 text-[clamp(28px,3.4vw,48px)] leading-[1.1] font-normal text-heath">
                 {regulars.headingNormal}{' '}
                 {regulars.headingAccent ? (
                   <span className="text-zest">{regulars.headingAccent}</span>
                 ) : null}
               </h2>
-              <p className="mt-3 max-w-[420px] text-[clamp(14px,1.25vw,18px)] leading-[1.65] text-heath/75">
+              <p className="mt-5 max-w-[500px] text-[clamp(14px,1.2vw,16px)] leading-[1.65] text-heath/75">
                 {regulars.description}
               </p>
 
               {signupDone ? (
-                <p className="mt-6 text-[12px] font-medium text-korma">
+                <p className="mt-8 text-[12px] font-medium text-korma">
                   Thank you for joining Samudhra Regulars.
                 </p>
               ) : signupOpen ? (
                 <form
                   onSubmit={handleSignup}
-                  className="mt-6 flex w-full max-w-[320px] items-center gap-2"
+                  className="mt-8 flex w-full max-w-[320px] items-center gap-2"
                 >
                   <input
                     type="email"
@@ -498,7 +498,7 @@ export function DiningPageClient({
                   />
                   <button
                     type="submit"
-                    className="inline-flex min-h-[34px] items-center rounded-full bg-heath px-4 text-[10px] font-semibold tracking-[0.16em] text-serenade uppercase hover:bg-zest hover:text-heath cursor-pointer"
+                    className="btn-inset inline-flex min-h-[34px] items-center rounded-full border border-heath bg-heath px-4 text-[10px] font-semibold tracking-[0.16em] text-serenade uppercase hover:bg-zest hover:text-heath cursor-pointer"
                   >
                     Join
                   </button>
@@ -507,7 +507,7 @@ export function DiningPageClient({
                 <button
                   type="button"
                   onClick={() => setSignupOpen(true)}
-                  className="mt-6 inline-flex min-h-[36px] items-center justify-center rounded-full border border-heath/40 px-6 text-[10px] font-semibold tracking-[0.2em] text-heath uppercase transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
+                  className="mt-9 inline-flex min-h-[40px] items-center justify-center rounded-full border border-heath/60 px-7 text-[10px] font-semibold tracking-[0.2em] text-heath uppercase transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
                 >
                   {regulars.ctaLabel || 'Sign Up'}
                 </button>
@@ -521,28 +521,18 @@ export function DiningPageClient({
       <section
         id="gallery"
         aria-label="Photo Gallery"
-        className="relative scroll-mt-20 overflow-hidden bg-serenade py-12"
+        className="relative scroll-mt-20 overflow-hidden bg-zest py-12"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-1/2 h-44 -translate-y-1/2 opacity-20"
-          style={{
-            backgroundImage: "url('/images/diamond-pattern.png')",
-            backgroundRepeat: 'repeat-x',
-            backgroundSize: '260px auto',
-          }}
-        />
-
         <div className="relative z-10 w-full">
           <DiningGallerySwiper swiperRef={gallerySwiperRef} images={gallery} />
 
-          {/* Left / Right Arrows positioned below the bottom-left and bottom-right corners of center slide */}
-          <div className="mx-auto mt-4 flex w-[82%] items-center justify-between md:w-[63%] xl:w-[56%]">
+          {/* Left / Right Arrows positioned wide below the slider */}
+          <div className="mx-auto mt-6 flex w-full max-w-[1210px] items-center justify-between px-5">
             <button
               type="button"
               onClick={() => gallerySwiperRef.current?.slidePrev()}
               aria-label="Previous photo"
-              className="grid size-9 place-items-center rounded-full border border-heath/25 bg-serenade text-heath transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
+              className="grid size-10 place-items-center rounded-full border border-heath/35 bg-transparent text-heath transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
             >
               ←
             </button>
@@ -551,7 +541,7 @@ export function DiningPageClient({
               type="button"
               onClick={() => gallerySwiperRef.current?.slideNext()}
               aria-label="Next photo"
-              className="grid size-9 place-items-center rounded-full border border-heath/25 bg-serenade text-heath transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
+              className="grid size-10 place-items-center rounded-full border border-heath/35 bg-transparent text-heath transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
             >
               →
             </button>
@@ -577,86 +567,92 @@ export function DiningPageClient({
           className="pointer-events-none absolute -right-[160px] -bottom-[160px] size-[320px] animate-[spin_65s_linear_infinite_reverse] opacity-[0.32] select-none motion-reduce:animate-none sm:-right-[210px] sm:-bottom-[210px] sm:size-[420px]"
         />
 
-        <div className="relative z-10 mx-auto max-w-[460px] px-6">
+        <div className="relative z-10 mx-auto max-w-[920px] px-5">
           <Reveal>
-            <h2 className="text-[clamp(28px,3.1vw,44px)] font-normal tracking-[0.14em] uppercase">
+            <h2 className="text-[clamp(28px,3.1vw,44px)] font-normal tracking-normal capitalize">
               {contact.heading}
             </h2>
 
-            <p className="mt-4 text-[clamp(20px,1.8vw,26px)] font-normal text-heath">
-              {contact.locationsLabel}
-            </p>
-
-            <div className="mt-3 flex items-center justify-center gap-4 text-[clamp(14px,1.25vw,18px)] font-medium text-korma underline underline-offset-4">
-              {contact.instagramUrl ? (
-                <a href={sanitizeHref(contact.instagramUrl)} target="_blank" rel="noopener noreferrer">
-                  Instagram
-                </a>
-              ) : null}
-              {contact.facebookUrl ? (
-                <a href={sanitizeHref(contact.facebookUrl)} target="_blank" rel="noopener noreferrer">
-                  Facebook
-                </a>
-              ) : null}
-            </div>
-
-            <div className="mt-5 space-y-1 text-[clamp(14px,1.25vw,18px)] text-heath/80">
-              <p className="font-medium text-heath">{contact.brandName}</p>
-              <p>{contact.address}</p>
-              <p>{contact.phone}</p>
-            </div>
-
-            {contact.inquiriesLabel ? (
-              <div className="mt-6">
-                <p className="text-[clamp(14px,1.25vw,18px)] text-heath/75">
-                  {contact.inquiriesLabel}
+            <div className="mt-10 grid grid-cols-1 items-start gap-12 md:grid-cols-2 md:gap-16">
+              {/* Left Column: Location Details & Inquiries */}
+              <div className="flex flex-col items-center text-center">
+                <p className="text-[clamp(20px,1.8vw,26px)] font-normal text-heath">
+                  {contact.locationsLabel}
                 </p>
-                <Link
-                  href={sanitizeHref(contact.inquiriesHref, '/contact')}
-                  className="mt-2 inline-flex min-h-[34px] items-center justify-center rounded-full border border-heath/35 px-6 text-[9.5px] font-semibold tracking-[0.18em] uppercase transition-colors hover:bg-heath hover:text-serenade"
-                >
-                  Click Here
-                </Link>
-              </div>
-            ) : null}
 
-            {contact.privateDiningLabel ? (
-              <div className="mt-5">
-                <p className="text-[clamp(14px,1.25vw,18px)] text-heath/75">
-                  {contact.privateDiningLabel}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setInquiryOpen(true)}
-                  className="mt-2 inline-flex min-h-[34px] items-center justify-center rounded-full border border-heath/35 px-6 text-[9.5px] font-semibold tracking-[0.18em] uppercase transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
-                >
-                  Click Here
-                </button>
-              </div>
-            ) : null}
+                <div className="mt-3 flex items-center justify-center gap-4 text-[clamp(14px,1.25vw,18px)] font-medium text-korma underline underline-offset-4">
+                  {contact.instagramUrl ? (
+                    <a href={sanitizeHref(contact.instagramUrl)} target="_blank" rel="noopener noreferrer">
+                      Instagram
+                    </a>
+                  ) : null}
+                  {contact.facebookUrl ? (
+                    <a href={sanitizeHref(contact.facebookUrl)} target="_blank" rel="noopener noreferrer">
+                      Facebook
+                    </a>
+                  ) : null}
+                </div>
 
-            {/* Opening Hours Table */}
-            <div className="mt-10">
-              <h3 className="text-[clamp(18px,1.5vw,22px)] font-normal text-heath">
-                {contact.hoursHeading}
-              </h3>
-              <div className="mt-4 divide-y divide-heath/15 border-t border-b border-heath/15 text-[clamp(14px,1.25vw,18px)]">
-                {contact.hours.map((item, idx) => (
-                  <div key={`${item.day}-${idx}`} className="flex items-center justify-between py-2.5">
-                    <span className="text-heath/85">{item.day}</span>
-                    <span className="text-korma">{item.hours}</span>
+                <div className="mt-5 space-y-1 text-[clamp(14px,1.25vw,18px)] text-heath/80">
+                  <p className="font-medium text-heath">{contact.brandName}</p>
+                  <p>{contact.address}</p>
+                  <p>{contact.phone}</p>
+                </div>
+
+                {contact.inquiriesLabel ? (
+                  <div className="mt-6">
+                    <p className="text-[clamp(14px,1.25vw,18px)] text-heath/75">
+                      {contact.inquiriesLabel}
+                    </p>
+                    <Link
+                      href={sanitizeHref(contact.inquiriesHref, '/contact')}
+                      className="mt-2 inline-flex min-h-[34px] items-center justify-center rounded-full border border-heath/35 px-6 text-[9.5px] font-semibold tracking-[0.18em] uppercase transition-colors hover:bg-heath hover:text-serenade"
+                    >
+                      Click Here
+                    </Link>
                   </div>
-                ))}
+                ) : null}
+
+                {contact.privateDiningLabel ? (
+                  <div className="mt-5">
+                    <p className="text-[clamp(14px,1.25vw,18px)] text-heath/75">
+                      {contact.privateDiningLabel}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setInquiryOpen(true)}
+                      className="mt-2 inline-flex min-h-[34px] items-center justify-center rounded-full border border-heath/35 px-6 text-[9.5px] font-semibold tracking-[0.18em] uppercase transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
+                    >
+                      Click Here
+                    </button>
+                  </div>
+                ) : null}
+
+                {contact.reserveCtaLabel ? (
+                  <button
+                    type="button"
+                    onClick={() => setReserveOpen(true)}
+                    className="mt-6 inline-flex min-h-[38px] items-center justify-center rounded-full border border-heath/45 px-7 text-[10px] font-semibold tracking-[0.2em] text-heath uppercase transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
+                  >
+                    {contact.reserveCtaLabel}
+                  </button>
+                ) : null}
               </div>
-              {contact.reserveCtaLabel ? (
-                <button
-                  type="button"
-                  onClick={() => setReserveOpen(true)}
-                  className="mt-6 inline-flex min-h-[38px] items-center justify-center rounded-full border border-heath/45 px-7 text-[10px] font-semibold tracking-[0.2em] text-heath uppercase transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
-                >
-                  {contact.reserveCtaLabel}
-                </button>
-              ) : null}
+
+              {/* Right Column: Opening Hours Table */}
+              <div className="w-full">
+                <h3 className="text-[clamp(18px,1.5vw,22px)] font-normal text-heath">
+                  {contact.hoursHeading}
+                </h3>
+                <div className="mt-4 divide-y divide-heath/15 border-t border-b border-heath/15 text-[clamp(14px,1.25vw,18px)]">
+                  {contact.hours.map((item, idx) => (
+                    <div key={`${item.day}-${idx}`} className="flex items-center justify-between py-2.5">
+                      <span className="text-heath/85">{item.day}</span>
+                      <span className="text-korma">{item.hours}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </Reveal>
         </div>

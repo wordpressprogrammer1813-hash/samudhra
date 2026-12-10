@@ -48,7 +48,7 @@ export function HeroSection({
       id="top"
       ref={heroRef}
       onMouseMove={onMouseMove}
-      className="relative mx-2 flex min-h-[600px] items-center justify-center overflow-hidden rounded-2xl bg-creole text-serenade sm:mx-3.5 sm:min-h-[860px] sm:rounded-[22px]"
+      className="relative mx-2 flex h-[calc(100vh-72px)] h-[calc(100dvh-72px)] min-h-[540px] items-center justify-center overflow-hidden rounded-2xl bg-creole text-serenade sm:mx-3.5 sm:h-[calc(100vh-92px)] sm:h-[calc(100dvh-92px)] sm:rounded-[22px]"
     >
       {hasPhoto ? (
         <Image
@@ -139,18 +139,18 @@ export function HeroSection({
         <span className="absolute bottom-0 left-1/2 size-[7px] -translate-x-1/2 translate-y-1/2 rotate-45 bg-zest" />
       </div>
 
-      <div className="relative z-3 flex w-full max-w-[1100px] flex-col items-center px-6 text-center">
+      <div className="relative z-3 flex w-full max-w-[1210px] flex-col items-center px-5 text-center">
         {eyebrow ? (
-          <div className="mb-8 flex items-center gap-[18px] text-[13px] font-medium tracking-[0.42em] text-serenade/78 uppercase [animation:up_1.2s_.3s_var(--ease-samudhra-out)_both]">
+          <div className="mb-8 flex items-center gap-[18px] text-[clamp(11px,1vw,13px)] font-medium tracking-[0.06em] text-serenade/78 [animation:up_1.2s_.3s_var(--ease-samudhra-out)_both]">
             <span className="h-px w-[46px] bg-zest/80" />
             {eyebrow}
             <span className="h-px w-[46px] bg-zest/80" />
           </div>
         ) : null}
 
-        <h1 className="flex flex-col items-center">
+        <h1 className="flex w-full max-w-[1100px] flex-col items-center">
           {titleLine1 ? (
-            <span className="mr-[-0.14em] flex overflow-hidden pb-[0.06em] text-[clamp(2rem,9.4vw,150px)] leading-[0.9] font-normal">
+            <span className="flex justify-center overflow-hidden pb-[0.06em] text-[clamp(58px,9.4vw,150px)] leading-[0.9] font-normal tracking-[0.01em]">
               {titleLine1.split('').map((ch, i) => (
                 <span
                   key={i}
@@ -163,14 +163,14 @@ export function HeroSection({
             </span>
           ) : null}
           {titleLine2 ? (
-            <span className="mt-[-0.08em] self-end text-[clamp(1.75rem,6.6vw,106px)] leading-none text-zest [animation:up_1.4s_1.1s_var(--ease-samudhra-out)_both]">
+            <span className="mt-[-0.08em] self-center text-[clamp(42px,6.6vw,106px)] leading-none tracking-[0.01em] text-zest [animation:up_1.4s_1.1s_var(--ease-samudhra-out)_both] sm:mr-[6%] sm:self-end">
               {titleLine2}
             </span>
           ) : null}
         </h1>
 
         {subtitle ? (
-          <p className="mt-9 flex items-center gap-[22px] text-[clamp(15px,1.25vw,18px)] leading-[1.5] tracking-[0.04em] text-serenade/78 [animation:up_1.2s_1.4s_var(--ease-samudhra-out)_both]">
+          <p className="mt-9 flex items-center gap-[22px] text-[clamp(14px,1.25vw,18px)] leading-[1.5] tracking-[0.04em] text-serenade/78 [animation:up_1.2s_1.4s_var(--ease-samudhra-out)_both]">
             <i className="block size-[6px] shrink-0 rotate-45 bg-zest not-italic" aria-hidden />
             {subtitle}
             <i className="block size-[6px] shrink-0 rotate-45 bg-zest not-italic" aria-hidden />
@@ -183,7 +183,7 @@ export function HeroSection({
               <a
                 key={i}
                 href={action.href || '#contact'}
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-serenade/75 px-6 text-[13px] font-medium tracking-[0.1em] text-serenade uppercase transition-colors duration-300 hover:bg-serenade hover:text-heath"
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-serenade/75 px-5 text-[13px] font-medium tracking-[0.06em] text-serenade transition-colors duration-300 hover:bg-serenade hover:text-heath"
               >
                 {action.label}
               </a>

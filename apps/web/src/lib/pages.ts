@@ -632,6 +632,7 @@ export interface MenuIntroContent {
   eyebrow: string;
   heading: string;
   description: string;
+  note?: string;
 }
 
 export interface MenuDishContent {
@@ -680,6 +681,7 @@ const INITIAL_MENU_INTRO: MenuIntroContent = {
   heading: 'The Menu',
   description:
     'Regional recipes, seasonal produce and a few family secrets — plated for today. Hover over any dish, or tap it on your phone, to read the full story: ingredients, nutrition and price.',
+  note: 'Sample dishes, prices and nutrition for design — final menu to be supplied.',
 };
 
 const INITIAL_MENU_CATEGORIES: MenuCategoriesContent = {
@@ -851,6 +853,7 @@ export function toMenuIntroContent(content: Record<string, unknown>): MenuIntroC
     eyebrow: String(content.eyebrow ?? ''),
     heading: String(content.heading ?? ''),
     description: String(content.description ?? ''),
+    note: content.note !== undefined ? String(content.note) : INITIAL_MENU_INTRO.note,
   };
 }
 
@@ -1169,6 +1172,7 @@ export interface CateringHeroContent {
   titleNormal: string;
   titleAccent: string;
   subtitle: string;
+  footerNote?: string;
   primaryCtaLabel: string;
   secondaryCtaLabel: string;
   secondaryCtaHref: string;
@@ -1193,6 +1197,7 @@ export interface CateringInquiryContent {
   headingLine1: string;
   headingAccent: string;
   description: string;
+  backgroundImage?: string;
   formEyebrow: string;
   formHeading: string;
   locations: string[];
@@ -1205,6 +1210,8 @@ const INITIAL_CATERING_HERO: CateringHeroContent = {
   titleNormal: 'Catering',
   titleAccent: '& Events',
   subtitle: 'Rooted in tradition. Served your way.',
+  footerNote:
+    'Every catering menu begins with the same kitchen — spices, slow cooking and generous plates — then shaped around your guests, your venue and your occasion.',
   primaryCtaLabel: 'Plan an Event',
   secondaryCtaLabel: 'View Catering Menu',
   secondaryCtaHref: '/menu',
@@ -1279,6 +1286,10 @@ export function toCateringHeroContent(content: Record<string, unknown>): Caterin
     titleNormal: String(content.titleNormal ?? ''),
     titleAccent: String(content.titleAccent ?? ''),
     subtitle: String(content.subtitle ?? ''),
+    footerNote:
+      content.footerNote !== undefined
+        ? String(content.footerNote)
+        : INITIAL_CATERING_HERO.footerNote,
     primaryCtaLabel: String(content.primaryCtaLabel ?? ''),
     secondaryCtaLabel: String(content.secondaryCtaLabel ?? ''),
     secondaryCtaHref: String(content.secondaryCtaHref ?? '/menu'),
@@ -1315,6 +1326,7 @@ export function toCateringInquiryContent(content: Record<string, unknown>): Cate
     headingLine1: String(content.headingLine1 ?? ''),
     headingAccent: String(content.headingAccent ?? ''),
     description: String(content.description ?? ''),
+    backgroundImage: String(content.backgroundImage ?? ''),
     formEyebrow: String(content.formEyebrow ?? ''),
     formHeading: String(content.formHeading ?? ''),
     locations: locsRaw.map((l) => String(l ?? '')),
@@ -1332,6 +1344,7 @@ export interface ContactHeroContent {
   headingLine2: string;
   description: string;
   submitLabel: string;
+  image?: string;
 }
 
 export interface ContactPageLocation {
@@ -1417,6 +1430,7 @@ export function toContactHeroContent(content: Record<string, unknown>): ContactH
     headingLine2: String(content.headingLine2 ?? ''),
     description: String(content.description ?? ''),
     submitLabel: String(content.submitLabel ?? ''),
+    image: String(content.image ?? ''),
   };
 }
 

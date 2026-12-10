@@ -142,7 +142,7 @@ export function LocationGate({
       </div>
 
       {/* ================= TOP NAVIGATION BAR ================= */}
-      <header className="relative z-10 w-full px-5 pt-5 pb-3 sm:px-8 sm:pt-7 sm:pb-4">
+      <header className="relative z-10 w-full px-5 py-5 sm:px-8 sm:py-6">
         <div className="mx-auto flex max-w-[1180px] items-center justify-center">
           {/* Centered Logo */}
           <a
@@ -180,7 +180,7 @@ export function LocationGate({
       </header>
 
       {/* ================= CENTER LOCATION CARDS (NEW JERSEY & NEW YORK) ================= */}
-      <main className="relative z-10 flex w-full min-h-0 overflow-y-auto px-5 py-2 sm:px-8">
+      <main className="relative z-10 flex w-full min-h-0 overflow-y-auto px-5 py-0 sm:px-8">
         <div className="mx-auto grid h-full w-full max-w-[1180px] auto-rows-fr grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:gap-6">
           {/* ----- CARD 1 ----- */}
           <article className="group relative flex flex-col items-center justify-center overflow-hidden rounded-none bg-creole text-center shadow-md transition-shadow duration-500 hover:shadow-xl">
@@ -337,7 +337,7 @@ export function LocationGate({
       </main>
 
       {/* ================= BOTTOM BAR ================= */}
-      <footer className="relative z-10 w-full px-5 pt-6 pb-10 sm:px-8 sm:pt-8 sm:pb-14">
+      <footer className="relative z-10 w-full px-5 py-5 sm:px-8 sm:py-6">
         <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-4">
           {/* Social Icons on Left (only shown when a URL is configured) */}
           <div className="flex items-center gap-5 text-heath">

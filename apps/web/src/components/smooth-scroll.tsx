@@ -68,12 +68,22 @@ export function SmoothScroll() {
       }
     };
 
+    const handleLock = () => lenis.stop();
+    const handleUnlock = () => lenis.start();
+    if (document.body.style.overflow === 'hidden') {
+      lenis.stop();
+    }
+
     document.addEventListener('click', handleAnchorClick);
     window.addEventListener('samudhra:scroll-to', handleScrollEvent);
+    window.addEventListener('samudhra:scroll-lock', handleLock);
+    window.addEventListener('samudhra:scroll-unlock', handleUnlock);
 
     return () => {
       document.removeEventListener('click', handleAnchorClick);
       window.removeEventListener('samudhra:scroll-to', handleScrollEvent);
+      window.removeEventListener('samudhra:scroll-lock', handleLock);
+      window.removeEventListener('samudhra:scroll-unlock', handleUnlock);
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };
