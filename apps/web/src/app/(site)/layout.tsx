@@ -40,7 +40,7 @@ const DEFAULT_FOOTER_COLUMNS: FooterColumn[] = [
     heading: 'Catering & Events',
     links: [
       { label: 'Catering Menu', href: '/catering' },
-      { label: 'Event Inquiry', href: '/catering#plan-event' },
+      { label: 'Event Inquiry', href: '/catering#inquiry' },
     ],
   },
   {

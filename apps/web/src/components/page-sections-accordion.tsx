@@ -48,8 +48,8 @@ export function PageSectionsAccordion({ items }: { items: SectionItem[] }) {
                 <span className="text-xs tracking-[0.15em] text-heath/35 uppercase">Soon</span>
               )}
             </button>
-            {open && item.editable ? (
-              <div className="border-t border-heath/10 px-5 py-6">{item.form}</div>
+            {item.editable ? (
+              <div className={`border-t border-heath/10 px-5 py-6${open ? '' : ' hidden'}`}>{item.form}</div>
             ) : null}
           </section>
         );
