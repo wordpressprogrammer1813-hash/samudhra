@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Reveal } from '@/components/scroll-reveal';
 import type { DishCard } from '@/lib/pages';
 
@@ -26,15 +27,13 @@ function DishImage({
             reverse ? 'animate-frame-ccw' : 'animate-frame-cw'
           }`}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element -- arbitrary storage URL, not a next/image case yet */}
-          <img src={starImage} alt="" loading="lazy" className="h-full w-full object-contain" />
+          <Image src={starImage} alt="" fill loading="lazy" sizes="(max-width: 640px) 90vw, 400px" className="object-contain" />
         </div>
       ) : null}
 
       <div className="absolute inset-[16.5%] overflow-hidden rounded-full bg-heath/5 transition-transform duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]">
         {hasPhoto ? (
-          // eslint-disable-next-line @next/next/no-img-element -- arbitrary storage URL, not a next/image case yet
-          <img src={card.image} alt={card.title} loading="lazy" className="h-full w-full object-cover" />
+          <Image src={card.image} alt={card.title} fill loading="lazy" sizes="(max-width: 640px) 70vw, 280px" className="object-cover" />
         ) : null}
       </div>
     </div>

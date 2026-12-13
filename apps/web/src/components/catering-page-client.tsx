@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ImageWithFallback } from '@/components/image-with-fallback';
 import { Reveal } from '@/components/scroll-reveal';
@@ -294,7 +295,7 @@ export function CateringPageClient({
                             opacity: diff === 0 ? 1 : Math.abs(diff) === 1 ? 0.96 : 0,
                             transitionDuration: duration,
                           }}
-                          className="aspect-square size-[180px] overflow-hidden rounded-full shadow-[0_0_0_5px_#FFF8ED,0_0_0_7px_#4D0F10,0_18px_35px_-14px_rgba(77,15,16,0.28)] transition-[transform,opacity] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform sm:size-[205px] lg:size-[215px]"
+                          className="relative aspect-square size-[180px] overflow-hidden rounded-full shadow-[0_0_0_5px_#FFF8ED,0_0_0_7px_#4D0F10,0_18px_35px_-14px_rgba(77,15,16,0.28)] transition-[transform,opacity] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform sm:size-[205px] lg:size-[215px]"
                         >
                           {slideImg ? (
                             <ImageWithFallback
@@ -413,7 +414,7 @@ export function CateringPageClient({
                 return (
                   <div
                     key={`${img.src}-${idx}`}
-                    className="aspect-[4/3] w-[320px] shrink-0 overflow-hidden rounded-[14px] bg-creole shadow-md sm:w-[420px] lg:w-[500px]"
+                    className="relative aspect-[4/3] w-[320px] shrink-0 overflow-hidden rounded-[14px] bg-creole shadow-md sm:w-[420px] lg:w-[500px]"
                   >
                     <ImageWithFallback
                       src={imgUrl}
@@ -437,10 +438,13 @@ export function CateringPageClient({
         className="relative scroll-mt-20 overflow-hidden bg-creole py-[clamp(72px,8vw,120px)] text-serenade"
       >
         {sanitizeImageUrl(inquiry.backgroundImage) ? (
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: `url('${sanitizeImageUrl(inquiry.backgroundImage)}')` }}
+          <Image
+            src={sanitizeImageUrl(inquiry.backgroundImage)}
+            alt=""
+            fill
+            loading="lazy"
+            sizes="100vw"
+            className="object-cover"
           />
         ) : (
           <div

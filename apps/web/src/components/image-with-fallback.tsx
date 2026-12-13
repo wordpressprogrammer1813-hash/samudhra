@@ -1,17 +1,20 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 
 export function ImageWithFallback({
   src,
   alt,
   className,
   loading,
+  sizes,
 }: {
   src: string;
   alt: string;
   className?: string;
   loading?: 'lazy' | 'eager';
+  sizes?: string;
 }) {
   const [broken, setBroken] = useState(!src);
 
@@ -34,7 +37,14 @@ export function ImageWithFallback({
   }
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- arbitrary external/storage URL with a fallback placeholder
-    <img src={src} alt={alt} loading={loading} className={className} onError={() => setBroken(true)} />
+    <Image
+      src={src}
+      alt={alt}
+      fill
+      loading={loading}
+      sizes={sizes ?? '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'}
+      className={className}
+      onError={() => setBroken(true)}
+    />
   );
 }

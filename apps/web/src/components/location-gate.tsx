@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { sanitizeHref, sanitizeImageUrl } from '@/lib/safe-url';
 
 export interface LocationGateCard {
@@ -43,10 +44,12 @@ function CardBackground({ image }: { image: string }) {
   const safeImage = sanitizeImageUrl(image);
   if (safeImage) {
     return (
-      <div
-        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-        style={{ backgroundImage: `url('${safeImage}')` }}
-        aria-hidden="true"
+      <Image
+        src={safeImage}
+        alt=""
+        fill
+        sizes="(max-width: 640px) 90vw, 45vw"
+        className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
       />
     );
   }

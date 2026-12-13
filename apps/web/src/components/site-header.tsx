@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { sanitizeHref } from '@/lib/safe-url';
 import { lockBodyScroll, unlockBodyScroll } from '@/lib/scroll-lock';
@@ -90,8 +91,7 @@ export function SiteHeader({
             className="order-1 flex min-h-11 items-center justify-self-start sm:order-2 sm:col-start-2 sm:justify-self-center"
           >
             {logoUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element -- arbitrary storage URL, not a next/image case yet
-              <img src={logoUrl} alt="Samudhra" className="h-[26px] w-auto sm:h-10" />
+              <Image src={logoUrl} alt="Samudhra" width={200} height={40} className="h-[26px] w-auto sm:h-10" />
             ) : (
               <span className="text-[22px] font-medium tracking-wide text-heath sm:text-[26px]">
                 Samudhra
@@ -138,8 +138,7 @@ export function SiteHeader({
         >
           <div className="mb-10 flex items-center justify-between">
             {logoUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element -- arbitrary storage URL, not a next/image case yet
-              <img src={logoUrl} alt="Samudhra" className="h-[30px] w-auto" />
+              <Image src={logoUrl} alt="Samudhra" width={200} height={40} className="h-[30px] w-auto" />
             ) : (
               <span className="text-lg font-medium tracking-wide text-heath">Samudhra</span>
             )}

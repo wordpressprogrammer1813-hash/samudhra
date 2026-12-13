@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState, type CSSProperties } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ActionModal } from '@/components/action-modal';
 import { ImageWithFallback } from '@/components/image-with-fallback';
@@ -68,10 +69,13 @@ export function AboutPageClient({
         className="relative flex h-[calc(100dvh-72px)] min-h-[420px] max-h-[680px] items-center justify-center overflow-hidden bg-creole text-center text-serenade sm:h-[calc(100dvh-92px)]"
       >
         {heroBg ? (
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: `url('${heroBg}')` }}
+          <Image
+            src={heroBg}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
           />
         ) : null}
 
@@ -80,7 +84,7 @@ export function AboutPageClient({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(29, 5, 6, 0.55), rgba(29, 5, 6, 0.45) 50%, rgba(77, 15, 16, 0.95))',
+              'rgba(29, 5, 6, 0.45)',
           }}
         />
 
@@ -206,7 +210,7 @@ export function AboutPageClient({
             {/* Right Column: Story Image */}
             {storyImg ? (
               <Reveal delay={120} className="lg:col-span-6">
-                <div className="aspect-[4/4.2] w-full overflow-hidden rounded-[16px] bg-creole">
+                <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-[16px] bg-creole">
                   <ImageWithFallback
                     src={storyImg}
                     alt={story.heading}
@@ -284,10 +288,13 @@ export function AboutPageClient({
       <section className="relative pb-12">
         <div className="relative flex min-h-[clamp(440px,60vh,600px)] items-center justify-center overflow-hidden bg-creole px-6 py-24 text-center">
           {readyBg ? (
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-cover bg-center"
-              style={{ backgroundImage: `url('${readyBg}')` }}
+            <Image
+              src={readyBg}
+              alt=""
+              fill
+              loading="lazy"
+              sizes="100vw"
+              className="object-cover"
             />
           ) : null}
           <div

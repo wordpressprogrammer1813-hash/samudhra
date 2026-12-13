@@ -91,7 +91,7 @@ export function DiningLounge({
                 >
                   {/* Column 1: Thumbnail */}
                   {row.image ? (
-                    <div className="h-[80px] w-full overflow-hidden rounded-[12px] bg-heath/10 transition-[height] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] md:h-[110px] md:group-hover:h-[130px]">
+                    <div className="relative h-[80px] w-full overflow-hidden rounded-[12px] bg-heath/10 transition-[height] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] md:h-[110px] md:group-hover:h-[130px]">
                       <ImageWithFallback
                         src={row.image}
                         alt={row.title}

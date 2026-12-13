@@ -1,6 +1,7 @@
 'use client';
 
 import { memo, useRef, useState, type CSSProperties, type FormEvent, type RefObject } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import type { Swiper as SwiperType } from 'swiper';
 import { A11y } from 'swiper/modules';
@@ -88,7 +89,7 @@ const DiningGallerySwiper = memo(function DiningGallerySwiper({
     >
       {loopImages.map((img, idx) => (
         <SwiperSlide key={`${img.src}-${idx}`}>
-          <div className="gallery-card aspect-[16/10] w-full overflow-hidden bg-creole shadow-xl transition-[transform,opacity] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform">
+          <div className="gallery-card relative aspect-[16/10] w-full overflow-hidden bg-creole shadow-xl transition-[transform,opacity] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform">
             <ImageWithFallback
               src={img.src}
               alt={img.alt}
@@ -189,10 +190,13 @@ export function DiningPageClient({
         className="relative flex h-[calc(100dvh-72px)] min-h-[480px] items-center justify-center overflow-hidden bg-creole text-center text-serenade sm:h-[calc(100dvh-92px)]"
       >
         {heroBg ? (
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: `url('${heroBg}')` }}
+          <Image
+            src={heroBg}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
           />
         ) : null}
 
@@ -462,8 +466,7 @@ export function DiningPageClient({
         <Reveal className="relative z-10">
           <div className="mx-auto max-w-[750px] bg-serenade p-4 shadow-2xl">
             <div className="flex flex-col items-center border border-zest px-6 py-12 text-center sm:px-10 sm:py-14">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/footer-mark.png" alt="" className="h-11 w-auto object-contain" />
+              <Image src="/images/footer-mark.png" alt="" width={100} height={44} className="h-11 w-auto object-contain" />
               <p className="mt-6 flex items-center gap-5 text-[clamp(10px,0.9vw,11px)] font-semibold tracking-[0.26em] text-korma uppercase">
                 <span className="h-px w-12 bg-zest sm:w-20" />
                 {regulars.eyebrow}

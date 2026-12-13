@@ -154,7 +154,7 @@ export function CateringEvents({
                         : '-top-[102px] w-[204px] sm:-top-[116px] sm:w-[232px]'
                     }`}
                   >
-                    <div className="size-full overflow-hidden rounded-full">
+                    <div className="relative size-full overflow-hidden rounded-full">
                       <ImageWithFallback
                         src={card.image}
                         alt={card.titleLine1}

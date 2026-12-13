@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
 export interface FooterColumn {
@@ -20,8 +21,7 @@ export function SiteFooter({
         <div className="grid grid-cols-2 gap-9 sm:grid-cols-3 lg:grid-cols-[minmax(0,2.2fr)_repeat(5,minmax(0,1fr))]">
           <div className="col-span-2 flex flex-col gap-5 sm:col-span-3 lg:col-span-1">
             {logoUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element -- arbitrary storage URL, not a next/image case yet
-              <img src={logoUrl} alt="Samudhra" className="h-auto w-[200px] max-w-full" />
+              <Image src={logoUrl} alt="Samudhra" width={200} height={40} className="h-auto w-[200px] max-w-full" />
             ) : (
               <span className="text-xl font-medium tracking-wide text-heath">Samudhra</span>
             )}
@@ -54,8 +54,7 @@ export function SiteFooter({
             <span>© {new Date().getFullYear()} Samudhra</span>
             <span>Prototype — [bracketed] details are placeholders</span>
           </p>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/footer-mark.png" alt="" aria-hidden="true" className="h-7 w-auto shrink-0" />
+          <Image src="/images/footer-mark.png" alt="" aria-hidden width={80} height={28} className="h-7 w-auto shrink-0" />
         </div>
       </div>
     </footer>

@@ -237,11 +237,12 @@ export function MenuPageClient({
         <section aria-label="The Menu showcase image" className="w-full overflow-hidden bg-creole">
           {/* Mobile: let the photo keep its own height so nothing is cropped.
               sm and up: full-bleed banner filling the viewport. */}
-          <div className="w-full sm:h-[calc(100dvh-92px)] sm:min-h-[480px]">
+          <div className="relative aspect-[4/3] w-full sm:aspect-auto sm:h-[calc(100dvh-92px)] sm:min-h-[480px]">
             <ImageWithFallback
               src={heroImage}
               alt={intro.heading || 'The Menu'}
-              className="block h-auto w-full object-cover sm:size-full"
+              sizes="100vw"
+              className="object-cover"
             />
           </div>
         </section>
@@ -361,7 +362,7 @@ export function MenuPageClient({
         // The category cover stays put; the hover cards float over it.
         const cover = catImage ? (
           <Reveal variant="clip" delay={120}>
-            <div className="mx-auto aspect-[4/4.5] w-full max-w-[460px] overflow-hidden rounded-[18px] bg-creole/20">
+            <div className="relative mx-auto aspect-[4/4.5] w-full max-w-[460px] overflow-hidden rounded-[18px] bg-creole/20">
               <ImageWithFallback
                 src={catImage}
                 alt={cat.title}

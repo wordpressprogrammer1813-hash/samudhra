@@ -599,7 +599,7 @@ export function ContactPageClient({
             {/* Right Column: Rounded Biryani Photo */}
             {takeawayImg ? (
               <Reveal variant="clip" delay={140} className="lg:col-span-7">
-                <div className="group mx-auto aspect-[4/3.6] w-full max-w-[490px] overflow-hidden rounded-[22px] bg-creole shadow-[0_28px_60px_-18px_rgba(0,0,0,0.65)]">
+                <div className="group relative mx-auto aspect-[4/3.6] w-full max-w-[490px] overflow-hidden rounded-[22px] bg-creole shadow-[0_28px_60px_-18px_rgba(0,0,0,0.65)]">
                   <ImageWithFallback
                     src={takeawayImg}
                     alt={takeaway.headingLine1 || 'Takeaway & order online'}

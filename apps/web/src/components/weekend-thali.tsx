@@ -94,7 +94,7 @@ export function WeekendThali({
           {plateImage ? (
             <div className="absolute top-[30%] left-[24%] z-20 aspect-square w-[50%] max-w-[580px] max-h-[580px]">
               <Reveal variant="scale" className="size-full">
-                <div className="group size-full overflow-hidden rounded-full transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:rotate-[-6deg]">
+                <div className="group relative size-full overflow-hidden rounded-full transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:rotate-[-6deg]">
                   <ImageWithFallback
                     src={plateImage}
                     alt="Samudhra Weekend Thali Spread"
@@ -111,7 +111,7 @@ export function WeekendThali({
           {figureImages.fig1 ? (
             <div className="group absolute top-0 right-[3%] z-10 h-[36%] w-[28%]">
               <Reveal delay={100} className="size-full">
-                <div className="size-full overflow-hidden rounded-[16px]">
+                <div className="relative size-full overflow-hidden rounded-[16px]">
                   <ImageWithFallback
                     src={figureImages.fig1}
                     alt=""
@@ -127,7 +127,7 @@ export function WeekendThali({
           {figureImages.fig3 ? (
             <div className="group absolute top-[41%] right-0 z-10 h-[30%] w-[24%]">
               <Reveal delay={200} className="size-full">
-                <div className="size-full overflow-hidden rounded-[16px]">
+                <div className="relative size-full overflow-hidden rounded-[16px]">
                   <ImageWithFallback
                     src={figureImages.fig3}
                     alt=""
@@ -143,7 +143,7 @@ export function WeekendThali({
           {figureImages.fig2 ? (
             <div className="group absolute top-[48%] left-0 z-10 h-[28%] w-[20%]">
               <Reveal delay={160} className="size-full">
-                <div className="size-full overflow-hidden rounded-[16px]">
+                <div className="relative size-full overflow-hidden rounded-[16px]">
                   <ImageWithFallback
                     src={figureImages.fig2}
                     alt=""
@@ -159,7 +159,7 @@ export function WeekendThali({
           {figureImages.fig4 ? (
             <div className="group absolute bottom-0 left-[9%] z-10 h-[21%] w-[24%]">
               <Reveal delay={240} className="size-full">
-                <div className="size-full overflow-hidden rounded-[16px]">
+                <div className="relative size-full overflow-hidden rounded-[16px]">
                   <ImageWithFallback
                     src={figureImages.fig4}
                     alt=""
@@ -262,7 +262,7 @@ export function WeekendThali({
               {mobileFigures.map((img, idx) => (
                 <div
                   key={idx}
-                  className="aspect-[4/3] overflow-hidden rounded-[18px]"
+                  className="relative aspect-[4/3] overflow-hidden rounded-[18px]"
                 >
                   <ImageWithFallback
                     src={img}
