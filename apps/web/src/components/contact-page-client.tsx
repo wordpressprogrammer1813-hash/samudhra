@@ -320,9 +320,9 @@ export function ContactPageClient({
         </div>
 
         <div className="relative z-10 mx-auto max-w-[1160px] px-6 sm:px-10">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-14">
             {/* Left Column: Illustrative Dark Map Card */}
-            <Reveal variant="scale" className="lg:col-span-5">
+            <Reveal variant="scale">
               <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-[22px] bg-[#300a0b] p-6 text-serenade shadow-[0_26px_55px_-16px_rgba(77,15,16,0.55)]">
                 {/* Subtle Street Grid Lines */}
                 <div
@@ -420,7 +420,7 @@ export function ContactPageClient({
             </Reveal>
 
             {/* Right Column: Heading, Locations & Opening Hours */}
-            <Reveal delay={120} className="lg:col-span-7">
+            <Reveal delay={120}>
               <div className="flex flex-col">
                 <h2
                   id="directions-title"
@@ -599,7 +599,7 @@ export function ContactPageClient({
             {/* Right Column: Rounded Biryani Photo */}
             {takeawayImg ? (
               <Reveal variant="clip" delay={140} className="lg:col-span-7">
-                <div className="group relative mx-auto aspect-[4/3.6] w-full max-w-[490px] overflow-hidden rounded-[22px] bg-creole shadow-[0_28px_60px_-18px_rgba(0,0,0,0.65)]">
+                <div className="group relative mx-auto aspect-square w-full max-w-[490px] overflow-hidden rounded-[22px] bg-creole shadow-[0_28px_60px_-18px_rgba(0,0,0,0.65)]">
                   <ImageWithFallback
                     src={takeawayImg}
                     alt={takeaway.headingLine1 || 'Takeaway & order online'}

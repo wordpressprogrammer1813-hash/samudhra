@@ -9,7 +9,13 @@ export interface LocationGateCard {
   description: string;
   backgroundImage: string;
   reserveLabel: string;
+  reservePopupText: string;
+  reservePopupCaption: string;
+  reservePopupCtaLabel: string;
   orderLabel: string;
+  orderPopupText: string;
+  orderPopupCaption: string;
+  orderPopupCtaLabel: string;
   exploreLabel: string;
   exploreHref: string;
 }
@@ -20,7 +26,13 @@ const DEFAULT_CARDS: [LocationGateCard, LocationGateCard] = [
     description: '',
     backgroundImage: '',
     reserveLabel: '',
+    reservePopupText: '',
+    reservePopupCaption: '',
+    reservePopupCtaLabel: '',
     orderLabel: '',
+    orderPopupText: '',
+    orderPopupCaption: '',
+    orderPopupCtaLabel: '',
     exploreLabel: '',
     exploreHref: '',
   },
@@ -29,7 +41,13 @@ const DEFAULT_CARDS: [LocationGateCard, LocationGateCard] = [
     description: '',
     backgroundImage: '',
     reserveLabel: '',
+    reservePopupText: '',
+    reservePopupCaption: '',
+    reservePopupCtaLabel: '',
     orderLabel: '',
+    orderPopupText: '',
+    orderPopupCaption: '',
+    orderPopupCtaLabel: '',
     exploreLabel: '',
     exploreHref: '',
   },
@@ -99,6 +117,7 @@ export function LocationGate({
 }: LocationGateProps) {
   const [cardOne, cardTwo] = cards;
   const [isRendered, setIsRendered] = useState(isOpen);
+  const [popup, setPopup] = useState<{ card: LocationGateCard; kind: 'reserve' | 'order' } | null>(null);
   const safeInstagramUrl = sanitizeHref(socialLinks.instagramUrl, '');
   const safeTiktokUrl = sanitizeHref(socialLinks.tiktokUrl, '');
 
@@ -216,7 +235,7 @@ export function LocationGate({
                   {cardOne.reserveLabel ? (
                     <button
                       type="button"
-                      onClick={() => onSelectLocation(cardOne.name, 0)}
+                      onClick={() => setPopup({ card: cardOne, kind: 'reserve' })}
                       className="inline-flex min-h-[40px] sm:min-h-[42px] w-[185px] sm:w-[200px] items-center justify-center rounded-full border border-white/75 bg-black/15 px-5 text-[10.5px] sm:text-[11px] font-medium tracking-[0.18em] text-white uppercase backdrop-blur-[1px] transition-all duration-300 hover:border-white hover:bg-white hover:text-heath cursor-pointer"
                     >
                       {cardOne.reserveLabel}
@@ -226,7 +245,7 @@ export function LocationGate({
                   {cardOne.orderLabel ? (
                     <button
                       type="button"
-                      onClick={() => onSelectLocation(cardOne.name, 0)}
+                      onClick={() => setPopup({ card: cardOne, kind: 'order' })}
                       className="inline-flex min-h-[40px] sm:min-h-[42px] w-[185px] sm:w-[200px] items-center justify-center rounded-full border border-white/75 bg-black/15 px-5 text-[10.5px] sm:text-[11px] font-medium tracking-[0.18em] text-white uppercase backdrop-blur-[1px] transition-all duration-300 hover:border-white hover:bg-white hover:text-heath cursor-pointer"
                     >
                       {cardOne.orderLabel}
@@ -236,13 +255,17 @@ export function LocationGate({
               ) : null}
 
               {cardOne.exploreLabel || cardOne.name ? (
-                <button
-                  type="button"
-                  onClick={() =>
-                    cardOne.exploreHref
-                      ? onNavigate(sanitizeHref(cardOne.exploreHref))
-                      : onSelectLocation(cardOne.name, 0)
-                  }
+                <a
+                  href={sanitizeHref(cardOne.exploreHref) || '#'}
+                  onClick={(e) => {
+                    if (cardOne.exploreHref) {
+                      e.preventDefault();
+                      onNavigate(sanitizeHref(cardOne.exploreHref));
+                    } else {
+                      e.preventDefault();
+                      onSelectLocation(cardOne.name, 0);
+                    }
+                  }}
                   className="group/explore mt-6 inline-flex items-center gap-2 border-b border-white/45 pb-1 text-[11px] font-medium tracking-[0.1em] text-white transition-colors duration-300 hover:border-white cursor-pointer"
                 >
                   {cardOne.exploreLabel || `Explore Samudhra ${cardOne.name}`}
@@ -256,7 +279,7 @@ export function LocationGate({
                   >
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
-                </button>
+                </a>
               ) : null}
             </div>
           </article>
@@ -292,7 +315,7 @@ export function LocationGate({
                   {cardTwo.reserveLabel ? (
                     <button
                       type="button"
-                      onClick={() => onSelectLocation(cardTwo.name, 1)}
+                      onClick={() => setPopup({ card: cardTwo, kind: 'reserve' })}
                       className="inline-flex min-h-[40px] sm:min-h-[42px] w-[185px] sm:w-[200px] items-center justify-center rounded-full border border-white/75 bg-black/15 px-5 text-[10.5px] sm:text-[11px] font-medium tracking-[0.18em] text-white uppercase backdrop-blur-[1px] transition-all duration-300 hover:border-white hover:bg-white hover:text-heath cursor-pointer"
                     >
                       {cardTwo.reserveLabel}
@@ -302,7 +325,7 @@ export function LocationGate({
                   {cardTwo.orderLabel ? (
                     <button
                       type="button"
-                      onClick={() => onSelectLocation(cardTwo.name, 1)}
+                      onClick={() => setPopup({ card: cardTwo, kind: 'order' })}
                       className="inline-flex min-h-[40px] sm:min-h-[42px] w-[185px] sm:w-[200px] items-center justify-center rounded-full border border-white/75 bg-black/15 px-5 text-[10.5px] sm:text-[11px] font-medium tracking-[0.18em] text-white uppercase backdrop-blur-[1px] transition-all duration-300 hover:border-white hover:bg-white hover:text-heath cursor-pointer"
                     >
                       {cardTwo.orderLabel}
@@ -312,13 +335,17 @@ export function LocationGate({
               ) : null}
 
               {cardTwo.exploreLabel || cardTwo.name ? (
-                <button
-                  type="button"
-                  onClick={() =>
-                    cardTwo.exploreHref
-                      ? onNavigate(sanitizeHref(cardTwo.exploreHref))
-                      : onSelectLocation(cardTwo.name, 1)
-                  }
+                <a
+                  href={sanitizeHref(cardTwo.exploreHref) || '#'}
+                  onClick={(e) => {
+                    if (cardTwo.exploreHref) {
+                      e.preventDefault();
+                      onNavigate(sanitizeHref(cardTwo.exploreHref));
+                    } else {
+                      e.preventDefault();
+                      onSelectLocation(cardTwo.name, 1);
+                    }
+                  }}
                   className="group/explore mt-6 inline-flex items-center gap-2 border-b border-white/45 pb-1 text-[11px] font-medium tracking-[0.1em] text-white transition-colors duration-300 hover:border-white cursor-pointer"
                 >
                   {cardTwo.exploreLabel || `Explore Samudhra ${cardTwo.name}`}
@@ -332,7 +359,7 @@ export function LocationGate({
                   >
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
-                </button>
+                </a>
               ) : null}
             </div>
           </article>
@@ -374,6 +401,73 @@ export function LocationGate({
           </div>
         </div>
       </footer>
+
+      {/* ================= ACTION POPUP MODAL ================= */}
+      {popup ? (
+        <div
+          className="fixed inset-0 z-70 flex items-center justify-center bg-black/50 p-4"
+          onClick={() => setPopup(null)}
+        >
+          <div
+            className="relative w-[min(520px,100%)] rounded-[20px] border-t-[3px] border-zest/60 bg-serenade px-10 pt-11 pb-9 text-heath shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setPopup(null)}
+              className="absolute top-4 right-4 text-heath/60 transition-colors hover:text-heath cursor-pointer"
+              aria-label="Close"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-5">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+
+            <p className="text-[11px] font-semibold tracking-[0.18em] text-zest uppercase">
+              {popup.card.name}
+            </p>
+            <h3 className="mt-2 text-[28px] leading-tight font-normal text-heath">
+              {popup.kind === 'reserve' ? popup.card.reserveLabel : popup.card.orderLabel}
+            </h3>
+            {(popup.kind === 'reserve' ? popup.card.reservePopupText : popup.card.orderPopupText) ? (
+              <p className="mt-4 text-[14px] leading-[1.6] text-heath/75">
+                {popup.kind === 'reserve' ? popup.card.reservePopupText : popup.card.orderPopupText}
+              </p>
+            ) : null}
+
+            {(popup.kind === 'reserve' ? popup.card.reservePopupCaption : popup.card.orderPopupCaption) ? (
+              <div className="mt-4 rounded-lg bg-zest/10 px-5 py-3.5">
+                <p className="text-[13px] leading-[1.6] text-heath/80">
+                  <span className="mr-2 text-[10px] font-bold tracking-[0.15em] text-zest uppercase">Prototype</span>
+                  {popup.kind === 'reserve' ? popup.card.reservePopupCaption : popup.card.orderPopupCaption}
+                </p>
+              </div>
+            ) : null}
+
+            <div className="mt-6 flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  const card = popup.card;
+                  const idx = card === cardOne ? 0 : 1;
+                  setPopup(null);
+                  onSelectLocation(card.name, idx);
+                }}
+                className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-heath px-6 text-[11px] font-semibold tracking-[0.14em] text-serenade uppercase transition-colors hover:bg-creole cursor-pointer"
+              >
+                {(popup.kind === 'reserve' ? popup.card.reservePopupCtaLabel : popup.card.orderPopupCtaLabel) || 'Explore the website'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setPopup(null)}
+                className="inline-flex min-h-[40px] items-center justify-center rounded-full border border-heath/40 px-6 text-[11px] font-semibold tracking-[0.14em] text-heath uppercase transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

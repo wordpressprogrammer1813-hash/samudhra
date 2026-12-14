@@ -25,7 +25,13 @@ export interface LocationGateCard {
   description: string;
   backgroundImage: string;
   reserveLabel: string;
+  reservePopupText: string;
+  reservePopupCaption: string;
+  reservePopupCtaLabel: string;
   orderLabel: string;
+  orderPopupText: string;
+  orderPopupCaption: string;
+  orderPopupCtaLabel: string;
   exploreLabel: string;
   exploreHref: string;
 }
@@ -57,7 +63,13 @@ const DEFAULT_LOCATION_GATE: LocationGateSettings = {
       description: '',
       backgroundImage: '',
       reserveLabel: '',
+      reservePopupText: '',
+      reservePopupCaption: '',
+      reservePopupCtaLabel: '',
       orderLabel: '',
+      orderPopupText: '',
+      orderPopupCaption: '',
+      orderPopupCtaLabel: '',
       exploreLabel: '',
       exploreHref: '',
     },
@@ -66,7 +78,13 @@ const DEFAULT_LOCATION_GATE: LocationGateSettings = {
       description: '',
       backgroundImage: '',
       reserveLabel: '',
+      reservePopupText: '',
+      reservePopupCaption: '',
+      reservePopupCtaLabel: '',
       orderLabel: '',
+      orderPopupText: '',
+      orderPopupCaption: '',
+      orderPopupCtaLabel: '',
       exploreLabel: '',
       exploreHref: '',
     },

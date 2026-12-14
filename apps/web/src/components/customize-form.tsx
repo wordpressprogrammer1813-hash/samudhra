@@ -235,6 +235,8 @@ export function CustomizeForm({
                 <span className="text-xs font-medium tracking-[0.2em] text-heath/50 uppercase">
                   Card {index + 1}
                 </span>
+
+                {/* — Basic Info — */}
                 <MediaPicker
                   value={card.backgroundImage.startsWith('http') ? card.backgroundImage : null}
                   media={media}
@@ -251,33 +253,76 @@ export function CustomizeForm({
                   multiline
                   onChange={(v) => setGateCard(index as 0 | 1, { description: v })}
                 />
-                <div className="flex gap-3">
-                  <div className="flex-1">
-                    <CustomizeTextField
-                      label="Reserve button label"
-                      value={card.reserveLabel}
-                      onChange={(v) => setGateCard(index as 0 | 1, { reserveLabel: v })}
-                    />
-                  </div>
-                  <div className="flex-1">
-                    <CustomizeTextField
-                      label="Order button label"
-                      value={card.orderLabel}
-                      onChange={(v) => setGateCard(index as 0 | 1, { orderLabel: v })}
-                    />
-                  </div>
+
+                {/* — Reserve Popup — */}
+                <div className="mt-2 border-t border-heath/10 pt-3">
+                  <span className="text-[10px] font-semibold tracking-[0.2em] text-heath/40 uppercase">Reserve Popup</span>
+                </div>
+                <CustomizeTextField
+                  label="Button label"
+                  value={card.reserveLabel}
+                  onChange={(v) => setGateCard(index as 0 | 1, { reserveLabel: v })}
+                />
+                <CustomizeTextField
+                  label="Popup text"
+                  value={card.reservePopupText ?? ''}
+                  multiline
+                  onChange={(v) => setGateCard(index as 0 | 1, { reservePopupText: v })}
+                />
+                <CustomizeTextField
+                  label="Popup caption"
+                  value={card.reservePopupCaption ?? ''}
+                  multiline
+                  onChange={(v) => setGateCard(index as 0 | 1, { reservePopupCaption: v })}
+                />
+                <CustomizeTextField
+                  label="Popup button label"
+                  value={card.reservePopupCtaLabel ?? ''}
+                  onChange={(v) => setGateCard(index as 0 | 1, { reservePopupCtaLabel: v })}
+                />
+
+                {/* — Order Popup — */}
+                <div className="mt-2 border-t border-heath/10 pt-3">
+                  <span className="text-[10px] font-semibold tracking-[0.2em] text-heath/40 uppercase">Order Popup</span>
+                </div>
+                <CustomizeTextField
+                  label="Button label"
+                  value={card.orderLabel}
+                  onChange={(v) => setGateCard(index as 0 | 1, { orderLabel: v })}
+                />
+                <CustomizeTextField
+                  label="Popup text"
+                  value={card.orderPopupText ?? ''}
+                  multiline
+                  onChange={(v) => setGateCard(index as 0 | 1, { orderPopupText: v })}
+                />
+                <CustomizeTextField
+                  label="Popup caption"
+                  value={card.orderPopupCaption ?? ''}
+                  multiline
+                  onChange={(v) => setGateCard(index as 0 | 1, { orderPopupCaption: v })}
+                />
+                <CustomizeTextField
+                  label="Popup button label"
+                  value={card.orderPopupCtaLabel ?? ''}
+                  onChange={(v) => setGateCard(index as 0 | 1, { orderPopupCtaLabel: v })}
+                />
+
+                {/* — Explore Link — */}
+                <div className="mt-2 border-t border-heath/10 pt-3">
+                  <span className="text-[10px] font-semibold tracking-[0.2em] text-heath/40 uppercase">Explore Link</span>
                 </div>
                 <div className="flex gap-3">
                   <div className="flex-1">
                     <CustomizeTextField
-                      label="Explore link label"
+                      label="Label"
                       value={card.exploreLabel ?? ''}
                       onChange={(v) => setGateCard(index as 0 | 1, { exploreLabel: v })}
                     />
                   </div>
                   <div className="flex-1">
                     <CustomizeTextField
-                      label="Explore link URL"
+                      label="URL"
                       value={card.exploreHref ?? ''}
                       onChange={(v) => setGateCard(index as 0 | 1, { exploreHref: v })}
                     />

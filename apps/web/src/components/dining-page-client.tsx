@@ -289,8 +289,10 @@ export function DiningPageClient({
             ) : null}
           </h1>
 
-          <p className="mt-5 text-[clamp(14px,1.25vw,18px)] tracking-[0.08em] text-serenade/85">
+          <p className="mt-5 flex items-center justify-center gap-3 text-[clamp(14px,1.25vw,18px)] tracking-[0.08em] text-serenade/85">
+            <span className="text-[8px] text-zest">◆</span>
             {hero.subtitle}
+            <span className="text-[8px] text-zest">◆</span>
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -359,7 +361,7 @@ export function DiningPageClient({
       {rooms.map((room) => {
         const roomImg = sanitizeImageUrl(room.image);
         const photoEl = roomImg ? (
-          <div className="relative aspect-square w-full overflow-hidden bg-creole">
+          <div className="relative aspect-[4/3] w-full overflow-hidden bg-creole">
             <ImageWithFallback
               src={roomImg}
               alt={room.title}
@@ -393,7 +395,14 @@ export function DiningPageClient({
                 {room.title}
               </h2>
               <p className="mt-6 text-[clamp(10px,0.8vw,11px)] font-semibold tracking-[0.22em] text-heath uppercase sm:mt-8">
-                {room.meta}
+                {room.meta?.split('·').map((part, i, arr) => (
+                  <span key={i}>
+                    {part}
+                    {i < arr.length - 1 && (
+                      <span className="inline-block size-1.5 rotate-45 bg-zest align-middle" />
+                    )}
+                  </span>
+                ))}
               </p>
               <p className="mt-7 max-w-[540px] text-[clamp(15px,1.5vw,21px)] leading-[1.6] text-heath/80 sm:mt-10">
                 {room.description}
@@ -414,9 +423,7 @@ export function DiningPageClient({
             key={room.id}
             id={room.id}
             aria-label={room.title}
-            className={`scroll-mt-20 grid grid-cols-1 border-b border-heath/15 ${
-              room.imageSide === 'left' ? 'lg:grid-cols-[45%_55%]' : 'lg:grid-cols-[55%_45%]'
-            }`}
+            className={`scroll-mt-20 grid grid-cols-1 border-b border-heath/15 lg:grid-cols-2`}
           >
             {room.imageSide === 'left' ? (
               <>
@@ -635,7 +642,7 @@ export function DiningPageClient({
                   <button
                     type="button"
                     onClick={() => setReserveOpen(true)}
-                    className="mt-6 inline-flex min-h-[38px] items-center justify-center rounded-full border border-heath/45 px-7 text-[10px] font-semibold tracking-[0.2em] text-heath uppercase transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
+                    className="mt-6 flex w-full min-h-[38px] items-center justify-center rounded-full border border-heath/45 px-7 text-[10px] font-semibold tracking-[0.2em] text-heath uppercase transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
                   >
                     {contact.reserveCtaLabel}
                   </button>
