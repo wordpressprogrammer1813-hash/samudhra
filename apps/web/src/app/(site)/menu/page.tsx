@@ -9,15 +9,19 @@ import {
   toMenuIntroContent,
   toMenuReservationContent,
 } from '@/lib/pages';
+import { buildPageMetadata } from '@/lib/seo';
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seoTitle, seoDescription } = await getPublicPageSeo('menu');
-  return {
-    title: seoTitle || 'The Menu - Samudhra',
-    description: seoDescription || "Explore Samudhra's contemporary Indian menu: Signature Plates, Curries, Biryani & Rice, Weekend Thali, and From the Bar.",
-  };
+  return buildPageMetadata({
+    title: seoTitle || 'The Menu',
+    description:
+      seoDescription ||
+      "Explore Samudhra's contemporary Indian menu: Signature Plates, Curries, Biryani & Rice, Weekend Thali, and From the Bar.",
+    path: '/menu',
+  });
 }
 
 export default async function MenuPage() {

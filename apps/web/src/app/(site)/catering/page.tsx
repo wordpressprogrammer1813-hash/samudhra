@@ -8,15 +8,19 @@ import {
   toCateringInquiryContent,
   toCateringMarqueeContent,
 } from '@/lib/pages';
+import { buildPageMetadata } from '@/lib/seo';
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seoTitle, seoDescription } = await getPublicPageSeo('catering');
-  return {
-    title: seoTitle || 'Catering & Events — Samudhra',
-    description: seoDescription || 'Rooted in tradition, served your way. Explore Samudhra catering menus and plan your private event.',
-  };
+  return buildPageMetadata({
+    title: seoTitle || 'Catering & Events',
+    description:
+      seoDescription ||
+      'Rooted in tradition, served your way. Explore Samudhra catering menus and plan your private event.',
+    path: '/catering',
+  });
 }
 
 export default async function CateringPage() {

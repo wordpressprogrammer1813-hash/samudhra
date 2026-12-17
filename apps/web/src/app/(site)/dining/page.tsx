@@ -11,15 +11,19 @@ import {
   toDiningRegularsContent,
   toDiningRoomsContent,
 } from '@/lib/pages';
+import { buildPageMetadata } from '@/lib/seo';
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seoTitle, seoDescription } = await getPublicPageSeo('dining');
-  return {
-    title: seoTitle || 'Dining & Lounge — Samudhra',
-    description: seoDescription || 'Explore The Dining Room, The Lounge, Private Dining, and our Photo Gallery at Samudhra.',
-  };
+  return buildPageMetadata({
+    title: seoTitle || 'Dining & Lounge',
+    description:
+      seoDescription ||
+      'Explore The Dining Room, The Lounge, Private Dining, and our Photo Gallery at Samudhra.',
+    path: '/dining',
+  });
 }
 
 export default async function DiningPage() {

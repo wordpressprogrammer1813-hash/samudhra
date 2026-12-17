@@ -10,15 +10,19 @@ import {
   toAboutStoryContent,
   toAboutTeamContent,
 } from '@/lib/pages';
+import { buildPageMetadata } from '@/lib/seo';
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seoTitle, seoDescription } = await getPublicPageSeo('about');
-  return {
+  return buildPageMetadata({
     title: seoTitle || 'About Samudhra — Our Story & Team',
-    description: seoDescription || 'Discover Samudhra: our culinary heritage, chefs, locations, and frequently asked questions.',
-  };
+    description:
+      seoDescription ||
+      'Discover Samudhra: our culinary heritage, chefs, locations, and frequently asked questions.',
+    path: '/about',
+  });
 }
 
 export default async function AboutPage() {

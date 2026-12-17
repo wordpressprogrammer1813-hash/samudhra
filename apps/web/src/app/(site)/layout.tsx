@@ -98,8 +98,27 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
   const tagline =
     site.tagline || 'Tradition, reinterpreted. A contemporary expression of Indian warmth.';
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Restaurant',
+    name: 'Samudhra',
+    description: tagline,
+    url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://samudhra-fkuo.vercel.app',
+    logo: `${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://samudhra-fkuo.vercel.app'}/images/samudhra-logo.png`,
+    image: `${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://samudhra-fkuo.vercel.app'}/images/samudhra-logo.png`,
+    servesCuisine: 'Indian',
+    priceRange: '$$$',
+    address: site.address
+      ? { '@type': 'PostalAddress', streetAddress: site.address }
+      : undefined,
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <SmoothScroll />
       <ScrollProgress />
       <MagneticButtons />

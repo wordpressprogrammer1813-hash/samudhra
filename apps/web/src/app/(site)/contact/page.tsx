@@ -8,15 +8,19 @@ import {
   toContactHeroContent,
   toContactTakeawayContent,
 } from '@/lib/pages';
+import { buildPageMetadata } from '@/lib/seo';
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seoTitle, seoDescription } = await getPublicPageSeo('contact');
-  return {
-    title: seoTitle || 'Contact & Reservations — Samudhra',
-    description: seoDescription || 'Reserve a table, get directions to our New Jersey and New York locations, or order takeaway online.',
-  };
+  return buildPageMetadata({
+    title: seoTitle || 'Contact & Reservations',
+    description:
+      seoDescription ||
+      'Reserve a table, get directions to our New Jersey and New York locations, or order takeaway online.',
+    path: '/contact',
+  });
 }
 
 export default async function ContactPage() {

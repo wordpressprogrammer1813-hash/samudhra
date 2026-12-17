@@ -16,13 +16,18 @@ import {
 } from '@/lib/pages';
 import { flattenMenuLinks, getPublicMenuById } from '@/lib/menus';
 import { getPublicLocationGateSettings, getPublicSiteSettings } from '@/lib/settings';
+import { buildPageMetadata } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seoTitle, seoDescription } = await getPublicPageSeo('home');
-  return {
+  return buildPageMetadata({
     title: seoTitle || 'Samudhra — Contemporary Indian Dining',
-    description: seoDescription || 'Tradition, reinterpreted. A contemporary expression of Indian warmth.',
-  };
+    description:
+      seoDescription ||
+      'Tradition, reinterpreted. Contemporary Indian dining in New Jersey & New York — reserve a table or order online.',
+    path: '/',
+    absolute: true,
+  });
 }
 
 function str(value: string): string | undefined {
