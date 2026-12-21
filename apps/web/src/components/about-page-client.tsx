@@ -3,7 +3,6 @@
 import { useRef, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ActionModal } from '@/components/action-modal';
 import { ImageWithFallback } from '@/components/image-with-fallback';
 import { Reveal } from '@/components/scroll-reveal';
 import { HERO_GLINT_SIZE, HERO_GLINT_URL } from '@/lib/constants';
@@ -39,7 +38,6 @@ export function AboutPageClient({
   const heroRef = useRef<HTMLElement>(null);
   const [tracking, setTracking] = useState(false);
   const [openFaqId, setOpenFaqId] = useState<string | null>('0-0');
-  const [reserveOpen, setReserveOpen] = useState(false);
 
   const heroBg = sanitizeImageUrl(hero.backgroundImage);
   const storyImg = sanitizeImageUrl(story.image);
@@ -324,13 +322,14 @@ export function AboutPageClient({
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-2 rounded-full bg-zest/35 animate-[book-grow_2.8s_ease-in-out_infinite] motion-reduce:animate-none"
               />
-              <button
-                type="button"
-                onClick={() => setReserveOpen(true)}
+              <a
+                href="https://www.sevenrooms.com/reservations/Samudhra"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="relative z-10 grid size-[150px] place-items-center rounded-full bg-zest px-4 text-center text-[13px] leading-tight font-semibold text-heath transition-transform duration-300 hover:scale-105 hover:bg-serenade cursor-pointer"
               >
                 {ready.ctaLabel}
-              </button>
+              </a>
             </div>
           </div>
         ) : null}
@@ -480,12 +479,6 @@ export function AboutPageClient({
           </div>
         </div>
       </section>
-
-      <ActionModal
-        isOpen={reserveOpen}
-        intent="reserve"
-        onClose={() => setReserveOpen(false)}
-      />
     </main>
   );
 }

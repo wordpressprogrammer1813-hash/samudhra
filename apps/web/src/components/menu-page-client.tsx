@@ -227,7 +227,11 @@ export function MenuPageClient({
 
   function handleReserveSubmit(e: FormEvent) {
     e.preventDefault();
-    setBooked(true);
+    window.open(
+      'https://www.sevenrooms.com/reservations/Samudhra',
+      '_blank',
+      'noopener,noreferrer',
+    );
   }
 
   return (

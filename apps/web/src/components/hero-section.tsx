@@ -51,15 +51,16 @@ export function HeroSection({
       className="relative mx-2 flex h-[calc(100vh-72px)] h-[calc(100dvh-72px)] min-h-[540px] items-center justify-center overflow-hidden rounded-2xl bg-creole text-serenade sm:mx-3.5 sm:h-[calc(100vh-92px)] sm:h-[calc(100dvh-92px)] sm:rounded-[22px]"
     >
       {hasPhoto ? (
-        <Image
-          src={backgroundImage}
-          alt=""
-          fill
-          priority
-          fetchPriority="high"
-          sizes="(max-width: 640px) 50vw, (max-width: 1280px) 75vw, 100vw"
-          className="object-cover"
-        />
+          <Image
+            src={backgroundImage}
+            alt=""
+            fill
+            priority
+            quality={90}
+            fetchPriority="high"
+            sizes="100vw"
+            className="object-cover"
+          />
       ) : null}
 
       <div

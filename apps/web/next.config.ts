@@ -28,6 +28,10 @@ const nextConfig: NextConfig = {
         hostname: '*.supabase.co',
       },
     ],
+    // Omit 256, 384, 640, 750 so responsive images always load crisp high-res variants.
+    imageSizes: [16, 32, 48, 64, 96, 128],
+    deviceSizes: [828, 1080, 1200, 1920, 2048, 3840],
+    qualities: [75, 90],
     // Keep processed images cached for a year on Vercel's CDN to avoid
     // cold-cache on-demand processing (~500ms) hurting LCP between runs.
     minimumCacheTTL: 31536000,

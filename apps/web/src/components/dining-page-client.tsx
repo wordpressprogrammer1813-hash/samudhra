@@ -7,7 +7,6 @@ import type { Swiper as SwiperType } from 'swiper';
 import { A11y } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
-import { ActionModal } from '@/components/action-modal';
 import { EventInquiryModal } from '@/components/event-inquiry-modal';
 import { ImageWithFallback } from '@/components/image-with-fallback';
 import { Reveal } from '@/components/scroll-reveal';
@@ -142,7 +141,6 @@ export function DiningPageClient({
   const gallerySwiperRef = useRef<SwiperType | null>(null);
   const [tracking, setTracking] = useState(false);
   const [regularsTracking, setRegularsTracking] = useState(false);
-  const [reserveOpen, setReserveOpen] = useState(false);
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [signupOpen, setSignupOpen] = useState(false);
   const [signupEmail, setSignupEmail] = useState('');
@@ -639,13 +637,14 @@ export function DiningPageClient({
                 ) : null}
 
                 {contact.reserveCtaLabel ? (
-                  <button
-                    type="button"
-                    onClick={() => setReserveOpen(true)}
+                  <a
+                    href="https://www.sevenrooms.com/reservations/Samudhra"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="mt-6 flex w-full min-h-[38px] items-center justify-center rounded-full border border-heath/45 px-7 text-[10px] font-semibold tracking-[0.2em] text-heath uppercase transition-colors hover:bg-heath hover:text-serenade cursor-pointer"
                   >
                     {contact.reserveCtaLabel}
-                  </button>
+                  </a>
                 ) : null}
               </div>
 
@@ -668,11 +667,6 @@ export function DiningPageClient({
         </div>
       </section>
 
-      <ActionModal
-        isOpen={reserveOpen}
-        intent="reserve"
-        onClose={() => setReserveOpen(false)}
-      />
       <EventInquiryModal
         isOpen={inquiryOpen}
         onClose={() => setInquiryOpen(false)}

@@ -41,8 +41,9 @@ export function ImageWithFallback({
       src={src}
       alt={alt}
       fill
+      quality={90}
       loading={loading}
-      sizes={sizes ?? '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'}
+      sizes={sizes ?? '(max-width: 640px) 100vw, (max-width: 1024px) 60vw, 50vw'}
       className={className}
       onError={() => setBroken(true)}
     />
