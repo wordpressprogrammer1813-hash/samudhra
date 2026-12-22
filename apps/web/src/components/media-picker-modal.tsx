@@ -20,20 +20,31 @@ function mergeMediaLists(recent: MediaItem[], server: MediaItem[]): MediaItem[] 
   return merged;
 }
 
+function isVideoMedia(item: MediaItem): boolean {
+  if (item.mimeType?.startsWith('video/')) return true;
+  return /\.(mp4|webm|mov|ogv|ogg)(\?|#|$)/i.test(item.url);
+}
+
 export function MediaPickerModal({
   media,
   currentUrl,
   onClose,
   onSet,
+  mediaType = 'image',
 }: {
   media: MediaItem[];
   currentUrl: string | null;
   onClose: () => void;
   onSet: (url: string) => void;
+  mediaType?: 'image' | 'video';
 }) {
+  const isVideoMode = mediaType === 'video';
   const router = useRouter();
   const [items, setItems] = useState<MediaItem[]>(() =>
     mergeMediaLists(recentlyUploadedMedia, media),
+  );
+  const visibleItems = items.filter((item) =>
+    isVideoMode ? isVideoMedia(item) : !isVideoMedia(item),
   );
   const [selectedUrl, setSelectedUrl] = useState(currentUrl);
   const [dragging, setDragging] = useState(false);
@@ -81,7 +92,9 @@ export function MediaPickerModal({
         className="relative flex w-full max-w-2xl flex-col overflow-hidden rounded-[3px] bg-serenade shadow-[0_30px_80px_-20px_rgba(29,5,6,0.6)] [animation:scale-in_0.25s_cubic-bezier(0.16,1,0.3,1)]"
       >
         <div className="flex items-center justify-between border-b border-heath/10 px-6 py-4">
-          <p className="text-sm font-medium text-heath">Choose an image</p>
+          <p className="text-sm font-medium text-heath">
+            {isVideoMode ? 'Choose a video' : 'Choose an image'}
+          </p>
           <button
             type="button"
             aria-label="Close"
@@ -140,7 +153,7 @@ export function MediaPickerModal({
               )}
             </button>
 
-            {items.map((item) => (
+            {visibleItems.map((item) => (
               <button
                 key={item.id}
                 type="button"
@@ -149,8 +162,18 @@ export function MediaPickerModal({
                   selectedUrl === item.url ? 'border-zest' : 'border-transparent'
                 }`}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element -- arbitrary external/storage URL thumbnail */}
-                <img src={item.url} alt={item.alt} className="h-full w-full object-cover" />
+                {isVideoMode ? (
+                  <video
+                    src={item.url}
+                    muted
+                    playsInline
+                    preload="metadata"
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  /* eslint-disable-next-line @next/next/no-img-element -- arbitrary external/storage URL thumbnail */
+                  <img src={item.url} alt={item.alt} className="h-full w-full object-cover" />
+                )}
                 <span
                   aria-hidden
                   style={{
@@ -166,7 +189,11 @@ export function MediaPickerModal({
           <input
             ref={inputRef}
             type="file"
-            accept="image/*"
+            accept={
+              isVideoMode
+                ? 'video/mp4,video/webm,video/ogg,video/quicktime,.mp4,.webm,.mov,.ogv'
+                : 'image/*'
+            }
             hidden
             onChange={(e) => {
               if (e.target.files) void uploadFiles(e.target.files);

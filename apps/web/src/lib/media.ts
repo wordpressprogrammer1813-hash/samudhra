@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import type { DetectedImageFormat } from '@/lib/image-magic';
+import type { DetectedMediaFormat } from '@/lib/image-magic';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 
 const BUCKET = 'media';
@@ -48,7 +48,7 @@ function safeFileName(name: string): string {
 
 export async function createMediaFromUpload(
   file: File,
-  verified?: DetectedImageFormat,
+  verified?: DetectedMediaFormat,
 ): Promise<MediaItem> {
   const db = supabaseAdmin();
   const baseName = safeFileName(file.name.replace(/\.[^.]+$/, ''));
@@ -56,9 +56,10 @@ export async function createMediaFromUpload(
   const contentType = verified?.mime ?? (file.type || undefined);
   const path = `${randomUUID()}-${baseName}.${ext}`;
 
+  const body = Buffer.from(await file.arrayBuffer());
   const { error: uploadError } = await db.storage
     .from(BUCKET)
-    .upload(path, file, { contentType });
+    .upload(path, body, { contentType });
   if (uploadError) throw uploadError;
 
   const { data: publicUrlData } = db.storage.from(BUCKET).getPublicUrl(path);
@@ -87,4 +88,50 @@ export async function listMedia(): Promise<MediaItem[]> {
 
   if (error) throw error;
   return (data ?? []).map(toMediaItem);
+}
+
+export async function createSignedMediaUpload(
+  fileName: string,
+  verified: DetectedMediaFormat,
+): Promise<{ signedUrl: string; path: string; contentType: string }> {
+  const db = supabaseAdmin();
+  const baseName = safeFileName(fileName.replace(/\.[^.]+$/, '')) || 'upload';
+  const path = `${randomUUID()}-${baseName}.${verified.ext}`;
+
+  const { data, error } = await db.storage.from(BUCKET).createSignedUploadUrl(path);
+  if (error || !data?.signedUrl) {
+    throw error ?? new Error('Could not create signed upload URL.');
+  }
+
+  return { signedUrl: data.signedUrl, path, contentType: verified.mime };
+}
+
+export async function registerUploadedMedia(params: {
+  path: string;
+  title: string;
+  contentType: string;
+  sizeBytes: number;
+}): Promise<MediaItem> {
+  const { path, title, contentType, sizeBytes } = params;
+  if (!path || path.includes('..') || path.includes('/') || path.includes('\\')) {
+    throw new Error('Invalid storage path.');
+  }
+
+  const db = supabaseAdmin();
+  const { data: publicUrlData } = db.storage.from(BUCKET).getPublicUrl(path);
+
+  const { data, error } = await db
+    .from('media')
+    .insert({
+      title,
+      url: publicUrlData.publicUrl,
+      storage_path: path,
+      mime_type: contentType,
+      size_bytes: sizeBytes,
+    })
+    .select('id, title, alt, caption, url, storage_path, mime_type, size_bytes, created_at')
+    .single();
+
+  if (error || !data) throw error ?? new Error('Insert returned no row.');
+  return toMediaItem(data);
 }

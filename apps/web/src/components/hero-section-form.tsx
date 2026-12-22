@@ -79,13 +79,36 @@ export function HeroSectionForm({
 
       <div className="mt-6">
         <span className="mb-1.5 block text-xs font-medium tracking-[0.2em] text-heath/60 uppercase">
-          Background image
+          Background video
         </span>
         <MediaPicker
-          value={draft.backgroundImage.startsWith('http') ? draft.backgroundImage : null}
+          mediaType="video"
+          value={
+            draft.backgroundVideo.startsWith('http') || draft.backgroundVideo.startsWith('/')
+              ? draft.backgroundVideo
+              : null
+          }
           media={media}
-          onChange={(backgroundImage) => setDraft((prev) => ({ ...prev, backgroundImage }))}
+          onChange={(backgroundVideo) => setDraft((prev) => ({ ...prev, backgroundVideo }))}
         />
+        <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end">
+          <div className="flex-1">
+            <CustomizeTextField
+              label="Video URL (MP4 / WebM — or pick/upload above)"
+              value={draft.backgroundVideo}
+              onChange={(backgroundVideo) => setDraft((prev) => ({ ...prev, backgroundVideo }))}
+            />
+          </div>
+          {draft.backgroundVideo ? (
+            <button
+              type="button"
+              onClick={() => setDraft((prev) => ({ ...prev, backgroundVideo: '' }))}
+              className="rounded-full border border-heath/30 px-4 py-2 text-[11px] font-medium tracking-[0.16em] text-heath uppercase hover:bg-heath/5"
+            >
+              Remove video
+            </button>
+          ) : null}
+        </div>
       </div>
 
       <div className="mt-8">

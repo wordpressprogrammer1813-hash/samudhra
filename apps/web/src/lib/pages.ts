@@ -31,6 +31,7 @@ export interface HeroContent {
   titleLine2: string;
   subtitle: string;
   backgroundImage: string;
+  backgroundVideo: string;
   actions: HeroAction[];
 }
 
@@ -48,6 +49,7 @@ export function toHeroContent(content: Record<string, unknown>): HeroContent {
     titleLine2: String(content.titleLine2 ?? ''),
     subtitle: String(content.subtitle ?? ''),
     backgroundImage: String(content.backgroundImage ?? ''),
+    backgroundVideo: String(content.backgroundVideo ?? ''),
     actions,
   };
 }

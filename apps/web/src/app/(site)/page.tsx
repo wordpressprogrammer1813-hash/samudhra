@@ -80,6 +80,7 @@ export default async function HomePage() {
         titleLine2={hero.titleLine2}
         subtitle={hero.subtitle}
         backgroundImage={hero.backgroundImage}
+        backgroundVideo={hero.backgroundVideo}
         actions={hero.actions}
       />
 

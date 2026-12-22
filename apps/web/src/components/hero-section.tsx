@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import { HERO_GLINT_SIZE, HERO_GLINT_URL } from '@/lib/constants';
 import type { HeroAction } from '@/lib/pages';
+import { sanitizeImageUrl } from '@/lib/safe-url';
 
 export function HeroSection({
   eyebrow,
@@ -11,6 +12,7 @@ export function HeroSection({
   titleLine2,
   subtitle,
   backgroundImage,
+  backgroundVideo = '',
   actions,
 }: {
   eyebrow: string;
@@ -18,16 +20,31 @@ export function HeroSection({
   titleLine2: string;
   subtitle: string;
   backgroundImage: string;
+  backgroundVideo?: string;
   actions: HeroAction[];
 }) {
   const heroRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [tracking, setTracking] = useState(false);
   const [paused, setPaused] = useState(false);
   const [gateClosed, setGateClosed] = useState(false);
+  const videoSrc = sanitizeImageUrl(backgroundVideo);
+  const hasVideo = Boolean(videoSrc);
   const hasPhoto =
+    !hasVideo &&
     Boolean(backgroundImage) &&
     (backgroundImage.startsWith('http') || backgroundImage.startsWith('/'));
   const visibleActions = actions.filter((a) => a.label);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !hasVideo) return;
+    if (paused) {
+      video.pause();
+    } else {
+      void video.play().catch(() => {});
+    }
+  }, [paused, hasVideo, videoSrc]);
 
   useEffect(() => {
     const handleGateClosed = () => setGateClosed(true);
@@ -50,17 +67,29 @@ export function HeroSection({
       onMouseMove={onMouseMove}
       className="relative mx-2 flex h-[calc(100vh-72px)] h-[calc(100dvh-72px)] min-h-[540px] items-center justify-center overflow-hidden rounded-2xl bg-creole text-serenade sm:mx-3.5 sm:h-[calc(100vh-92px)] sm:h-[calc(100dvh-92px)] sm:rounded-[22px]"
     >
-      {hasPhoto ? (
-          <Image
-            src={backgroundImage}
-            alt=""
-            fill
-            priority
-            quality={90}
-            fetchPriority="high"
-            sizes="100vw"
-            className="object-cover"
-          />
+      {hasVideo ? (
+        <video
+          ref={videoRef}
+          src={videoSrc}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        />
+      ) : hasPhoto ? (
+        <Image
+          src={backgroundImage}
+          alt=""
+          fill
+          priority
+          quality={90}
+          fetchPriority="high"
+          sizes="100vw"
+          className="object-cover"
+        />
       ) : null}
 
       <div
@@ -219,8 +248,9 @@ export function HeroSection({
       <button
         type="button"
         onClick={() => setPaused((p) => !p)}
-        aria-label={paused ? 'Play animations' : 'Pause animations'}
-        className="absolute right-[22px] bottom-[42px] z-4 grid size-10 place-items-center rounded-full border border-serenade/35 text-serenade sm:right-[46px]"
+        aria-label={paused ? 'Play video and animations' : 'Pause video and animations'}
+        aria-pressed={paused}
+        className="absolute right-[22px] bottom-[42px] z-4 grid size-10 place-items-center rounded-full border border-serenade/35 text-serenade transition-colors duration-200 hover:border-serenade hover:bg-serenade/15 cursor-pointer sm:right-[46px]"
       >
         {paused ? (
           <svg viewBox="0 0 24 24" fill="currentColor" className="size-3">
