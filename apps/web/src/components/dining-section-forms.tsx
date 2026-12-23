@@ -558,6 +558,11 @@ export function DiningContactForm({
           value={draft.reserveCtaLabel}
           onChange={(v) => setField('reserveCtaLabel', v)}
         />
+        <CustomizeTextField
+          label="Reservations Button Link"
+          value={draft.reserveCtaHref}
+          onChange={(v) => setField('reserveCtaHref', v)}
+        />
       </div>
 
       <div className="mt-6 border-t border-heath/15 pt-5">

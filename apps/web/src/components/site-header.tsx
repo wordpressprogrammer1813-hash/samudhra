@@ -134,7 +134,7 @@ export function SiteHeader({
         <div
           data-lenis-prevent
           className={`absolute left-0 top-0 h-[100dvh] w-full max-w-[420px] overflow-y-auto bg-serenade p-8 text-heath shadow-[24px_0_60px_-28px_rgba(0,0,0,0.5)] transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] sm:p-10`}
-          style={{ transform: open ? 'none' : 'translateY(-100%)' }}
+          style={{ transform: open ? 'translateX(0)' : 'translateX(-100%)' }}
         >
           <div className="mb-10 flex items-center justify-between">
             {logoUrl ? (

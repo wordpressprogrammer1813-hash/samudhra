@@ -319,11 +319,18 @@ export function AboutReadyForm({
             multiline
             onChange={(v) => setField('description', v)}
           />
-          <CustomizeTextField
-            label="Circle CTA Label"
-            value={draft.ctaLabel}
-            onChange={(v) => setField('ctaLabel', v)}
-          />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <CustomizeTextField
+              label="Circle CTA Label"
+              value={draft.ctaLabel}
+              onChange={(v) => setField('ctaLabel', v)}
+            />
+            <CustomizeTextField
+              label="Circle CTA Link"
+              value={draft.ctaHref}
+              onChange={(v) => setField('ctaHref', v)}
+            />
+          </div>
         </div>
       </div>
 

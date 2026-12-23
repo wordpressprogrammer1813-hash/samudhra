@@ -2,6 +2,7 @@
 
 import { ImageWithFallback } from '@/components/image-with-fallback';
 import { Reveal } from '@/components/scroll-reveal';
+import { sanitizeHref } from '@/lib/safe-url';
 
 export interface WeekendThaliProps {
   eyebrow?: string;
@@ -37,6 +38,9 @@ export function WeekendThali({
 }: WeekendThaliProps) {
   const hasTitle = Boolean(eyebrow || titleLine1 || titleLine2);
   const hasActions = Boolean(description || reserveLabel || menuLabel);
+  const safeReserveHref = sanitizeHref(reserveHref, '#contact');
+  const isExternalReserve = /^https?:\/\//i.test(safeReserveHref);
+  const safeMenuHref = sanitizeHref(menuHref, '#menu');
   const mobileFigures = [
     figureImages.fig1,
     figureImages.fig2,
@@ -192,7 +196,9 @@ export function WeekendThali({
                       </button>
                     ) : (
                       <a
-                        href={reserveHref}
+                        href={safeReserveHref}
+                        target={isExternalReserve ? '_blank' : undefined}
+                        rel={isExternalReserve ? 'noopener noreferrer' : undefined}
                         className="btn-inset inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath bg-heath px-6 text-[12px] font-medium tracking-[0.04em] text-serenade transition-colors duration-300 hover:bg-serenade hover:text-heath"
                       >
                         {reserveLabel}
@@ -201,7 +207,7 @@ export function WeekendThali({
                   ) : null}
                   {menuLabel ? (
                     <a
-                      href={menuHref}
+                      href={safeMenuHref}
                       className="inline-flex min-h-[38px] items-center justify-center rounded-full border border-heath bg-transparent px-5 text-[11px] font-medium tracking-[0.04em] text-heath transition-colors duration-300 hover:bg-heath hover:text-serenade"
                     >
                       {menuLabel}
@@ -292,7 +298,9 @@ export function WeekendThali({
                       </button>
                     ) : (
                       <a
-                        href={reserveHref}
+                        href={safeReserveHref}
+                        target={isExternalReserve ? '_blank' : undefined}
+                        rel={isExternalReserve ? 'noopener noreferrer' : undefined}
                         className="btn-inset inline-flex min-h-[52px] items-center justify-center rounded-full border border-heath bg-heath px-[30px] text-[13px] font-medium tracking-[0.06em] text-serenade shadow-sm"
                       >
                         {reserveLabel}
@@ -301,7 +309,7 @@ export function WeekendThali({
                   ) : null}
                   {menuLabel ? (
                     <a
-                      href={menuHref}
+                      href={safeMenuHref}
                       className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-heath bg-transparent px-6 text-[13px] font-semibold tracking-[0.06em] text-heath"
                     >
                       {menuLabel}

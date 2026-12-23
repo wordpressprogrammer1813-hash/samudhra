@@ -109,8 +109,8 @@ export function EventInquiryModal({ isOpen, onClose }: EventInquiryModalProps) {
         ) : (
           <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             {/* Location Radios */}
-            <fieldset className="col-span-full flex flex-col gap-2.5">
-              <legend className="text-[12px] font-semibold tracking-[0.18em] text-heath/75 uppercase">
+            <fieldset className="col-span-full">
+              <legend className="mb-3 text-[12px] font-semibold tracking-[0.18em] text-heath/75 uppercase">
                 Location
               </legend>
               <div className="flex flex-wrap gap-4">

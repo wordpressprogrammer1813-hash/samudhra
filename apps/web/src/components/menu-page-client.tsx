@@ -10,7 +10,7 @@ import type {
   MenuIntroContent,
   MenuReservationContent,
 } from '@/lib/pages';
-import { sanitizeImageUrl } from '@/lib/safe-url';
+import { sanitizeHref, sanitizeImageUrl } from '@/lib/safe-url';
 import { lockBodyScroll, unlockBodyScroll } from '@/lib/scroll-lock';
 
 function VegSymbol({ isVeg }: { isVeg: boolean }) {
@@ -69,27 +69,17 @@ function NutritionGrid({ dish, variant }: { dish: MenuDishContent; variant: 'car
   );
 }
 
-/** Dark rosette panel shown when a dish has no photo of its own. */
+/** Dark mandala panel shown when a dish has no photo of its own. */
 function PhotoPlaceholder() {
   return (
     <div className="absolute inset-0 grid place-items-center overflow-hidden bg-heath">
-      <svg
-        viewBox="0 0 200 200"
-        aria-hidden
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.1"
-        className="pointer-events-none absolute w-[150%] text-serenade opacity-[0.22]"
-      >
-        {[0, 30, 60].map((deg) => (
-          <g key={deg} transform={`rotate(${deg} 100 100)`}>
-            <rect x="42" y="42" width="116" height="116" />
-            <polygon points="100,24 146,54 146,146 100,176 54,146 54,54" />
-          </g>
-        ))}
-        <circle cx="100" cy="100" r="58" />
-        <circle cx="100" cy="100" r="38" />
-      </svg>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/about-mandala.svg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute size-[88%] object-contain opacity-[0.22] select-none"
+      />
       <span className="relative text-[10px] font-semibold tracking-[0.3em] text-serenade uppercase">
         Photo
       </span>
@@ -183,7 +173,11 @@ export function MenuPageClient({
   hero = { image: '' },
   intro = { eyebrow: '', heading: '', description: '' },
   categories = [],
-  reservationCopy = { heading: '', ctaLabel: '' },
+  reservationCopy = {
+    heading: '',
+    ctaLabel: '',
+    ctaHref: 'https://www.sevenrooms.com/reservations/Samudhra',
+  },
 }: MenuPageClientProps) {
   const [modalDish, setModalDish] = useState<{ catId: string; name: string } | null>(null);
   const [reservation, setReservation] = useState({
@@ -227,11 +221,11 @@ export function MenuPageClient({
 
   function handleReserveSubmit(e: FormEvent) {
     e.preventDefault();
-    window.open(
+    const targetUrl = sanitizeHref(
+      reservationCopy.ctaHref,
       'https://www.sevenrooms.com/reservations/Samudhra',
-      '_blank',
-      'noopener,noreferrer',
     );
+    window.open(targetUrl, '_blank', 'noopener,noreferrer');
   }
 
   return (

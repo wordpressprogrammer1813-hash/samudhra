@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ActionModal, type ActionIntent } from '@/components/action-modal';
 import { CateringEvents, type CateringEventsProps } from '@/components/catering-events';
 import { ContactSection, type ContactSectionProps } from '@/components/contact-section';
 import { DiningLounge, type DiningLoungeProps } from '@/components/dining-lounge';
@@ -58,16 +57,6 @@ export function HomeSectionsClient({
   const [selectedIndex, setSelectedIndex] = useState(0);
   const selectedIndexRef = useRef(0);
   const hasCards = Boolean(locationGate?.cards?.some((c) => c.name));
-
-  const [actionState, setActionState] = useState<{
-    isOpen: boolean;
-    intent: ActionIntent;
-    location: string | null;
-  }>({
-    isOpen: false,
-    intent: 'reserve',
-    location: null,
-  });
 
   const [inquiryOpen, setInquiryOpen] = useState(false);
 
@@ -140,18 +129,6 @@ export function HomeSectionsClient({
     }
   }
 
-  function openAction(intent: ActionIntent, location: string | null = null) {
-    setActionState({
-      isOpen: true,
-      intent,
-      location: location || selectedLocation,
-    });
-  }
-
-  function closeAction() {
-    setActionState((prev) => ({ ...prev, isOpen: false }));
-  }
-
   return (
     <>
       {/* 00. Initial Welcome / Location Selection Gate */}
@@ -184,7 +161,7 @@ export function HomeSectionsClient({
       ) : null}
 
       {/* 03. Weekend Thali */}
-      <WeekendThali {...weekendThali} onReserveClick={() => openAction('reserve', selectedLocation)} />
+      <WeekendThali {...weekendThali} />
 
       {/* 04. Dining & Lounge */}
       <DiningLounge {...diningLounge} />
@@ -200,18 +177,9 @@ export function HomeSectionsClient({
         {...contact}
         selectedLocation={selectedLocation}
         selectedIndex={selectedIndex}
-        onReserveClick={(loc) => openAction('reserve', loc || selectedLocation)}
-        onOrderClick={(loc) => openAction('order', loc || selectedLocation)}
       />
 
-      {/* Interactive Reservation / Ordering Dialog */}
-      <ActionModal
-        key={`${actionState.isOpen}-${actionState.location}`}
-        isOpen={actionState.isOpen}
-        intent={actionState.intent}
-        initialLocation={actionState.location}
-        onClose={closeAction}
-      />
+      {/* Event Inquiry Modal */}
 
       {/* Interactive Event Inquiry Dialog */}
       <EventInquiryModal

@@ -1,6 +1,7 @@
 'use client';
 
 import { Reveal } from '@/components/scroll-reveal';
+import { sanitizeHref } from '@/lib/safe-url';
 
 export interface LocationDetail {
   numberLabel: string;
@@ -56,6 +57,10 @@ export function ContactSection({
 
   const activeLoc = findByName(locations) || locations[selectedIndex] || locations[0];
   const hasIntro = Boolean(eyebrow || heading || intro || reserveCtaLabel || orderCtaLabel);
+  const safeReserveHref = sanitizeHref(reserveCtaHref, '#contact');
+  const isExternalReserve = /^https?:\/\//i.test(safeReserveHref);
+  const safeOrderHref = sanitizeHref(orderCtaHref, '#contact');
+  const isExternalOrder = /^https?:\/\//i.test(safeOrderHref);
 
   return (
     <section
@@ -103,7 +108,9 @@ export function ContactSection({
                         </button>
                       ) : (
                         <a
-                          href={reserveCtaHref}
+                          href={safeReserveHref}
+                          target={isExternalReserve ? '_blank' : undefined}
+                          rel={isExternalReserve ? 'noopener noreferrer' : undefined}
                           className="btn-inset inline-flex min-h-[46px] items-center justify-center rounded-full border border-heath bg-heath px-[22px] text-[11px] font-medium tracking-[0.2em] text-serenade uppercase transition-colors duration-300 hover:bg-serenade hover:text-heath shadow-md"
                         >
                           {reserveCtaLabel}
@@ -122,7 +129,9 @@ export function ContactSection({
                         </button>
                       ) : (
                         <a
-                          href={orderCtaHref}
+                          href={safeOrderHref}
+                          target={isExternalOrder ? '_blank' : undefined}
+                          rel={isExternalOrder ? 'noopener noreferrer' : undefined}
                           className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-heath bg-transparent px-[26px] text-[11px] font-medium tracking-[0.2em] text-heath uppercase transition-colors duration-300 hover:bg-heath hover:text-serenade"
                         >
                           {orderCtaLabel}

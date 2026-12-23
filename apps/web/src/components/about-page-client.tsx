@@ -323,7 +323,7 @@ export function AboutPageClient({
                 className="pointer-events-none absolute -inset-2 rounded-full bg-zest/35 animate-[book-grow_2.8s_ease-in-out_infinite] motion-reduce:animate-none"
               />
               <a
-                href="https://www.sevenrooms.com/reservations/Samudhra"
+                href={sanitizeHref(ready.ctaHref, 'https://www.sevenrooms.com/reservations/Samudhra')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="relative z-10 grid size-[150px] place-items-center rounded-full bg-zest px-4 text-center text-[13px] leading-tight font-semibold text-heath transition-transform duration-300 hover:scale-105 hover:bg-serenade cursor-pointer"

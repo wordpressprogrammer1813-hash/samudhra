@@ -352,6 +352,7 @@ export interface AboutReadyContent {
   description: string;
   backgroundImage: string;
   ctaLabel: string;
+  ctaHref: string;
 }
 
 export interface AboutFaqItemContent {
@@ -418,6 +419,7 @@ const INITIAL_ABOUT_READY: AboutReadyContent = {
   description: 'A table, a thali and a warm welcome — come and stay a while.',
   backgroundImage: '/images/thali-plate.jpg',
   ctaLabel: 'Book a table',
+  ctaHref: 'https://www.sevenrooms.com/reservations/Samudhra',
 };
 
 const INITIAL_ABOUT_FAQ: AboutFaqContent = {
@@ -515,6 +517,7 @@ export const DEFAULT_ABOUT_READY: AboutReadyContent = {
   description: '',
   backgroundImage: '',
   ctaLabel: '',
+  ctaHref: 'https://www.sevenrooms.com/reservations/Samudhra',
 };
 
 export const DEFAULT_ABOUT_FAQ: AboutFaqContent = {
@@ -588,6 +591,7 @@ export function toAboutReadyContent(content: Record<string, unknown>): AboutRead
     description: String(content.description ?? DEFAULT_ABOUT_READY.description),
     backgroundImage: String(content.backgroundImage ?? DEFAULT_ABOUT_READY.backgroundImage),
     ctaLabel: String(content.ctaLabel ?? DEFAULT_ABOUT_READY.ctaLabel),
+    ctaHref: String(content.ctaHref ?? DEFAULT_ABOUT_READY.ctaHref),
   };
 }
 
@@ -672,6 +676,7 @@ export interface MenuCategoriesContent {
 export interface MenuReservationContent {
   heading: string;
   ctaLabel: string;
+  ctaHref: string;
 }
 
 const INITIAL_MENU_HERO: MenuHeroContent = {
@@ -844,6 +849,7 @@ const INITIAL_MENU_CATEGORIES: MenuCategoriesContent = {
 const INITIAL_MENU_RESERVATION: MenuReservationContent = {
   heading: 'Reservation',
   ctaLabel: 'Book a table',
+  ctaHref: 'https://www.sevenrooms.com/reservations/Samudhra',
 };
 
 export function toMenuHeroContent(content: Record<string, unknown>): MenuHeroContent {
@@ -900,6 +906,7 @@ export function toMenuReservationContent(content: Record<string, unknown>): Menu
   return {
     heading: String(content.heading ?? ''),
     ctaLabel: String(content.ctaLabel ?? ''),
+    ctaHref: String(content.ctaHref ?? 'https://www.sevenrooms.com/reservations/Samudhra'),
   };
 }
 
@@ -977,6 +984,7 @@ export interface DiningContactContent {
   hoursHeading: string;
   hours: DiningOpeningHour[];
   reserveCtaLabel: string;
+  reserveCtaHref: string;
 }
 
 const INITIAL_DINING_HERO: DiningHeroContent = {
@@ -1074,6 +1082,7 @@ const INITIAL_DINING_CONTACT: DiningContactContent = {
     { day: 'Sunday', hours: '12:00 PM – 10:30 PM' },
   ],
   reserveCtaLabel: 'Reservations',
+  reserveCtaHref: 'https://www.sevenrooms.com/reservations/Samudhra',
 };
 
 export function toDiningHeroContent(content: Record<string, unknown>): DiningHeroContent {
@@ -1156,6 +1165,9 @@ export function toDiningContactContent(content: Record<string, unknown>): Dining
       return { day: String(row.day ?? ''), hours: String(row.hours ?? '') };
     }),
     reserveCtaLabel: String(content.reserveCtaLabel ?? ''),
+    reserveCtaHref: String(
+      content.reserveCtaHref ?? 'https://www.sevenrooms.com/reservations/Samudhra',
+    ),
   };
 }
 
@@ -1372,6 +1384,7 @@ export interface ContactTakeawayContent {
   description: string;
   hoursNote: string;
   primaryCtaLabel: string;
+  primaryCtaHref: string;
   secondaryCtaLabel: string;
   secondaryCtaHref: string;
   image: string;
@@ -1421,6 +1434,7 @@ const INITIAL_CONTACT_TAKEAWAY: ContactTakeawayContent = {
     'Biryani, curries and fresh bread from the tandoor — packed to travel and ready to collect from either location.',
   hoursNote: 'Pickup & local delivery daily during kitchen hours',
   primaryCtaLabel: 'Order online',
+  primaryCtaHref: '/menu',
   secondaryCtaLabel: 'Catering & events',
   secondaryCtaHref: '/catering',
   image: '/images/biryani-dish.jpg',
@@ -1467,6 +1481,7 @@ export function toContactTakeawayContent(content: Record<string, unknown>): Cont
     description: String(content.description ?? ''),
     hoursNote: String(content.hoursNote ?? ''),
     primaryCtaLabel: String(content.primaryCtaLabel ?? ''),
+    primaryCtaHref: String(content.primaryCtaHref ?? ''),
     secondaryCtaLabel: String(content.secondaryCtaLabel ?? ''),
     secondaryCtaHref: String(content.secondaryCtaHref ?? '/catering'),
     image: String(content.image ?? ''),

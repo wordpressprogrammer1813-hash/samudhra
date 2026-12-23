@@ -2,7 +2,6 @@
 
 import { useState, useSyncExternalStore, type FormEvent } from 'react';
 import Link from 'next/link';
-import { ActionModal } from '@/components/action-modal';
 import { ImageWithFallback } from '@/components/image-with-fallback';
 import { Reveal } from '@/components/scroll-reveal';
 import { readLocationCookie } from '@/lib/location-cookie';
@@ -31,6 +30,7 @@ export function ContactPageClient({
     description: '',
     hoursNote: '',
     primaryCtaLabel: '',
+    primaryCtaHref: '',
     secondaryCtaLabel: '',
     secondaryCtaHref: '/catering',
     image: '',
@@ -53,7 +53,6 @@ export function ContactPageClient({
       ? locations[selectedLocIndex].num
       : (locations[0]?.num ?? '01'));
   const setActivePin = (pin: string) => setUserPin(pin);
-  const [orderModalOpen, setOrderModalOpen] = useState(false);
 
   const [form, setForm] = useState({
     name: '',
@@ -556,24 +555,29 @@ export function ContactPageClient({
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center gap-6">
-                  {takeaway.primaryCtaLabel ? (
-                    <button
-                      type="button"
-                      onClick={() => setOrderModalOpen(true)}
-                      className="group inline-flex min-h-[42px] items-center gap-2.5 rounded-full border border-heath bg-zest px-6 text-[11px] font-semibold tracking-[0.1em] text-heath transition-colors duration-300 hover:bg-serenade cursor-pointer"
-                    >
-                      <span>{takeaway.primaryCtaLabel}</span>
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        className="size-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                  {takeaway.primaryCtaLabel ? (() => {
+                    const primaryHref = sanitizeHref(takeaway.primaryCtaHref, '/menu');
+                    const isExternalPrimary = /^https?:\/\//i.test(primaryHref);
+                    return (
+                      <a
+                        href={primaryHref}
+                        target={isExternalPrimary ? '_blank' : undefined}
+                        rel={isExternalPrimary ? 'noopener noreferrer' : undefined}
+                        className="group inline-flex min-h-[42px] items-center gap-2.5 rounded-full border border-heath bg-zest px-6 text-[11px] font-semibold tracking-[0.1em] text-heath transition-colors duration-300 hover:bg-serenade cursor-pointer"
                       >
-                        <path d="M4 12h16M14 6l6 6-6 6" />
-                      </svg>
-                    </button>
-                  ) : null}
+                        <span>{takeaway.primaryCtaLabel}</span>
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          className="size-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                        >
+                          <path d="M4 12h16M14 6l6 6-6 6" />
+                        </svg>
+                      </a>
+                    );
+                  })() : null}
 
                   {takeaway.secondaryCtaLabel ? (
                     <Link
@@ -611,14 +615,6 @@ export function ContactPageClient({
           </div>
         </div>
       </section>
-
-      {/* Interactive Order Online Modal */}
-      <ActionModal
-        isOpen={orderModalOpen}
-        intent="order"
-        initialLocation={visibleLocations[0]?.name}
-        onClose={() => setOrderModalOpen(false)}
-      />
     </main>
   );
 }

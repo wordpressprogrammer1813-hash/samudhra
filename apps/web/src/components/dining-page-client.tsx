@@ -130,6 +130,7 @@ export function DiningPageClient({
     hoursHeading: '',
     hours: [],
     reserveCtaLabel: '',
+    reserveCtaHref: 'https://www.sevenrooms.com/reservations/Samudhra',
   },
 }: DiningPageClientProps) {
   const heroBg = sanitizeImageUrl(hero.backgroundImage);
@@ -638,7 +639,10 @@ export function DiningPageClient({
 
                 {contact.reserveCtaLabel ? (
                   <a
-                    href="https://www.sevenrooms.com/reservations/Samudhra"
+                    href={sanitizeHref(
+                      contact.reserveCtaHref,
+                      'https://www.sevenrooms.com/reservations/Samudhra',
+                    )}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-6 flex w-full min-h-[38px] items-center justify-center rounded-full border border-heath/45 px-7 text-[10px] font-semibold tracking-[0.2em] text-heath uppercase transition-colors hover:bg-heath hover:text-serenade cursor-pointer"

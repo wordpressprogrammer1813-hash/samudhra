@@ -308,11 +308,16 @@ export function ContactTakeawayForm({
             value={draft.hoursNote}
             onChange={(v) => setField('hoursNote', v)}
           />
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <CustomizeTextField
               label="Primary CTA Label"
               value={draft.primaryCtaLabel}
               onChange={(v) => setField('primaryCtaLabel', v)}
+            />
+            <CustomizeTextField
+              label="Primary CTA Link"
+              value={draft.primaryCtaHref}
+              onChange={(v) => setField('primaryCtaHref', v)}
             />
             <CustomizeTextField
               label="Secondary CTA Label"

@@ -442,7 +442,7 @@ export function MenuReservationForm({
 
   return (
     <div className="pb-24">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <CustomizeTextField
           label="Heading"
           value={draft.heading}
@@ -452,6 +452,11 @@ export function MenuReservationForm({
           label="Button Label"
           value={draft.ctaLabel}
           onChange={(v) => setField('ctaLabel', v)}
+        />
+        <CustomizeTextField
+          label="Button Link"
+          value={draft.ctaHref}
+          onChange={(v) => setField('ctaHref', v)}
         />
       </div>
       <SectionSaveBar
