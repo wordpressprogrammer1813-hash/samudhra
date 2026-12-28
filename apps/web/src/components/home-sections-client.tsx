@@ -40,6 +40,7 @@ export function HomeSectionsClient({
   cateringEvents?: CateringEventsData;
   contact?: ContactSectionData;
   locationGate?: {
+    enabled?: boolean;
     logoUrl?: string;
     cards?: [LocationGateCard, LocationGateCard];
     navLinks?: LocationGateNavLink[];
@@ -47,10 +48,11 @@ export function HomeSectionsClient({
   };
 }) {
   const router = useRouter();
-  const [isGateOpen, setIsGateOpen] = useState(true);
+  const gateEnabled = locationGate?.enabled !== false;
+  const [isGateOpen, setIsGateOpen] = useState(gateEnabled);
   // When true, the gate disappears with no exit transition — used only when a
   // returning visitor's 24h cookie dismisses it on first load.
-  const [gateInstant, setGateInstant] = useState(false);
+  const [gateInstant, setGateInstant] = useState(!gateEnabled);
   const [selectedLocation, setSelectedLocation] = useState(
     () => locationGate?.cards?.[0]?.name ?? '',
   );
@@ -64,6 +66,10 @@ export function HomeSectionsClient({
   // Reading the cookie is a one-time sync with the browser, hence the effect.
   /* eslint-disable react-hooks/set-state-in-effect, react-hooks/exhaustive-deps */
   useEffect(() => {
+    if (!gateEnabled) {
+      window.dispatchEvent(new CustomEvent('samudhra:gate-closed'));
+      return;
+    }
     if (!hasCards) return;
     const savedIndex = readLocationCookie();
     if (savedIndex === null) return;
@@ -132,18 +138,20 @@ export function HomeSectionsClient({
   return (
     <>
       {/* 00. Initial Welcome / Location Selection Gate */}
-      <LocationGate
-        isOpen={isGateOpen}
-        instant={gateInstant}
-        onSelectLocation={handleSelectLocation}
-        onNavigate={handleNavigate}
-        logoUrl={locationGate?.logoUrl}
-        cards={locationGate?.cards}
-        socialLinks={locationGate?.socialLinks}
-      />
+      {gateEnabled ? (
+        <LocationGate
+          isOpen={isGateOpen}
+          instant={gateInstant}
+          onSelectLocation={handleSelectLocation}
+          onNavigate={handleNavigate}
+          logoUrl={locationGate?.logoUrl}
+          cards={locationGate?.cards}
+          socialLinks={locationGate?.socialLinks}
+        />
+      ) : null}
 
       {/* Fixed location switcher — square icon button that expands on hover to show full label. */}
-      {hasCards && !isGateOpen ? (
+      {gateEnabled && hasCards && !isGateOpen ? (
         <button
           type="button"
           onClick={handleReopenGate}

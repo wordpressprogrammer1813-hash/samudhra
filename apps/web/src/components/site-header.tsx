@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { sanitizeHref } from '@/lib/safe-url';
+import { ScrollProgress } from '@/components/micro-interactions';
 import { lockBodyScroll, unlockBodyScroll } from '@/lib/scroll-lock';
 import type { HeaderButton } from '@/lib/settings';
 
@@ -114,6 +115,7 @@ export function SiteHeader({
             </Link>
           </div>
         </div>
+        <ScrollProgress />
       </header>
 
       <div

@@ -52,6 +52,7 @@ export async function saveCustomize(draft: CustomizeDraft): Promise<void> {
       footerMenuIds: draft.footerMenuIds,
     }),
     patchSetting<LocationGateSettings>('locationGate', {
+      enabled: draft.locationGate.enabled ?? true,
       cards: draft.locationGate.cards,
       menuId: draft.locationGate.menuId,
       socialLinks: draft.locationGate.socialLinks,

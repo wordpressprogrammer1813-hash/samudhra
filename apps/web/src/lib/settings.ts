@@ -42,6 +42,7 @@ export interface LocationGateSocialLinks {
 }
 
 export interface LocationGateSettings {
+  enabled?: boolean;
   cards: [LocationGateCard, LocationGateCard];
   menuId: string | null;
   socialLinks: LocationGateSocialLinks;
@@ -57,6 +58,7 @@ const DEFAULT_LAYOUT: LayoutSettings = {
   footerMenuIds: [null, null, null, null, null],
 };
 const DEFAULT_LOCATION_GATE: LocationGateSettings = {
+  enabled: true,
   cards: [
     {
       name: '',

@@ -226,6 +226,25 @@ export function CustomizeForm({
           title="Welcome Popup"
           description="The location-choice screen shown when the site first loads."
         >
+          <label className="mb-5 flex cursor-pointer items-center gap-3 rounded-[3px] border border-heath/15 bg-serenade px-4 py-3 text-sm text-heath">
+            <input
+              type="checkbox"
+              checked={draft.locationGate.enabled !== false}
+              onChange={(e) =>
+                setDraft((prev) => ({
+                  ...prev,
+                  locationGate: { ...prev.locationGate, enabled: e.target.checked },
+                }))
+              }
+              className="size-4 accent-heath cursor-pointer"
+            />
+            <span>
+              <strong className="font-medium">Show Welcome Popup &amp; Location Icon</strong>
+              <span className="block text-xs text-heath/60">
+                Uncheck to hide the welcome popup and bottom-right location icon (defaults to Card 1 location).
+              </span>
+            </span>
+          </label>
           <div className="flex flex-col gap-5 lg:flex-row">
             {draft.locationGate.cards.map((card, index) => (
               <div

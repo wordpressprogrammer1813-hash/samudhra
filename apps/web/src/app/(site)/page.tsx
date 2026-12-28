@@ -143,6 +143,7 @@ export default async function HomePage() {
           locations: contactLocations,
         }}
         locationGate={{
+          enabled: locationGate.enabled !== false,
           logoUrl: str(site.logoUrl ?? ''),
           cards: locationGate.cards,
           navLinks: gateNavLinks,

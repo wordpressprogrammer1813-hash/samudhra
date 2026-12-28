@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { preload } from 'react-dom';
 import { CustomCursor } from '@/components/custom-cursor';
-import { MagneticButtons, ScrollProgress } from '@/components/micro-interactions';
+import { MagneticButtons } from '@/components/micro-interactions';
 import { SiteFooter, type FooterColumn } from '@/components/site-footer';
 import { SiteHeader, type NavGroup } from '@/components/site-header';
 import { SmoothScroll } from '@/components/smooth-scroll';
@@ -120,7 +120,6 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <SmoothScroll />
-      <ScrollProgress />
       <MagneticButtons />
       <CustomCursor />
       <SiteHeader
